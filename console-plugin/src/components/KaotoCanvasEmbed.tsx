@@ -13,10 +13,11 @@ const MSG_LOAD = 'kaoto-load-design';
 const MSG_REQUEST_SAVE = 'kaoto-request-save';
 const MSG_UPDATE = 'kaoto-design-update';
 const MSG_READY = 'kaoto-bridge-ready';
+const MSG_OPEN_NEW_TAB = 'kaoto-open-new-tab';
 
 /**
  * Embeds the Kaoto bridge (or full Kaoto app) via iframe and syncs YAML with postMessage.
- * Bridge protocol: kaoto-bridge-ready, kaoto-load-design, kaoto-request-save, kaoto-design-update.
+ * Bridge protocol: kaoto-bridge-ready, kaoto-load-design, kaoto-request-save, kaoto-design-update, kaoto-open-new-tab.
  */
 const KaotoCanvasEmbed: React.FC<KaotoCanvasEmbedProps> = ({
   flowName,
@@ -100,12 +101,18 @@ const KaotoCanvasEmbed: React.FC<KaotoCanvasEmbedProps> = ({
   }, [kaotoUrl, flowName]);
 
   const openInNewTab = () => {
-    try {
-      sessionStorage.setItem('kaoto-bridge-design', designRef.current || '');
-    } catch {
-      /* ignore */
-    }
-    window.open(iframeSrc || kaotoUrl, '_blank', 'noopener,noreferrer');
+    // Storage must be written on the bridge origin. The iframe opens the tab
+    // without noopener so Chromium can clone that sessionStorage.
+    const win = iframeRef.current?.contentWindow;
+    if (!win) return;
+    win.postMessage(
+      {
+        type: MSG_OPEN_NEW_TAB,
+        design: designRef.current || '',
+        flowName,
+      },
+      { targetOrigin: '*', includeUserActivation: true } as WindowPostMessageOptions,
+    );
   };
 
   return (
@@ -156,7 +163,7 @@ const KaotoCanvasEmbed: React.FC<KaotoCanvasEmbedProps> = ({
           width: '100%',
           height: '100%',
         }}
-        sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals"
         onLoad={() => {
           // Fallback for non-bridge Kaoto: still try a load after iframe paints
           window.setTimeout(() => {

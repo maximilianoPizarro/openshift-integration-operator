@@ -1,12 +1,24 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { SuggestionRegistryProvider } from '@kaoto/forms';
-import { readInitialDesign } from './designHandoff';
+import { readInitialDesign, writeDesignForNewTab } from './designHandoff';
 import { InteractiveRouteVisualization } from './InteractiveRouteVisualization';
 
 const MSG_LOAD = 'kaoto-load-design';
 const MSG_REQUEST_SAVE = 'kaoto-request-save';
 const MSG_UPDATE = 'kaoto-design-update';
 const MSG_READY = 'kaoto-bridge-ready';
+const MSG_OPEN_NEW_TAB = 'kaoto-open-new-tab';
+
+function readDesignAndDetachOpener(): string {
+  const design = readInitialDesign();
+  // Popup was opened without noopener so sessionStorage could be cloned.
+  try {
+    window.opener = null;
+  } catch {
+    /* ignore */
+  }
+  return design;
+}
 
 const FALLBACK_ROUTE = `- route:
     from:
@@ -23,7 +35,7 @@ function catalogUrl(): string {
 }
 
 export function App() {
-  const [code, setCode] = useState(readInitialDesign());
+  const [code, setCode] = useState(readDesignAndDetachOpener);
   const codeRef = useRef(code);
   codeRef.current = code;
 
@@ -48,6 +60,21 @@ export function App() {
           flowName: data.flowName,
           requestId: data.requestId,
         });
+        return;
+      }
+      if (data.type === MSG_OPEN_NEW_TAB) {
+        const design = typeof data.design === 'string' ? data.design : codeRef.current;
+        try {
+          writeDesignForNewTab(design);
+        } catch {
+          /* private mode */
+        }
+        const url = new URL(window.location.href);
+        if (typeof data.flowName === 'string' && data.flowName) {
+          url.searchParams.set('flow', data.flowName);
+        }
+        // No noopener: Chromium clones this origin's sessionStorage into the new tab.
+        window.open(url.toString(), '_blank');
       }
     };
     window.addEventListener('message', onMessage);
