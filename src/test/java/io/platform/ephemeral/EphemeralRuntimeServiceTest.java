@@ -47,7 +47,7 @@ class EphemeralRuntimeServiceTest {
 
     @Test
     void deployCamelRouteReturnsWorkerRef() {
-        when(camelRouteDeployer.deploy(anyString(), anyString(), any(), any(), any(), any(), any(), any(), any()))
+        when(camelRouteDeployer.deploy(anyString(), anyString(), any(), any(), any(), any(), any(), any(), any(), any()))
                 .thenReturn("deployment/iflow-demo-worker");
 
         var scaffold = new ScaffoldingService.ScaffoldResult(
@@ -65,7 +65,7 @@ class EphemeralRuntimeServiceTest {
         assertTrue(result.success());
         assertEquals("deployment/iflow-demo-worker", result.workerRef());
         verify(camelRouteDeployer).deploy(eq("demo"), eq("openshift-integration"), eq(scaffold),
-                eq(IntegrationType.CAMEL_ROUTE), isNull(), isNull(), isNull(), isNull(), any());
+                eq(IntegrationType.CAMEL_ROUTE), isNull(), isNull(), isNull(), isNull(), isNull(), any());
     }
 
     @Test
