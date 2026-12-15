@@ -230,34 +230,38 @@ const IntegrationFlowPage: React.FC = () => {
   const [page, setPage] = React.useState(1);
   const [refreshing, setRefreshing] = React.useState(false);
   const [lastRefreshed, setLastRefreshed] = React.useState('');
+  /** Opt-in cluster-wide list — default stays in the active project for scale. */
+  const [listAllNamespaces, setListAllNamespaces] = React.useState(false);
+  const [canListAll, setCanListAll] = React.useState(false);
+
+  React.useEffect(() => {
+    canListAllIntegrationFlows().then(setCanListAll).catch(() => setCanListAll(false));
+  }, []);
 
   const fetchFlows = React.useCallback(async (manual = false) => {
-    if (!flowNamespace) {
+    if (!flowNamespace && !listAllNamespaces) {
       setFlows([]);
       setClusterWide(false);
-      setError('Select an OpenShift project to view or create integration flows.');
+      setError('Select an OpenShift project to view integration flows, or enable All namespaces.');
       setLoading(false);
       return;
     }
     if (manual) setRefreshing(true);
     try {
-      let resp = await k8sFetch(integrationFlowsUrl(flowNamespace));
-      if (resp.ok) {
+      if (listAllNamespaces && (canListAll || await canListAllIntegrationFlows())) {
+        const clusterResp = await k8sFetch(integrationFlowsUrl());
+        if (!clusterResp.ok) throw new Error(`HTTP ${clusterResp.status}`);
+        const data = await clusterResp.json();
+        setFlows(data.items || []);
+        setClusterWide(true);
+        setError(null);
+      } else {
+        const resp = await k8sFetch(integrationFlowsUrl(flowNamespace));
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
         const data = await resp.json();
         setFlows(data.items || []);
         setClusterWide(false);
         setError(null);
-      } else {
-        throw new Error(`HTTP ${resp.status}`);
-      }
-
-      if (await canListAllIntegrationFlows()) {
-        const clusterResp = await k8sFetch(integrationFlowsUrl());
-        if (clusterResp.ok) {
-          const data = await clusterResp.json();
-          setFlows(data.items || []);
-          setClusterWide(true);
-        }
       }
     } catch (e: any) {
       setError(e.message);
@@ -268,12 +272,14 @@ const IntegrationFlowPage: React.FC = () => {
         setLastRefreshed(new Date().toLocaleTimeString());
       }
     }
-  }, [flowNamespace]);
+  }, [flowNamespace, listAllNamespaces, canListAll]);
 
   React.useEffect(() => {
+    // Skip heavy list fetch while the create form is open.
+    if (showCreate) return;
     setLoading(true);
     fetchFlows();
-  }, [fetchFlows]);
+  }, [fetchFlows, showCreate]);
 
   const filtered = React.useMemo(() => {
     let result = flows;
@@ -374,7 +380,8 @@ const IntegrationFlowPage: React.FC = () => {
 
   const handleCreate = async () => {
     const flowName = newName.trim().toLowerCase().replace(/[^a-z0-9-]/g, '-').replace(/^-|-$/g, '');
-    const targetNs = createNamespace.trim() || flowNamespace || PLATFORM_NAMESPACE;
+    // Use only the Create form field — never silently swap to the active project.
+    const targetNs = createNamespace.trim();
     if (!flowName) return;
     if (!targetNs) {
       alert('Enter a target namespace before creating a flow.');
@@ -480,7 +487,8 @@ const IntegrationFlowPage: React.FC = () => {
       setNewName('');
       setCreateNamespace('');
       clearTemplate();
-      await fetchFlows();
+      // Open the designer in the namespace that was actually used for create.
+      window.location.assign(designerRoute(targetNs, flowName));
     } catch (e: any) {
       alert(`Error: ${e.message}`);
     } finally {
@@ -543,20 +551,26 @@ const IntegrationFlowPage: React.FC = () => {
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
         <div>
-          <Title headingLevel="h1" size="xl">Integration Flows</Title>
-          <span style={{ fontSize: '12px', color: 'var(--integration-text-subtle)' }}>
-            {flows.length} flow{flows.length !== 1 ? 's' : ''} {clusterWide ? 'cluster-wide' : `in ${flowNamespace}`}
-            {lastRefreshed ? ` · Updated ${lastRefreshed}` : ''}
-          </span>
+          <Title headingLevel="h1" size="xl">
+            {showCreate ? 'Create Integration Flow' : 'Integration Flows'}
+          </Title>
+          {!showCreate && (
+            <span style={{ fontSize: '12px', color: 'var(--integration-text-subtle)' }}>
+              {flows.length} flow{flows.length !== 1 ? 's' : ''} {clusterWide ? 'cluster-wide' : `in ${flowNamespace || '—'}`}
+              {lastRefreshed ? ` · Updated ${lastRefreshed}` : ''}
+            </span>
+          )}
         </div>
         <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-          <Button
-            variant="secondary"
-            onClick={() => fetchFlows(true)}
-            isDisabled={refreshing || !flowNamespace}
-          >
-            {refreshing ? 'Refreshing…' : '\u21BB Refresh'}
-          </Button>
+          {!showCreate && (
+            <Button
+              variant="secondary"
+              onClick={() => fetchFlows(true)}
+              isDisabled={refreshing || (!flowNamespace && !listAllNamespaces)}
+            >
+              {refreshing ? 'Refreshing…' : '\u21BB Refresh'}
+            </Button>
+          )}
           <Button
             variant={showCreate ? 'secondary' : 'primary'}
             onClick={() => {
@@ -569,12 +583,13 @@ const IntegrationFlowPage: React.FC = () => {
               }
             }}
           >
-            {showCreate ? 'Cancel' : '+ Create Flow'}
+            {showCreate ? 'Back to list' : '+ Create Flow'}
           </Button>
         </div>
       </div>
 
-      {/* Summary labels */}
+      {/* Summary labels — hidden during create to keep the form fast */}
+      {!showCreate && (
       <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '12px', alignItems: 'center' }}>
         {INTEGRATION_TYPES.map(t => {
           const count = typeCounts[t.value] || 0;
@@ -608,9 +623,23 @@ const IntegrationFlowPage: React.FC = () => {
             </Label>
           );
         })}
+        {canListAll && (
+          <>
+            <span style={{ width: 1, backgroundColor: 'var(--integration-border)', margin: '0 4px', alignSelf: 'stretch' }} />
+            <Label
+              color={listAllNamespaces ? 'blue' : 'grey'}
+              variant={listAllNamespaces ? 'filled' : 'outline'}
+              onClick={() => setListAllNamespaces(v => !v)}
+              style={{ cursor: 'pointer' }}
+            >
+              All namespaces
+            </Label>
+          </>
+        )}
       </div>
+      )}
 
-      {error && (
+      {!showCreate && error && (
         <Alert variant="danger" isInline title={`Error loading flows: ${error}`} style={{ marginBottom: '12px' }} />
       )}
 
@@ -649,46 +678,65 @@ const IntegrationFlowPage: React.FC = () => {
               Customize the route below to fit your use case, then click Create. The flow will be fully independent after creation.
             </Alert>
           )}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-            <TextInput
-              value={newName}
-              onChange={(_event, value) => setNewName(value)}
-              onKeyDown={(e) => e.key === 'Enter' && !templateLoaded && handleCreate()}
-              placeholder="flow-name"
-              aria-label="Flow name"
-              style={{ width: '220px' }}
-            />
-            <TextInput
-              value={createNamespace}
-              onChange={(_event, value) => setCreateNamespace(value)}
-              placeholder="namespace"
-              aria-label="Target namespace"
-              style={{ width: '200px' }}
-            />
-            <FormSelect
-              value={newEngine}
-              onChange={(_event, value) => setNewEngine(value)}
-              aria-label="Integration type"
-              style={{ width: '150px' }}
-            >
-              {INTEGRATION_TYPES.map(t => (
-                <FormSelectOption key={t.value} value={t.value} label={t.label} />
-              ))}
-            </FormSelect>
+          <div style={{ display: 'flex', alignItems: 'flex-end', gap: '10px', flexWrap: 'wrap' }}>
+            <div>
+              <label htmlFor="create-flow-name" style={{ display: 'block', fontSize: 'var(--integration-font-size-xs)', fontWeight: 600, marginBottom: '4px' }}>
+                Name
+              </label>
+              <TextInput
+                id="create-flow-name"
+                value={newName}
+                onChange={(_event, value) => setNewName(value)}
+                onKeyDown={(e) => e.key === 'Enter' && !templateLoaded && handleCreate()}
+                placeholder="flow-name"
+                aria-label="Flow name"
+                style={{ width: '220px' }}
+              />
+            </div>
+            <div>
+              <label htmlFor="create-flow-namespace" style={{ display: 'block', fontSize: 'var(--integration-font-size-xs)', fontWeight: 600, marginBottom: '4px' }}>
+                Namespace
+              </label>
+              <TextInput
+                id="create-flow-namespace"
+                value={createNamespace}
+                onChange={(_event, value) => setCreateNamespace(value)}
+                placeholder="target-namespace"
+                aria-label="Target namespace"
+                style={{ width: '220px' }}
+              />
+            </div>
+            <div>
+              <label htmlFor="create-flow-type" style={{ display: 'block', fontSize: 'var(--integration-font-size-xs)', fontWeight: 600, marginBottom: '4px' }}>
+                Type
+              </label>
+              <FormSelect
+                id="create-flow-type"
+                value={newEngine}
+                onChange={(_event, value) => setNewEngine(value)}
+                aria-label="Integration type"
+                style={{ width: '150px' }}
+              >
+                {INTEGRATION_TYPES.map(t => (
+                  <FormSelectOption key={t.value} value={t.value} label={t.label} />
+                ))}
+              </FormSelect>
+            </div>
             <Button
               variant="primary"
               onClick={handleCreate}
-              isDisabled={creating || !createNamespace.trim()}
+              isDisabled={creating || !createNamespace.trim() || !newName.trim()}
             >
-              {creating ? 'Creating...' : 'Create'}
+              {creating ? 'Creating...' : `Create in ${createNamespace.trim() || '…'}`}
             </Button>
             <Button variant="secondary" onClick={() => setShowTemplateModal(true)}>
               Use Template...
             </Button>
           </div>
-          <div style={{ marginTop: '6px', fontSize: '11px', color: 'var(--pf-global--Color--200, #6a6e73)' }}>
-            Namespace defaults to the project you have selected
-            {flowNamespace ? ` (${flowNamespace})` : ` (fallback: ${PLATFORM_NAMESPACE})`}.
+          <div style={{ marginTop: '6px', fontSize: 'var(--integration-font-size-xs)', color: 'var(--integration-text-subtle)' }}>
+            The flow is created in the Namespace field above
+            {flowNamespace ? ` (prefilled from project ${flowNamespace})` : ` (prefilled with ${PLATFORM_NAMESPACE})`}.
+            After create you open the designer in that namespace.
           </div>
           {templateDesign && (
             <div style={{ marginTop: '12px' }}>
@@ -750,7 +798,9 @@ const IntegrationFlowPage: React.FC = () => {
         </div>
       )}
 
-      {/* Search + filter bar */}
+      {/* List UI — hidden while creating so large catalogs do not slow the form */}
+      {!showCreate && (
+      <>
       <Toolbar>
         <ToolbarContent>
           <ToolbarItem>
@@ -985,6 +1035,8 @@ const IntegrationFlowPage: React.FC = () => {
             />
           )}
         </>
+      )}
+      </>
       )}
     </PageSection>
   );
