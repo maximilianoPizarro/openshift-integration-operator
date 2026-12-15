@@ -14,8 +14,26 @@
     github: 'https://github.com/maximilianoPizarro/openshift-integration-operator'
   };
 
+  var EXTERNAL = ' target="_blank" rel="noopener noreferrer"';
+
   function mastheadHtml() {
     return (
+      '<a class="site-skip-link" href="#main">Skip to content</a>' +
+      '<div class="site-utility" role="complementary" aria-label="Release and distribution links">' +
+        '<div class="site-utility__inner">' +
+          '<span class="site-utility__item site-utility__item--release">' +
+            'Latest release <a href="' + SITE_RELEASES_URL + '"' + EXTERNAL + ' data-site-version-badge>' + SITE_VERSION + '</a>' +
+          '</span>' +
+          '<span class="site-utility__sep" aria-hidden="true"></span>' +
+          '<span class="site-utility__item">Chart ' + SITE_CHART_VERSION + '</span>' +
+          '<nav class="site-utility__links" aria-label="Distribution">' +
+            '<a href="' + SITE_LINKS.operatorHub + '"' + EXTERNAL + '>OperatorHub</a>' +
+            '<a href="' + SITE_LINKS.artifactHub + '"' + EXTERNAL + '>Artifact Hub</a>' +
+            '<a href="security.html">Security</a>' +
+            '<a href="' + SITE_LINKS.github + '"' + EXTERNAL + '>GitHub</a>' +
+          '</nav>' +
+        '</div>' +
+      '</div>' +
       '<header class="site-masthead" role="banner">' +
         '<div class="site-masthead__brand">' +
           '<button type="button" class="site-masthead__toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">' +
@@ -23,32 +41,42 @@
           '</button>' +
           '<a class="site-masthead__logo" href="index.html">' +
             '<img src="assets/logo.png" alt="" width="28" height="28">' +
-            '<span>OpenShift Integration Operator</span>' +
+            '<span class="site-masthead__logo-text">' +
+              '<span class="site-masthead__logo-name">OpenShift Integration Operator</span>' +
+              '<span class="site-masthead__logo-tagline">Integration lifecycle platform</span>' +
+            '</span>' +
           '</a>' +
         '</div>' +
         '<nav class="site-masthead__nav" id="site-nav" aria-label="Primary">' +
           '<ul class="site-masthead__nav-list">' +
-            '<li><a class="site-masthead__nav-link" href="index.html">Home</a></li>' +
+            '<li><a class="site-masthead__nav-link" href="index.html">Overview</a></li>' +
             '<li><a class="site-masthead__nav-link" href="try-it-now.html">Try It Now</a></li>' +
             '<li><a class="site-masthead__nav-link" href="quickstart.html">Quick Start</a></li>' +
             '<li><a class="site-masthead__nav-link" href="architecture.html">Architecture</a></li>' +
             '<li><a class="site-masthead__nav-link" href="ready-flows.html">Ready Flows</a></li>' +
             '<li class="nav-dropdown">' +
-              '<a class="site-masthead__nav-link" href="#" data-nav-dropdown>Tools ▾</a>' +
+              '<a class="site-masthead__nav-link" href="#" data-nav-dropdown aria-haspopup="true" aria-expanded="false">Platform</a>' +
               '<ul class="nav-dropdown-menu">' +
-                '<li><a href="worker-selector.html">Worker Image Selector</a></li>' +
-                '<li><a href="yaml-generator.html">CR YAML Generator</a></li>' +
-                '<li><a href="examples-catalog.html">Examples Catalog</a></li>' +
-                '<li><a href="security.html">Security Report</a></li>' +
-                '<li><a href="operations.html">Operations</a></li>' +
+                '<li><a href="operations.html">Operations guide</a></li>' +
+                '<li><a href="security.html">Security report</a></li>' +
+                '<li><a href="ai-models-and-mcp.html">AI models &amp; MCP</a></li>' +
                 '<li><a href="troubleshooting.html">Troubleshooting</a></li>' +
               '</ul>' +
             '</li>' +
             '<li class="nav-dropdown">' +
-              '<a class="site-masthead__nav-link" href="#" data-nav-dropdown>About ▾</a>' +
+              '<a class="site-masthead__nav-link" href="#" data-nav-dropdown aria-haspopup="true" aria-expanded="false">Tools</a>' +
               '<ul class="nav-dropdown-menu">' +
-                '<li><a href="comparison.html">Comparison</a></li>' +
-                '<li><a href="migrating-from-camel-k.html">Migrate</a></li>' +
+                '<li><a href="worker-selector.html">Worker image selector</a></li>' +
+                '<li><a href="yaml-generator.html">CR YAML generator</a></li>' +
+                '<li><a href="examples-catalog.html">Examples catalog</a></li>' +
+              '</ul>' +
+            '</li>' +
+            '<li class="nav-dropdown">' +
+              '<a class="site-masthead__nav-link" href="#" data-nav-dropdown aria-haspopup="true" aria-expanded="false">Resources</a>' +
+              '<ul class="nav-dropdown-menu">' +
+                '<li><a href="comparison.html">Platform comparison</a></li>' +
+                '<li><a href="migrating-from-camel-k.html">Migrate from Camel K</a></li>' +
+                '<li><a href="evolution.html">Apache Camel evolution</a></li>' +
                 '<li><a href="faq.html">FAQ</a></li>' +
                 '<li><a href="changelog.html">Changelog</a></li>' +
                 '<li><a href="contributing.html">Contribute</a></li>' +
@@ -60,29 +88,81 @@
     );
   }
 
+  function footerColumn(title, links) {
+    var items = links
+      .map(function (l) {
+        return '<li><a href="' + l[0] + '"' + (l[2] ? EXTERNAL : '') + '>' + l[1] + '</a></li>';
+      })
+      .join('');
+    return (
+      '<div class="site-footer__col">' +
+        '<h2 class="site-footer__col-title">' + title + '</h2>' +
+        '<ul>' + items + '</ul>' +
+      '</div>'
+    );
+  }
+
   function footerHtml() {
     return (
       '<footer class="site-footer">' +
         '<div class="container">' +
-          '<p>Built by <a href="https://github.com/maximilianoPizarro"><strong>maximilianoPizarro</strong></a></p>' +
-          '<nav class="site-footer__links" aria-label="Footer">' +
-            '<a href="index.html">Home</a>' +
-            '<a href="try-it-now.html">Try It Now</a>' +
-            '<a href="quickstart.html">Guide</a>' +
-            '<a href="architecture.html">Architecture</a>' +
-            '<a href="ready-flows.html">Ready Flows</a>' +
-            '<a href="examples-catalog.html">Examples Catalog</a>' +
-            '<a href="comparison.html">Comparison</a>' +
-            '<a href="worker-selector.html">Tools</a>' +
-            '<a href="faq.html">FAQ</a>' +
-            '<a href="contributing.html">Contribute</a>' +
-            '<a href="' + SITE_LINKS.github + '" target="_blank" rel="noopener noreferrer">GitHub</a>' +
-            '<a href="security.html">Security</a>' +
-            '<a href="' + SITE_LINKS.operatorHub + '" target="_blank" rel="noopener noreferrer">OperatorHub</a>' +
-            '<a href="' + SITE_LINKS.artifactHub + '" target="_blank" rel="noopener noreferrer">Artifact Hub</a>' +
-            '<a href="' + SITE_LINKS.artifactHubSecurity + '" target="_blank" rel="noopener noreferrer">Security report</a>' +
-          '</nav>' +
-          '<p>Licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.</p>' +
+          '<div class="site-footer__top">' +
+            '<div class="site-footer__brand">' +
+              '<a class="site-footer__logo" href="index.html">' +
+                '<img src="assets/logo.png" alt="" width="32" height="32">' +
+                '<span>OpenShift Integration Operator</span>' +
+              '</a>' +
+              '<p class="site-footer__blurb">' +
+                'The lifecycle layer for Apache Camel and CNCF SonataFlow on OpenShift — ' +
+                'visual design, GitOps delivery, and real-time observability from a single custom resource.' +
+              '</p>' +
+              '<p class="site-footer__release">' +
+                'Current release <a href="' + SITE_RELEASES_URL + '"' + EXTERNAL + ' data-site-version-badge>' + SITE_VERSION + '</a>' +
+                ' · Helm chart ' + SITE_CHART_VERSION +
+              '</p>' +
+            '</div>' +
+            '<div class="site-footer__cols">' +
+              footerColumn('Get started', [
+                ['try-it-now.html', 'Try it now'],
+                ['quickstart.html', 'Quick start'],
+                ['ready-flows.html', 'Ready flows'],
+                ['examples-catalog.html', 'Examples catalog'],
+                ['yaml-generator.html', 'CR YAML generator']
+              ]) +
+              footerColumn('Documentation', [
+                ['architecture.html', 'Architecture'],
+                ['operations.html', 'Operations'],
+                ['ai-models-and-mcp.html', 'AI models & MCP'],
+                ['troubleshooting.html', 'Troubleshooting'],
+                ['changelog.html', 'Changelog']
+              ]) +
+              footerColumn('Distribution', [
+                [SITE_LINKS.operatorHub, 'OperatorHub', true],
+                [SITE_LINKS.artifactHub, 'Artifact Hub', true],
+                [SITE_LINKS.artifactHubSecurity, 'Artifact Hub security report', true],
+                ['security.html', 'Vulnerability dashboard'],
+                [SITE_RELEASES_URL, 'Release notes', true]
+              ]) +
+              footerColumn('Project', [
+                [SITE_LINKS.github, 'Source code', true],
+                [SITE_LINKS.github + '/issues', 'Issue tracker', true],
+                ['contributing.html', 'Contribute a flow'],
+                [SITE_LINKS.github + '/blob/main/SECURITY.md', 'Report a vulnerability', true],
+                [SITE_LINKS.github + '/blob/main/CODE_OF_CONDUCT.md', 'Code of conduct', true]
+              ]) +
+            '</div>' +
+          '</div>' +
+          '<div class="site-footer__bottom">' +
+            '<p class="site-footer__legal">' +
+              'Licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0"' + EXTERNAL + '>Apache License 2.0</a>. ' +
+              'Maintained by <a href="https://github.com/maximilianoPizarro"' + EXTERNAL + '>maximilianoPizarro</a>.' +
+            '</p>' +
+            '<p class="site-footer__disclaimer">' +
+              'Red Hat, OpenShift, and PatternFly are trademarks of Red Hat, Inc. ' +
+              'Apache, Apache Camel, and Apache Kafka are trademarks of the Apache Software Foundation. ' +
+              'This is a community project and is not affiliated with or endorsed by Red Hat, Inc.' +
+            '</p>' +
+          '</div>' +
         '</div>' +
       '</footer>'
     );
@@ -106,18 +186,31 @@
   }
 
   function initDropdowns(header) {
-    header.querySelectorAll('[data-nav-dropdown]').forEach(function (trigger) {
+    var triggers = header.querySelectorAll('.nav-dropdown > .site-masthead__nav-link[href="#"]');
+
+    function closeAll(except) {
+      triggers.forEach(function (t) {
+        if (t === except) return;
+        t.parentElement.classList.remove('is-open');
+        t.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    triggers.forEach(function (trigger) {
       trigger.addEventListener('click', function (e) {
         e.preventDefault();
-        trigger.parentElement.classList.toggle('is-open');
+        var open = trigger.parentElement.classList.toggle('is-open');
+        trigger.setAttribute('aria-expanded', String(open));
+        if (open) closeAll(trigger);
       });
     });
-    header.querySelectorAll('.nav-dropdown > .site-masthead__nav-link[href="#"]').forEach(function (trigger) {
-      if (trigger.hasAttribute('data-nav-dropdown')) return;
-      trigger.addEventListener('click', function (e) {
-        e.preventDefault();
-        trigger.parentElement.classList.toggle('is-open');
-      });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeAll(null);
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!header.contains(e.target)) closeAll(null);
     });
   }
 
@@ -130,12 +223,19 @@
     if (!nav || !toggle || !header) return;
 
     var activePage = currentPage();
-    nav.querySelectorAll('.site-masthead__nav-link[href]').forEach(function (link) {
+    nav.querySelectorAll('a[href]').forEach(function (link) {
       var href = link.getAttribute('href');
       if (!href || href === '#') return;
-      if (href === activePage + '.html' || (activePage === 'index' && href === 'index.html')) {
-        link.classList.add('is-active');
-        link.setAttribute('aria-current', 'page');
+      if (href !== activePage + '.html' && !(activePage === 'index' && href === 'index.html')) return;
+
+      link.classList.add('is-active');
+      link.setAttribute('aria-current', 'page');
+
+      // Surface the active state on the parent dropdown trigger too.
+      var group = link.closest('.nav-dropdown');
+      if (group) {
+        var trigger = group.querySelector('.site-masthead__nav-link');
+        if (trigger) trigger.classList.add('is-active');
       }
     });
 

@@ -157,6 +157,14 @@ Helm `workers.*` sets defaults for **one HPA per IntegrationFlow** worker Deploy
 
 > **Backward compatibility:** The legacy `gitea.*` values still work. If both `git.*` and `gitea.*` are set, the more specific one wins for each env var.
 
+> **Since v0.9.0** these values no longer render inline `env:` entries on the operator Deployment.
+> Non-secret settings are written to ConfigMap `integration-platform-git` and credentials to Secret
+> `integration-git-basic-auth`; both are consumed with `envFrom` and can be edited afterwards from
+> the console or via `PUT /api/platform/git-settings`. A later `helm upgrade` re-applies the chart
+> values and overwrites changes made through the console, so keep `values.yaml` authoritative or use
+> External Secrets. Blank values are replaced with non-empty placeholders: an empty string supplied
+> through `envFrom` overrides the Quarkus default and prevents the operator from starting.
+
 | Parameter | Description | Default |
 |---|---|---|
 | `gitea.url` | (Legacy) Gitea API URL | `""` |
@@ -176,7 +184,21 @@ Helm `workers.*` sets defaults for **one HPA per IntegrationFlow** worker Deploy
 | Parameter | Description | Default |
 |---|---|---|
 | `kaoto.enabled` | Enable Kaoto visual designer | `true` |
+| `kaoto.image.repository` | Designer image | `quay.io/maximilianopizarro/kaoto-bridge` |
+| `kaoto.image.tag` | Designer image tag | `latest` |
 | `kaoto.instanceUrl` | Kaoto instance URL (auto-detected if empty) | `""` |
+| `kaoto.routeHost` | Explicit Route host for the designer | `""` |
+| `kaoto.replicas` | Designer replicas | `1` |
+
+Since v0.9.0 the chart deploys **`kaoto-bridge`** rather than upstream `kaoto-app`. The bridge embeds
+Kaoto's `RouteVisualization` canvas and exchanges `spec.kaotoDesign` with the console plugin over
+`postMessage`, so the designer opens with the flow already loaded and Apply writes the YAML back to
+the custom resource. Set `kaoto.image.repository=quay.io/kaotoio/kaoto-app` and
+`kaoto.image.tag=main` to fall back to the upstream standalone UI — the designer then opens empty and
+requires pasting YAML into the Source tab.
+
+Readiness and liveness probes target `/health` on port 8080. A custom designer image must serve that
+path, or the Deployment will never become Ready.
 
 ### Console Plugin
 

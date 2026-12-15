@@ -14,47 +14,8 @@
   <script defer src="assets/site.js"></script>
 </head>
 <body class="site-page site-page--doc">
-  <header class="site-masthead" role="banner">
-    <div class="site-masthead__brand">
-      <button type="button" class="site-masthead__toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">
-        <span class="site-masthead__toggle-icon" aria-hidden="true"></span>
-      </button>
-      <a class="site-masthead__logo" href="index.html">
-        <img src="assets/logo.png" alt="" width="28" height="28">
-        <span>OpenShift Integration Operator</span>
-      </a>
-    </div>
-    <nav class="site-masthead__nav" id="site-nav" aria-label="Primary">
-      <ul class="site-masthead__nav-list">
-        <li><a class="site-masthead__nav-link" href="index.html">Home</a></li>
-        <li><a class="site-masthead__nav-link" href="try-it-now.html">Try It Now</a></li>
-        <li><a class="site-masthead__nav-link" href="quickstart.html">Quick Start</a></li>
-        <li><a class="site-masthead__nav-link" href="architecture.html">Architecture</a></li>
-        <li><a class="site-masthead__nav-link" href="ready-flows.html">Ready Flows</a></li>
-        <li class="nav-dropdown">
-          <a class="site-masthead__nav-link" href="#" onclick="event.preventDefault(); this.parentElement.classList.toggle('is-open');">Tools ▾</a>
-          <ul class="nav-dropdown-menu">
-            <li><a href="worker-selector.html">Worker Image Selector</a></li>
-            <li><a href="yaml-generator.html">CR YAML Generator</a></li>
-            <li><a href="examples-catalog.html">Examples Catalog</a></li>
-            <li><a href="security.html">Security Report</a></li>
-            <li><a href="operations.html">Operations</a></li>
-            <li><a href="troubleshooting.html">Troubleshooting</a></li>
-          </ul>
-        </li>
-        <li class="nav-dropdown">
-          <a class="site-masthead__nav-link" href="#" onclick="event.preventDefault(); this.parentElement.classList.toggle('is-open');">About ▾</a>
-          <ul class="nav-dropdown-menu">
-            <li><a href="comparison.html">Comparison</a></li>
-            <li><a href="migrating-from-camel-k.html">Migrate</a></li>
-            <li><a href="faq.html">FAQ</a></li>
-            <li><a href="changelog.html">Changelog</a></li>
-            <li><a href="contributing.html">Contribute</a></li>
-          </ul>
-        </li>
-      </ul>
-    </nav>
-  </header>
+  <div id="site-masthead"></div>
+
 
 <header class="page-header">
     <div class="container">
@@ -69,7 +30,7 @@
     </div>
   </header>
 
-  <main class="site-main site-main--compact">
+  <main id="main" class="site-main site-main--compact">
     <div class="container">
       <section class="doc-section" id="high-level">
         <h2>High-Level Architecture</h2>
@@ -92,7 +53,11 @@
           </div>
           <div class="component-card">
             <h4>Console Plugin</h4>
-            <p>Dynamic OpenShift Console plugin with Integration Flows list view, embedded Kaoto designer, and live telemetry overlay on the canvas.</p>
+            <p>Dynamic OpenShift Console plugin (Console SDK 4.22) with Integration Flows list view, embedded Kaoto designer, GitOps settings, and live telemetry overlay on the canvas.</p>
+          </div>
+          <div class="component-card">
+            <h4>Kaoto Bridge</h4>
+            <p>Designer host iframed by the console plugin. Wraps Kaoto's <code>RouteVisualization</code> canvas and exchanges <code>kaotoDesign</code> YAML with the custom resource over <code>postMessage</code>.</p>
           </div>
           <div class="component-card">
             <h4>Workers</h4>
@@ -101,6 +66,10 @@
           <div class="component-card">
             <h4>GitOps Layer</h4>
             <p>Gitea stores scaffolded source; Tekton <code>integration-flow-build</code> pipeline builds container images; ArgoCD syncs deployments to target clusters.</p>
+          </div>
+          <div class="component-card">
+            <h4>Platform Configuration</h4>
+            <p>ConfigMap <code>integration-platform-git</code> and Secret <code>integration-git-basic-auth</code> feed the operator through <code>envFrom</code>, and are editable at runtime via <code>/api/platform/git-settings</code>.</p>
           </div>
         </div>
       </section>
@@ -131,17 +100,22 @@
             <tr>
               <td><strong>Operator</strong></td>
               <td>Java, Quarkus, Quarkus Operator SDK</td>
-              <td>Quarkus 3.36.1, Java 17/21, Operator SDK 7.7.5</td>
+              <td>Quarkus 3.40.2, Java 17 bytecode on Java 21, Operator SDK 7.8.0</td>
             </tr>
             <tr>
               <td><strong>Console Plugin</strong></td>
               <td>TypeScript, React, PatternFly, Webpack, OpenShift Dynamic Plugin SDK</td>
-              <td>React 17, PatternFly 6, Plugin SDK 4.21.0</td>
+              <td>React 18, react-router 7, PatternFly ~6.4, Plugin SDK 4.22</td>
+            </tr>
+            <tr>
+              <td><strong>Kaoto Bridge</strong></td>
+              <td>TypeScript, React, Vite, Kaoto <code>RouteVisualization</code>, nginx on UBI 9</td>
+              <td>Kaoto 2.14, Camel catalog 0.10.x, React 19, Vite 6</td>
             </tr>
             <tr>
               <td><strong>Workers (Runtime)</strong></td>
               <td>Apache Camel, Camel Quarkus, SonataFlow, OpenTelemetry</td>
-              <td>Quarkus 3.36.1 (Camel 4.x), Java 21</td>
+              <td>Quarkus 3.40.2 (Camel 4.x), Java 21</td>
             </tr>
             <tr>
               <td><strong>GitOps Layer</strong></td>
@@ -552,27 +526,7 @@ Content-Type: application/json
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p>Built by <a href="https://github.com/maximilianoPizarro"><strong>maximilianoPizarro</strong></a></p>
-      <nav class="site-footer__links" aria-label="Footer">
-        <a href="index.html">Home</a>
-        <a href="try-it-now.html">Try It Now</a>
-        <a href="quickstart.html">Guide</a>
-        <a href="architecture.html">Architecture</a>
-        <a href="ready-flows.html">Ready Flows</a>
-        <a href="examples-catalog.html">Examples Catalog</a>
-            <li><a href="security.html">Security Report</a></li>
-        <a href="worker-selector.html">Tools</a>
-        <a href="faq.html">FAQ</a>
-        <a href="contributing.html">Contribute</a>
-        <a href="https://github.com/maximilianoPizarro/openshift-integration-operator" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://operatorhub.io/operator/openshift-integration-operator" target="_blank" rel="noopener noreferrer">OperatorHub</a>
-        <a href="https://artifacthub.io/packages/helm/openshift-integration-operator/openshift-integration-operator" target="_blank" rel="noopener noreferrer">Artifact Hub</a>
-        <a href="https://artifacthub.io/packages/helm/openshift-integration-operator/openshift-integration-operator?tab=security-report" target="_blank" rel="noopener noreferrer">Security report</a>
-      </nav>
-      <p>Licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.</p>
-    </div>
-  </footer>
+  <div id="site-footer"></div>
+
 </body>
 </html>

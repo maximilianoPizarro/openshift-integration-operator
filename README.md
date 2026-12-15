@@ -10,7 +10,8 @@
 </p>
 
 <p align="center">
-  Apache Camel + CNCF SonataFlow, visual Kaoto designer, MCP/AI integration, and native Kubernetes orchestration.
+  Apache Camel + CNCF SonataFlow, visual Kaoto designer, MCP/AI integration, and native Kubernetes orchestration.<br>
+  One <code>IntegrationFlow</code> custom resource covers the whole path from a drafted route to a scaled, observable workload.
 </p>
 
 <p align="center">
@@ -30,8 +31,8 @@
   <a href="https://maximilianopizarro.github.io/openshift-integration-operator/security.html">Vulnerability dashboard</a> ·
   <a href="https://maximilianopizarro.github.io/openshift-integration-operator/architecture.html">Architecture</a> ·
   <a href="https://maximilianopizarro.github.io/openshift-integration-operator/quickstart.html">Quick Start</a> ·
-  <a href="https://maximilianopizarro.github.io/openshift-integration-operator/ready-flows.html">Ready Flows (200+)</a> ·
-  <a href="https://maximilianopizarro.github.io/openshift-integration-operator/examples-catalog.html">Examples (255)</a> ·
+  <a href="https://maximilianopizarro.github.io/openshift-integration-operator/ready-flows.html">Ready Flows (265)</a> ·
+  <a href="https://maximilianopizarro.github.io/openshift-integration-operator/examples-catalog.html">Examples (260+)</a> ·
   <a href="https://maximilianopizarro.github.io/openshift-integration-operator/contributing.html">Contribute Flows</a>
 </p>
 
@@ -39,14 +40,36 @@
 
 **Who is this for?** Platform engineers (CRD, GitOps, multicluster OLM), integration tech leads [migrating from Camel K or Fuse](https://maximilianopizarro.github.io/openshift-integration-operator/migrating-from-camel-k.html), and architecture evaluators comparing [Camel K, Fuse, and MuleSoft](https://maximilianopizarro.github.io/openshift-integration-operator/index.html#comparison) on the landing page.
 
+| | |
+|---|---|
+| **Current release** | `v0.9.0` — Helm chart `0.9.0` |
+| **Supported platforms** | OpenShift 4.14 → 5.0 (Console SDK 4.22 plugin), Kubernetes ≥ 1.27 |
+| **Runtime** | Quarkus 3.40.2, Camel Quarkus, Java 17 bytecode on a Java 21 runtime |
+| **Distribution** | [OperatorHub](https://operatorhub.io/operator/openshift-integration-operator) · [Artifact Hub](https://artifacthub.io/packages/helm/openshift-integration-operator/openshift-integration-operator) · `quay.io/maximilianopizarro/*` |
+| **License** | Apache 2.0 |
+
+## What's new in v0.9.0
+
+| Area | Change |
+|------|--------|
+| **OpenShift 5.0 support** | Console dynamic plugin rebuilt on Console SDK `4.22` (React 18, `react-router` 7, PatternFly ~6.4, `@console/pluginAPI >=4.22.0-0`). |
+| **Kaoto host bridge** | New `kaoto-bridge` image embeds the Kaoto `RouteVisualization` canvas and syncs `kaotoDesign` with the CR over `postMessage` — no more pasting YAML into the Source tab. |
+| **GitOps settings UI** | `GET/PUT /api/platform/git-settings` reads and writes ConfigMap `integration-platform-git` and Secret `integration-git-basic-auth`. Passwords are never returned. |
+| **Security rebuild** | Quarkus `3.40.2` (Netty ≥ 4.1.140) and quarkus-operator-sdk `7.8.0` across the operator and all nine worker images, on refreshed UBI 9 bases. |
+| **Camel 4.22 catalog** | 22 new ready-flow templates for schemes already covered by the worker tiers (scheduler, controlbus, AWS SES, NATS, MinIO, and more). |
+| **Console proxy stability** | The `ConsolePlugin` proxy is re-reconciled onto HTTPS 8443 every 60s, removing 502s on logs, telemetry, and lifecycle actions. |
+
+Full history: [Changelog](https://maximilianopizarro.github.io/openshift-integration-operator/changelog.html).
+
 ## Features
 
 - **Five Integration Types** — Run Camel Routes, Kamelets, Pipes, Tests, or SonataFlow workflows from a single `IntegrationFlow` CR
 - **Quick Try (Ephemeral) Mode** — Deploy and test flows directly in the cluster without Git or ArgoCD; configurable TTL, extend, and promote to GitOps
 - **Multi-Provider Git** — Connect to Gitea, GitHub, or GitLab for scaffolded worker source with auto-detection
-- **Visual Designer** — Embedded Kaoto canvas in the OpenShift Console for drag-and-drop flow design
+- **Visual Designer** — Embedded Kaoto canvas in the OpenShift Console, with load/save straight to the `IntegrationFlow` CR
 - **GitOps Native** — Scaffold to Gitea → Tekton builds Quarkus worker images → Argo CD syncs `base/` manifests
-- **Template Catalog** — Browse 265+ ready flows from the console create form (`docs/flow-catalog.json`)
+- **Runtime GitOps Configuration** — Change provider, URL, organisation, and credentials from the console; no Helm upgrade required
+- **Template Catalog** — Browse 265 ready flows across 21 categories from the console create form (`docs/flow-catalog.json`)
 - **MCP/AI Ready** — Model Context Protocol bridge for discovering and invoking AI tools in flows
 - **Observable** — OpenTelemetry instrumentation with real-time SSE telemetry for canvas node coloring
 - **Auto-scaling Workers** — One HPA v2 per IntegrationFlow worker Deployment (CPU and memory)
@@ -75,8 +98,8 @@
 ```mermaid
 flowchart TB
     subgraph Console["OpenShift Console"]
-        Plugin["Console Plugin"]
-        Kaoto["Kaoto Designer"]
+        Plugin["Console Plugin (SDK 4.22)"]
+        Kaoto["Kaoto Bridge (iframe)"]
         Telemetry["Telemetry Overlay"]
     end
 
@@ -85,6 +108,7 @@ flowchart TB
         Scaffold["Scaffolding Service"]
         Ephemeral["Ephemeral Runtime Service"]
         GitOps["GitOps Service"]
+        GitCfg["Git Settings API"]
         MCP["MCP Bridge API"]
         SSE["Telemetry SSE API"]
     end
@@ -102,8 +126,10 @@ flowchart TB
     end
 
     User((User)) --> Plugin
-    Plugin --> Kaoto
+    Plugin <-->|postMessage: load / save design| Kaoto
     Plugin --> Telemetry
+    Plugin -->|provider, URL, credentials| GitCfg
+    GitCfg -->|ConfigMap + Secret| GitOps
     Telemetry --> SSE
 
     User -->|IntegrationFlow CR| Reconciler
@@ -129,7 +155,7 @@ See the full [Architecture Documentation](docs/architecture.html) for CRD detail
 
 ### Prerequisites
 
-- OpenShift 4.14+
+- OpenShift 4.14 through 5.0 (the dynamic console plugin targets Console SDK 4.22; vanilla Kubernetes ≥ 1.27 works without the plugin)
 - Helm 3
 - `oc` CLI
 - For **GitOps mode**: Git server (Gitea, GitHub, or GitLab), ArgoCD, and Tekton Pipelines
@@ -376,6 +402,8 @@ Ephemeral flows auto-select the optimal worker image based on detected Camel com
 | `camel-worker-cloud` | + aws2-s3/sqs/sns, azure, google |
 | `camel-worker-ai` | + langchain4j-chat, djl |
 | `camel-worker-full` | 80+ extensions (fallback for multi-domain) |
+| `camel-yaml-worker` | Generic YAML-DSL runner used by scaffolded GitOps workers |
+| `camel-test-runner` | `integrationType: TEST` executions |
 
 **How auto-selection works:** The `EphemeralWorkerImageResolver` parses the `kaotoDesign` YAML to extract all `uri:` component schemes (e.g. `kafka`, `platform-http`, `sql`). It then iterates through tiers from smallest (core) to largest, picking the first tier whose component set covers all detected schemes. If components span multiple domains (e.g. kafka + sql), it falls back to `camel-worker-full`.
 
@@ -386,7 +414,7 @@ spec:
   deploymentMode: EPHEMERAL
   ephemeral:
     ttlSeconds: 3600
-    workerImage: quay.io/maximilianopizarro/camel-worker-messaging:v0.8.0
+    workerImage: quay.io/maximilianopizarro/camel-worker-messaging:v0.9.0
 ```
 
 This is useful when you know the target domain or want to pin a specific image version. Set `ephemeral.preferFullWorker: true` in operator config to always use the full image globally.
@@ -397,31 +425,39 @@ This is useful when you know the target domain or want to pin a specific image v
 openshift-integration-operator/
 ├── src/main/java/io/platform/
 │   ├── api/v1alpha1/          # IntegrationFlow CRD types + DeploymentMode enum
-│   ├── operator/              # Reconciler controller
+│   ├── operator/              # Reconcilers: IntegrationFlow, ConsolePlugin, Kaoto
 │   ├── ephemeral/             # Ephemeral runtime deployers (Quick Try mode)
+│   ├── lifecycle/             # Lifecycle + platform REST APIs (logs, git-settings)
 │   ├── service/               # Scaffolding, GitOps, GitOpsManifestGenerator
 │   │   └── git/               # GitProvider interface + Gitea/GitHub/GitLab impls
 │   ├── telemetry/             # SSE telemetry API
 │   └── mcp/                   # MCP bridge API
-├── console-plugin/            # OpenShift Console dynamic plugin
+├── console-plugin/            # OpenShift Console dynamic plugin (Console SDK 4.22)
 │   ├── src/components/        # React UI (Kaoto, telemetry overlay)
 │   └── console-extensions.json
+├── kaoto-bridge/              # Kaoto host image — RouteVisualization + postMessage CR sync
+│   ├── src/App.tsx            # Bridge protocol (load / request-save / update)
+│   ├── nginx.conf             # Static server on 8080 with /health
+│   └── Dockerfile
+├── workers/                   # Nine prebuilt Camel Quarkus worker images
 ├── helm/openshift-integration-operator/
-│   ├── templates/             # Operator, HPA, ConsolePlugin, Kaoto manifests
+│   ├── templates/             # Operator, HPA, ConsolePlugin, Kaoto, Git ConfigMap/Secret
 │   ├── values.yaml
 │   └── Chart.yaml
-├── docs/                        # GitHub Pages site
+├── docs/                        # GitHub Pages site + Helm repository index
 │   ├── index.html
 │   ├── architecture.html
 │   ├── quickstart.html
 │   ├── operations.html
+│   ├── flow-catalog.json      # 265 ready flows served to every cluster
 │   └── artifacthub-repo.yml
 ├── k8s/
-│   ├── examples/              # GitOps (01–08) + ephemeral (09–21) IntegrationFlows
+│   ├── examples/              # GitOps (01–08) + ephemeral (09–22) + ephemeral-ai/
 │   └── bootstrap/             # Camel K IntegrationPlatform for Pipe/Kamelet
 ├── scripts/
 │   ├── deploy-cluster.sh      # Binary-build operator + plugin, Helm upgrade
 │   ├── validate-ready-flows.js
+│   ├── validate-docs-versions.sh
 │   └── extract-flow-catalog.js
 ├── .cursor/skills/            # Agent skills: deploy, gitops-examples, ephemeral, plugin
 ├── .github/workflows/
@@ -433,10 +469,10 @@ openshift-integration-operator/
 
 ### Requirements
 
-- JDK 17+ (JDK 21 recommended for runtime; bytecode targets Java 17)
+- JDK 21 (CI builds and tests on 21; the compiler plugin emits Java 17 bytecode)
 - Maven 3.9+
-- Node.js 18+ (for console plugin)
-- Docker (for container builds)
+- Node.js 18+ for the console plugin; Node.js 22 for `kaoto-bridge`
+- Docker or Podman (for container builds)
 
 ### Run the Operator Locally
 
@@ -456,6 +492,12 @@ The operator exposes REST endpoints at `http://localhost:8080`:
 | `POST /api/flows/{name}/ephemeral/extend?seconds=` | Extend ephemeral TTL |
 | `POST /api/flows/{name}/promote-to-gitops` | Promote ephemeral flow to GitOps |
 | `GET /api/flows/{name}/logs` | Fetch worker pod logs (console Logs tab) |
+| `GET /api/platform/git-settings` | Read GitOps provider settings (passwords never returned) |
+| `PUT /api/platform/git-settings` | Update provider, URL, org, and credentials |
+| `POST /api/platform/git-settings/test` | Connectivity check against the configured Git host |
+
+In the cluster the same endpoints are reached over HTTPS on port 8443 and proxied by the console at
+`/api/proxy/plugin/integration-console-plugin/backend`.
 
 ### Build Console Plugin
 
@@ -473,6 +515,31 @@ docker build -f console-plugin/Dockerfile \
 ```
 
 The plugin proxies API calls through `/api/proxy/plugin/integration-console-plugin/backend` (telemetry, lifecycle, logs).
+
+### Build the Kaoto Bridge
+
+`kaoto-bridge/` is the designer host that the console iframes. It wraps Kaoto's `RouteVisualization`
+component and exchanges the route YAML with the console plugin over `postMessage`:
+
+| Message | Direction | Purpose |
+|---------|-----------|---------|
+| `kaoto-bridge-ready` | bridge → console | Bridge mounted and listening |
+| `kaoto-load-design` | console → bridge | Load `spec.kaotoDesign` into the canvas |
+| `kaoto-request-save` | console → bridge | Ask for the current YAML (Apply/Save) |
+| `kaoto-design-update` | bridge → console | Return edited YAML, or stream live edits |
+
+```bash
+cd kaoto-bridge
+npm ci --legacy-peer-deps
+npm run build          # Vite build into dist/
+
+docker build -f kaoto-bridge/Dockerfile \
+  -t quay.io/maximilianopizarro/kaoto-bridge:dev kaoto-bridge
+```
+
+Point the operator at a different designer with `--set kaoto.image.repository=...`
+and `--set kaoto.image.tag=...`; `quay.io/kaotoio/kaoto-app:main` restores the upstream
+standalone Kaoto UI (without CR sync).
 
 ### Build Container Image
 
@@ -492,11 +559,11 @@ docker build -f src/main/docker/Dockerfile.jvm \
 
 ```bash
 # Publish (CI or local)
-gh workflow run build-push-quay.yml -f image_tag=v0.8.0
-# or: podman login quay.io && VERSION_TAG=v0.8.0 ./scripts/publish-quay.sh
+gh workflow run build-push-quay.yml -f image_tag=v0.9.0
+# or: podman login quay.io && VERSION_TAG=v0.9.0 ./scripts/publish-quay.sh
 
 operator-sdk cleanup openshift-integration-operator -n openshift-integration
-operator-sdk run bundle quay.io/maximilianopizarro/openshift-integration-operator-bundle:v0.8.0 \
+operator-sdk run bundle quay.io/maximilianopizarro/openshift-integration-operator-bundle:v0.9.0 \
   --namespace openshift-integration \
   --install-mode AllNamespaces \
   --timeout 10m
@@ -513,8 +580,8 @@ helm upgrade --install openshift-integration-operator \
   helm/openshift-integration-operator \
   --namespace openshift-integration \
   --create-namespace \
-  --set operator.image.tag=v0.8.0 \
-  --set consolePlugin.image.tag=v0.8.0 \
+  --set operator.image.tag=v0.9.0 \
+  --set consolePlugin.image.tag=v0.9.0 \
   --set gitea.password='your-gitea-password' \
   --set tekton.approvalEnabled=false
 ```
@@ -529,22 +596,29 @@ Agent-oriented deploy guides live in `.cursor/skills/` (`deploy-to-openshift`, `
 
 | Workflow | Trigger | Jobs |
 |----------|---------|------|
-| **Build and push to Quay.io** | Push to `main`, tags `v*`, manual dispatch | `test` (Java 17+21), `validate-catalog`, `helm-lint`, `build-jvm`, `build-console-plugin`, `build-camel-workers`, `helm-publish` |
+| **Build and push to Quay.io** | Push to `main`, tags `v*`, manual dispatch | `test` (Java 21), `validate-catalog`, `helm-lint`, `build-jvm`, `build-console-plugin`, `build-kaoto-bridge`, `build-camel-workers`, `helm-publish` |
 | **pages build and deployment** | Push to `main` | GitHub Pages (docs + Helm repo index) |
+
+`validate-catalog` runs three gates: `validate-catalog.py` (Camel component names),
+`validate-ready-flows.js` (flow catalog schema and ownership), and `validate-docs-versions.sh`
+(no stale release strings in the published docs).
 
 Images published on every `main` push:
 
 ```
 quay.io/maximilianopizarro/openshift-integration-operator:latest
 quay.io/maximilianopizarro/integration-console-plugin:latest
+quay.io/maximilianopizarro/kaoto-bridge:latest
 quay.io/maximilianopizarro/camel-worker-{core,messaging,http,data,cloud,ai,full}:latest
+quay.io/maximilianopizarro/camel-{yaml-worker,test-runner}:latest
 ```
 
-Version tags (`v0.8.0`) are added on git tag push. Validate flow catalog locally before push:
+Version tags (`v0.9.0`) are added on git tag push. Validate flow catalog locally before push:
 
 ```bash
 node scripts/validate-ready-flows.js
 python3 scripts/validate-catalog.py
+bash scripts/validate-docs-versions.sh
 ```
 
 Helm charts are served from GitHub Pages:
@@ -622,7 +696,7 @@ operator-sdk bundle validate target/bundle/openshift-integration-operator \
 
 # Build bundle image
 docker build -f target/bundle/openshift-integration-operator/bundle.Dockerfile \
-  -t quay.io/yourorg/openshift-integration-operator-bundle:v0.2.0 .
+  -t quay.io/yourorg/openshift-integration-operator-bundle:v0.9.0 .
 ```
 
 ### Required CSV Annotations
@@ -636,9 +710,40 @@ The generated CSV must include these annotations for OperatorHub:
 
 ### Publishing Steps
 1. Fork [community-operators](https://github.com/k8s-operatorhub/community-operators)
-2. Copy bundle to `operators/openshift-integration-operator/0.2.0/`
+2. Copy bundle to `operators/openshift-integration-operator/0.9.0/` (directory name must match the CSV version)
 3. Submit PR — CI validates CSV, CRD ownership, RBAC, and metadata
 4. After merge, operator appears on OperatorHub.io within 24h
+
+## GitOps Settings
+
+As of v0.9.0 the operator reads its Git provider configuration from cluster resources instead of
+baked-in Deployment environment variables:
+
+| Resource | Holds | Keys |
+|----------|-------|------|
+| ConfigMap `integration-platform-git` | Non-secret settings | `GIT_PROVIDER`, `GIT_URL`, `GIT_ORG`, `GITEA_URL`, `GITEA_ORG`, `GITHUB_URL`, `GITLAB_URL` |
+| Secret `integration-git-basic-auth` | Credentials | `username`, `password`, `GIT_USERNAME`, `GIT_PASSWORD`, `GITEA_*`, `GITHUB_TOKEN`, `GITLAB_TOKEN` |
+
+Both are mounted with `envFrom` (`optional: true`), so Helm seeds them at install time and they can be
+updated afterwards from the **Platform Status** page in the console or through the REST API:
+
+```bash
+# Read current settings — the password is never returned, only `passwordConfigured`
+curl -s https://<operator-route>/api/platform/git-settings
+
+# Update provider and credentials
+curl -X PUT https://<operator-route>/api/platform/git-settings \
+  -H 'Content-Type: application/json' \
+  --data '{"provider":"github","url":"https://api.github.com","org":"acme","username":"ci-bot","password":"<token>"}'
+```
+
+> **Never write blank values.** An empty string in the ConfigMap overrides the Quarkus default through
+> `envFrom` and the operator fails to start with `Failed to load config for gitea.url`. The Helm chart
+> and the REST API both substitute non-blank placeholders for this reason.
+
+Changing settings annotates the operator Deployment so the pod restarts and Quarkus re-reads the
+`GIT_*` environment. Roll out manually if your cluster blocks that:
+`oc rollout restart deploy/openshift-integration-operator -n openshift-integration`.
 
 ## Secrets Management
 
@@ -646,7 +751,7 @@ Git credentials should **not** be committed in `values.yaml`. Supported patterns
 
 | Provider | Helm value | Description |
 |----------|------------|-------------|
-| `values` | `git.password` / `gitea.password` | Dev only — plain env vars |
+| `values` | `git.password` / `gitea.password` | Dev only — seeds Secret `integration-git-basic-auth` |
 | `external-secrets` | `secrets.externalSecrets.enabled: true` | Sync from Vault/AWS/Azure via [External Secrets Operator](https://docs.redhat.com/en/documentation/openshift_container_platform/4.19/html/security_and_compliance/external-secrets-operator-for-red-hat-openshift) |
 | `sealed-secrets` | Documented in `docs/operations.html` | Encrypt secrets for GitOps repos |
 
@@ -712,14 +817,32 @@ For GitOps flows, the operator scaffolds a Quarkus project to Gitea (`pom.xml`, 
 
 Placeholder git hosts (`gitea.example.com`) are rewritten to the configured Gitea URL. Ephemeral workers auto-select the smallest image covering detected Camel components (`core`, `messaging`, `http`, `data`, `cloud`, `ai`, or `full`). Set `ephemeral.preferFullWorker: false` (default) for tier selection.
 
+## Project Governance
+
+| Document | Purpose |
+|----------|---------|
+| [CONTRIBUTING.md](CONTRIBUTING.md) | How to propose changes and run the test gates |
+| [GOVERNANCE.md](GOVERNANCE.md) | Decision-making and maintainer roles |
+| [SECURITY.md](SECURITY.md) | Supported versions and private vulnerability reporting |
+| [SECURITY_SELF_ASSESSMENT.md](SECURITY_SELF_ASSESSMENT.md) | Threat model and security posture |
+| [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | Expected conduct in project spaces |
+| [RELEASING.md](RELEASING.md) | Release and image-tagging procedure |
+| [ADOPTERS.md](ADOPTERS.md) | Organisations running the operator |
+
 ## License
 
 This project is licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 
+Red Hat, OpenShift, and PatternFly are trademarks of Red Hat, Inc. Apache, Apache Camel, and Apache
+Kafka are trademarks of the Apache Software Foundation. This is a community project and is not
+affiliated with or endorsed by Red Hat, Inc.
+
 ---
 
 <p align="center">
-  Built by <a href="https://github.com/maximilianoPizarro"><strong>maximilianoPizarro</strong></a>
+  Maintained by <a href="https://github.com/maximilianoPizarro"><strong>maximilianoPizarro</strong></a>
   ·
-  <a href="https://maximilianopizarro.github.io/openshift-integration-operator/">GitHub Pages</a>
+  <a href="https://maximilianopizarro.github.io/openshift-integration-operator/">Documentation</a>
+  ·
+  <a href="https://github.com/maximilianoPizarro/openshift-integration-operator/issues">Issue tracker</a>
 </p>

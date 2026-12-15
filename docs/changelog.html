@@ -48,47 +48,8 @@
   </style>
 </head>
 <body class="site-page site-page--doc">
-  <header class="site-masthead" role="banner">
-    <div class="site-masthead__brand">
-      <button type="button" class="site-masthead__toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">
-        <span class="site-masthead__toggle-icon" aria-hidden="true"></span>
-      </button>
-      <a class="site-masthead__logo" href="index.html">
-        <img src="assets/logo.png" alt="" width="28" height="28">
-        <span>OpenShift Integration Operator</span>
-      </a>
-    </div>
-    <nav class="site-masthead__nav" id="site-nav" aria-label="Primary">
-      <ul class="site-masthead__nav-list">
-        <li><a class="site-masthead__nav-link" href="index.html">Home</a></li>
-        <li><a class="site-masthead__nav-link" href="try-it-now.html">Try It Now</a></li>
-        <li><a class="site-masthead__nav-link" href="quickstart.html">Quick Start</a></li>
-        <li><a class="site-masthead__nav-link" href="architecture.html">Architecture</a></li>
-        <li><a class="site-masthead__nav-link" href="ready-flows.html">Ready Flows</a></li>
-        <li class="nav-dropdown">
-          <a class="site-masthead__nav-link" href="#" onclick="event.preventDefault(); this.parentElement.classList.toggle('is-open');">Tools ▾</a>
-          <ul class="nav-dropdown-menu">
-            <li><a href="worker-selector.html">Worker Image Selector</a></li>
-            <li><a href="yaml-generator.html">CR YAML Generator</a></li>
-            <li><a href="examples-catalog.html">Examples Catalog</a></li>
-            <li><a href="security.html">Security Report</a></li>
-            <li><a href="operations.html">Operations</a></li>
-            <li><a href="troubleshooting.html">Troubleshooting</a></li>
-          </ul>
-        </li>
-        <li class="nav-dropdown">
-          <a class="site-masthead__nav-link" href="#" onclick="event.preventDefault(); this.parentElement.classList.toggle('is-open');">About ▾</a>
-          <ul class="nav-dropdown-menu">
-            <li><a href="comparison.html">Comparison</a></li>
-            <li><a href="migrating-from-camel-k.html">Migrate</a></li>
-            <li><a href="faq.html">FAQ</a></li>
-            <li><a href="changelog.html">Changelog</a></li>
-            <li><a href="contributing.html">Contribute</a></li>
-          </ul>
-        </li>
-      </ul>
-    </nav>
-  </header>
+  <div id="site-masthead"></div>
+
 
   <header class="page-header">
     <div class="container">
@@ -103,7 +64,7 @@
     </div>
   </header>
 
-  <main class="site-main site-main--compact">
+  <main id="main" class="site-main site-main--compact">
     <div class="container">
       
       <div class="changelog-entry">
@@ -117,7 +78,12 @@
           <li><span class="tag tag-fix">Fix</span> <strong>Kaoto URLs:</strong> Resolve CRC / custom domains that use <code>apps-*</code> host segments (not only <code>apps.</code>).</li>
           <li><span class="tag tag-feature">Feature</span> <strong>Kaoto host bridge:</strong> Auto-load <code>kaotoDesign</code> into the designer via <code>postMessage</code> (no Source paste); Apply/Save syncs YAML back to the CR.</li>
           <li><span class="tag tag-feature">Feature</span> <strong>GitOps Settings:</strong> Console page + <code>/api/platform/git-settings</code> updates ConfigMap <code>integration-platform-git</code> and Secret <code>integration-git-basic-auth</code> (passwords never returned).</li>
-          <li><span class="tag tag-feature">Feature</span> <strong>Ready Flows:</strong> Added Camel 4.22-aligned catalog templates for schemes already covered by worker tiers (scheduler, controlbus, SES, NATS, MinIO, and more).</li>
+          <li><span class="tag tag-feature">Feature</span> <strong>Ready Flows:</strong> Added 22 Camel 4.22-aligned catalog templates for schemes already covered by worker tiers (scheduler, controlbus, SES, NATS, MinIO, and more), taking the catalog to 265 flows across 21 categories.</li>
+          <li><span class="tag tag-fix">Fix</span> <strong>Console proxy:</strong> The <code>ConsolePlugin</code> proxy is re-reconciled onto HTTPS 8443 every 60 seconds and never falls back to plain HTTP, removing 502 responses on logs, telemetry, and lifecycle actions.</li>
+          <li><span class="tag tag-fix">Fix</span> <strong>Startup:</strong> Blank <code>GIT_*</code> values in ConfigMap <code>integration-platform-git</code> no longer override Quarkus defaults and crash the operator on boot.</li>
+          <li><span class="tag tag-fix">Fix</span> <strong>Kaoto rendering:</strong> Bridge loads PatternFly and Carbon stylesheets and wraps the canvas in <code>SuggestionRegistryProvider</code> so the topology toolbar and property forms render.</li>
+          <li><span class="tag tag-fix">Fix</span> <strong>Workers:</strong> Dropped <code>camel-quarkus-stomp</code> and <code>camel-quarkus-github</code>, which are absent from the Quarkus 3.40 BOM.</li>
+          <li><span class="tag tag-feature">Feature</span> <strong>Kaoto health:</strong> Designer probes moved from <code>/</code> to <code>/health</code> so a partially served SPA no longer reports Ready.</li>
         </ul>
       </div>
 
@@ -214,27 +180,7 @@
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p>Built by <a href="https://github.com/maximilianoPizarro"><strong>maximilianoPizarro</strong></a></p>
-      <nav class="site-footer__links" aria-label="Footer">
-        <a href="index.html">Home</a>
-        <a href="try-it-now.html">Try It Now</a>
-        <a href="quickstart.html">Guide</a>
-        <a href="architecture.html">Architecture</a>
-        <a href="ready-flows.html">Ready Flows</a>
-        <a href="examples-catalog.html">Examples Catalog</a>
-            <li><a href="security.html">Security Report</a></li>
-        <a href="worker-selector.html">Tools</a>
-        <a href="faq.html">FAQ</a>
-        <a href="contributing.html">Contribute</a>
-        <a href="https://github.com/maximilianoPizarro/openshift-integration-operator" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://operatorhub.io/operator/openshift-integration-operator" target="_blank" rel="noopener noreferrer">OperatorHub</a>
-        <a href="https://artifacthub.io/packages/helm/openshift-integration-operator/openshift-integration-operator" target="_blank" rel="noopener noreferrer">Artifact Hub</a>
-        <a href="https://artifacthub.io/packages/helm/openshift-integration-operator/openshift-integration-operator?tab=security-report" target="_blank" rel="noopener noreferrer">Security report</a>
-      </nav>
-      <p>Licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.</p>
-    </div>
-  </footer>
+  <div id="site-footer"></div>
+
 </body>
 </html>
