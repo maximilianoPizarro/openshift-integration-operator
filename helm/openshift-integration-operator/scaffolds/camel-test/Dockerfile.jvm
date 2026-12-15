@@ -1,6 +1,7 @@
 FROM registry.access.redhat.com/ubi9/openjdk-21:1.21 AS build
 USER 0
-RUN microdnf install -y maven && microdnf clean all
+# ubi9/openjdk-21 already ships Maven 3.8.5 at /usr/bin/mvn, so installing it
+# again was a no-op that still hit the package CDN on every in-cluster build.
 WORKDIR /build
 COPY pom.xml .
 COPY src ./src

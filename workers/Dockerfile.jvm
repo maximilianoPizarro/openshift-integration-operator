@@ -1,0 +1,54 @@
+# Shared build for every Camel worker image.
+#
+# The nine workers differ only by which pom.xml and src/ get copied in, so they
+# share one Dockerfile parameterised by the WORKER build argument. Previously
+# each worker carried a byte-identical copy of this file, which meant a fix had
+# to be applied nine times or it silently drifted.
+#
+# Build with:
+#   docker build -f workers/Dockerfile.jvm --build-arg WORKER=camel-worker-core ./workers
+
+FROM registry.access.redhat.com/ubi9/openjdk-21:1.21 AS build
+USER 0
+WORKDIR /build
+ARG WORKER
+
+# No `microdnf install -y maven` here: ubi9/openjdk-21 already ships Maven
+# 3.8.5 at /usr/bin/mvn, so that step resolved to "nothing to do" while still
+# hitting the package CDN and adding a layer to every one of the nine builds.
+
+COPY maven-ci-settings.xml /tmp/maven-settings.xml
+COPY ${WORKER}/pom.xml .
+COPY ${WORKER}/src ./src
+
+# Retry + Google Central mirror to avoid Maven Central 429 under parallel GHA builds
+RUN set -eux; \
+  ok=0; \
+  for i in 1 2 3 4 5; do \
+    if mvn -B -s /tmp/maven-settings.xml package -DskipTests -q; then ok=1; break; fi; \
+    echo "Maven build failed (attempt $i/5); sleeping $((i * 25))s"; \
+    sleep $((i * 25)); \
+  done; \
+  test "$ok" -eq 1
+
+# Red Hat Hardened Images (https://images.redhat.com) — same registry, no
+# subscription, CIS-benchmark hardened at build time and distroless. 86.6 MB
+# against 129.5 MB for ubi9/openjdk-21-runtime:1.21, both compressed.
+#
+# Two consequences of distroless worth knowing:
+#  - No shell, so `oc rsh` into a worker no longer works. Use the operator's
+#    logs API or `oc logs`.
+#  - The image's default user is 65532 rather than 185. Nothing in the chart or
+#    the operator pins runAsUser, and OpenShift's restricted SCC assigns an
+#    arbitrary UID regardless, so this only matters outside OpenShift.
+#
+# The build stage above stays on ubi9/openjdk-21 because it needs Maven, and
+# hi/openjdk:21-builder ships a JDK without it.
+FROM registry.access.redhat.com/hi/openjdk:21-runtime
+COPY --from=build /build/target/quarkus-app /deployments/
+EXPOSE 8080
+# No ENV JAVA_OPTS_APPEND here. That variable is read by run-java.sh, the
+# default CMD of the ubi9 openjdk images, which the exec-form CMD below
+# replaces — so it was already dead configuration. Quarkus binds 0.0.0.0 by
+# default in production, which is what it was trying to set.
+CMD ["java", "-jar", "/deployments/quarkus-run.jar"]
