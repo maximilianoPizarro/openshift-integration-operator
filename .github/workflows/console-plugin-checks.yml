@@ -1,0 +1,55 @@
+name: Console plugin checks
+
+# The Quay build workflow only runs on pushes to main and on tags, so the
+# PatternFly token check there gates releases but gives no feedback on a pull
+# request. This workflow runs the same check on PRs, where the regression it
+# guards against would actually be introduced.
+
+on:
+  pull_request:
+    paths:
+      - 'console-plugin/**'
+      - 'scripts/validate-patternfly-tokens.sh'
+      - '.github/workflows/console-plugin-checks.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: console-plugin-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  patternfly-tokens:
+    name: PatternFly token usage
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Validate PatternFly token usage
+        run: bash scripts/validate-patternfly-tokens.sh
+
+  typecheck:
+    name: TypeScript
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          # Matches ubi9/nodejs-24 in console-plugin/Dockerfile.
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: console-plugin/package-lock.json
+
+      - name: Install dependencies
+        working-directory: console-plugin
+        run: npm ci
+
+      - name: Type check
+        working-directory: console-plugin
+        run: npx tsc --noEmit
