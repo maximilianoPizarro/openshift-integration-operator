@@ -191,10 +191,8 @@ const KaotoCanvasEmbed: React.FC<KaotoCanvasEmbedProps> = ({
         }}
         sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals"
         onLoad={() => {
-          // Fallback for non-bridge Kaoto: still try a load after iframe paints
-          window.setTimeout(() => {
-            postToBridge({ type: MSG_LOAD, design: designRef.current || '', flowName });
-          }, 800);
+          // MSG_READY handler already loads the design. Avoid a second MSG_LOAD
+          // here — it races with form edits and remounts the canvas.
         }}
       />
     </div>

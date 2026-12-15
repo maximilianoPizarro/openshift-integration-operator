@@ -1,4 +1,4 @@
-import { useContext, useEffect, useLayoutEffect, useMemo } from 'react';
+import { useContext, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { VisualizationProvider } from '@patternfly/react-topology';
 import { DesignerVisualization } from '@kaoto/kaoto/lib/components/Visualization';
 import { ControllerService } from '@kaoto/kaoto/lib/components/Visualization/Canvas/controller.service';
@@ -93,14 +93,25 @@ export function InteractiveRouteVisualization({
   className,
 }: InteractiveRouteVisualizationProps) {
   const eventNotifier = EventNotifier.getInstance();
+  // Track YAML we already applied from the canvas so form edits do not echo
+  // back as `code:updated` (that remounts the designer and closes the form).
+  const lastLocalCodeRef = useRef<string | null>(null);
+
   useLayoutEffect(() => {
     return eventNotifier.subscribe('entities:updated', (nextCode) => {
+      lastLocalCodeRef.current = nextCode;
       codeChange(nextCode);
     });
   }, [eventNotifier, codeChange]);
+
   useEffect(() => {
+    if (lastLocalCodeRef.current !== null && code === lastLocalCodeRef.current) {
+      return;
+    }
+    lastLocalCodeRef.current = code;
     eventNotifier.next('code:updated', { code });
   }, [code, eventNotifier]);
+
   return (
     <Viz
       catalogUrl={catalogUrl}
