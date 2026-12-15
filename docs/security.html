@@ -45,6 +45,25 @@
         <div id="sec-summary" class="sec-summary-grid"></div>
       </section>
 
+      <section class="doc-section" id="sec-diff-section">
+        <h2>What changed between releases</h2>
+        <p class="section-lead">
+          CVEs resolved, newly introduced, and still open between two chart versions, compared per image.
+          A CVE counts as <strong>fixed</strong> when it is reported for the base version and no longer
+          reported for the target version.
+        </p>
+        <div class="sec-toolbar">
+          <label for="sec-diff-base">Base</label>
+          <select id="sec-diff-base" aria-label="Base chart version"></select>
+          <label for="sec-diff-target">Target</label>
+          <select id="sec-diff-target" aria-label="Target chart version"></select>
+          <button type="button" class="btn btn-secondary" id="sec-diff-run">Compare</button>
+        </div>
+        <div id="sec-diff-status" class="sec-loading" role="status" hidden></div>
+        <div id="sec-diff-summary" class="sec-summary-grid"></div>
+        <div id="sec-diff-tables"></div>
+      </section>
+
       <section class="doc-section">
         <h2>How scanning works</h2>
         <p class="section-lead">
