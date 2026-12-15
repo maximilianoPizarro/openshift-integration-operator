@@ -56,7 +56,8 @@ jobs:
 
       - name: Install Trivy
         run: |
-          TRIVY_VERSION="0.58.1"
+          # Pin a release that exists on aquasecurity/trivy (0.58.1 404'd).
+          TRIVY_VERSION="0.77.0"
           curl -fsSL "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz" -o /tmp/trivy.tgz
           tar -xzf /tmp/trivy.tgz -C /tmp trivy
           sudo mv /tmp/trivy /usr/local/bin/trivy
