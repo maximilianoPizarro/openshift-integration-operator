@@ -437,9 +437,11 @@ openshift-integration-operator/
 │   └── console-extensions.json
 ├── kaoto-bridge/              # Kaoto host image — RouteVisualization + postMessage CR sync
 │   ├── src/App.tsx            # Bridge protocol (load / request-save / update)
-│   ├── nginx.conf             # Static server on 8080 with /health
+│   ├── serve.go               # Static server on 8080 with /health (ubi9-micro runtime)
 │   └── Dockerfile
 ├── workers/                   # Nine prebuilt Camel Quarkus worker images
+│   ├── Dockerfile.jvm         # Shared build, selected via the WORKER build arg
+│   └── maven-ci-settings.xml
 ├── helm/openshift-integration-operator/
 │   ├── templates/             # Operator, HPA, ConsolePlugin, Kaoto, Git ConfigMap/Secret
 │   ├── values.yaml
@@ -602,6 +604,49 @@ Agent-oriented deploy guides live in `.cursor/skills/` (`deploy-to-openshift`, `
 `validate-catalog` runs three gates: `validate-catalog.py` (Camel component names),
 `validate-ready-flows.js` (flow catalog schema and ownership), and `validate-docs-versions.sh`
 (no stale release strings in the published docs).
+
+### Build performance notes
+
+The worker matrix dominates wall-clock time, so two scheduling rules matter:
+
+- **Declaration order is start order.** GitHub starts matrix legs in the order
+  they are listed, so `camel-worker-full` (~356 s, roughly three times any
+  other worker) is declared first. Listed last, it landed in the final wave and
+  held `smoke-kind-ephemeral` and `build-bundle` behind it.
+- **`max-parallel: 5`** is enough to hide the other eight workers behind
+  `camel-worker-full`; more lanes buy nothing and only add Maven Central 429
+  pressure.
+
+Image builds that do expensive work inside Docker (the nine workers, the
+console plugin, the Kaoto bridge) use the GitHub Actions layer cache
+(`cache-from`/`cache-to: type=gha`, scoped per image). A commit that does not
+touch a worker reuses its whole build rather than re-resolving Maven.
+
+### Base images
+
+Build and runtime stages use [Red Hat Hardened Images](https://images.redhat.com)
+(`registry.access.redhat.com/hi/*`) where a suitable one exists. They sit in
+the same registry as UBI, need no subscription or extra credentials, are
+CIS-benchmark hardened at build time, and are distroless. Compressed sizes:
+
+| Stage | Image | Size | Replaces | Was |
+|-------|-------|------|----------|-----|
+| Worker runtime (×9) | `hi/openjdk:21-runtime` | 86.6 MB | `ubi9/openjdk-21-runtime:1.21` | 129.5 MB |
+| Node build | `hi/nodejs:22` / `:24` | 52.4 MB | `ubi9/nodejs-22` / `-24` | ~228 MB |
+| Go build | `hi/go:1.25` | 151.7 MB | `ubi9/go-toolset:1.22` | — |
+| Static runtime | `hi/static:latest` | 2.7 MB | `ubi9-micro` / `ubi9/nginx-126` | 6.9 / 110.8 MB |
+
+Two exceptions, both deliberate:
+
+- **The worker build stage stays on `ubi9/openjdk-21:1.21`** because it needs
+  Maven, which that image already ships at `/usr/bin/mvn`. `hi/openjdk:21-builder`
+  provides a JDK without Maven.
+- **The scaffold Dockerfiles** under `helm/.../scaffolds/` stay on UBI. They are
+  written into user Git repositories and rebuilt by Tekton, so changing their
+  base affects existing installations.
+
+Distroless means no shell: `oc rsh` into a worker or the console plugin no
+longer works. Use `oc logs` or the operator's logs API.
 
 Images published on every `main` push:
 

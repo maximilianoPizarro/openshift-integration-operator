@@ -26,10 +26,16 @@ fi
 for worker in "${WORKERS[@]}"; do
   image="quay.io/${QUAY_ORG}/${worker}:${VERSION_TAG}"
   echo "=== Building ${worker} ==="
-  podman build -f "${ROOT}/workers/${worker}/Dockerfile.jvm" \
+  # Context is workers/, not workers/<worker>: the Dockerfile is shared and
+  # reads maven-ci-settings.xml from the context root, then selects the worker
+  # via the WORKER build argument. Building with the per-worker directory as
+  # context could not resolve that file, and omitting --build-arg left the
+  # COPY paths pointing at the context root.
+  podman build -f "${ROOT}/workers/Dockerfile.jvm" \
+    --build-arg "WORKER=${worker}" \
     -t "${image}" \
     -t "quay.io/${QUAY_ORG}/${worker}:latest" \
-    "${ROOT}/workers/${worker}"
+    "${ROOT}/workers"
   podman push "${image}"
   podman push "quay.io/${QUAY_ORG}/${worker}:latest"
 done

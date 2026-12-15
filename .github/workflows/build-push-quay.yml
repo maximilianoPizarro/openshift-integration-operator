@@ -213,6 +213,11 @@ jobs:
           push: true
           provenance: false
           sbom: false
+          # mode=max also caches the build stages, which is where the cost is:
+          # npm ci and the webpack run. Scoped per image so the images do not
+          # evict each other out of the repository cache.
+          cache-from: type=gha,scope=console-plugin
+          cache-to: type=gha,mode=max,scope=console-plugin
           tags: ${{ steps.plugin-tags.outputs.tags }}
 
   build-kaoto-bridge:
@@ -272,6 +277,8 @@ jobs:
           push: true
           provenance: false
           sbom: false
+          cache-from: type=gha,scope=kaoto-bridge
+          cache-to: type=gha,mode=max,scope=kaoto-bridge
           tags: ${{ steps.bridge-tags.outputs.tags }}
 
   build-camel-workers:
@@ -279,16 +286,24 @@ jobs:
     needs: [test, validate-catalog]
     strategy:
       fail-fast: false
-      max-parallel: 3
+      # GitHub starts matrix legs in declaration order, so the slowest worker
+      # must come first. camel-worker-full takes ~356s against ~67-136s for the
+      # rest; declared seventh it landed in the last wave of a max-parallel 3
+      # schedule and held up smoke-kind-ephemeral and build-bundle behind it.
+      #
+      # 5 lanes is enough to hide every other worker behind camel-worker-full
+      # (the remaining 8 sum to ~871s over 4 free lanes), so raising it further
+      # buys nothing and only adds Maven Central 429 pressure.
+      max-parallel: 5
       matrix:
         worker:
-          - camel-worker-core
-          - camel-worker-messaging
-          - camel-worker-http
-          - camel-worker-data
-          - camel-worker-cloud
-          - camel-worker-ai
           - camel-worker-full
+          - camel-worker-data
+          - camel-worker-http
+          - camel-worker-ai
+          - camel-worker-cloud
+          - camel-worker-messaging
+          - camel-worker-core
           - camel-yaml-worker
           - camel-test-runner
     steps:
@@ -327,10 +342,15 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: ./workers
-          file: ./workers/${{ matrix.worker }}/Dockerfile.jvm
+          file: ./workers/Dockerfile.jvm
           push: true
           provenance: false
           sbom: false
+          # Scoped per worker: each has its own pom, so a shared scope would
+          # just thrash. mode=max keeps the Maven dependency layer, which is
+          # what the build actually spends its time on.
+          cache-from: type=gha,scope=worker-${{ matrix.worker }}
+          cache-to: type=gha,mode=max,scope=worker-${{ matrix.worker }}
           build-args: |
             WORKER=${{ matrix.worker }}
           tags: |
