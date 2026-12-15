@@ -37,15 +37,16 @@ public class EphemeralRuntimeService {
         var ephemeral = spec.getEphemeral();
         String imageOverride = ephemeral != null ? ephemeral.getWorkerImage() : null;
         var secrets = spec.getSecrets();
+        var configMaps = spec.getConfigMaps();
         var resilience = spec.getResilience();
 
         String workerRef = switch (type) {
             case CAMEL_ROUTE -> camelRouteDeployer.deploy(flowName, namespace, scaffold,
-                    IntegrationType.CAMEL_ROUTE, imageOverride, ephemeral, resilience, secrets, ownerRef);
+                    IntegrationType.CAMEL_ROUTE, imageOverride, ephemeral, resilience, secrets, configMaps, ownerRef);
             case CAMEL_KAMELET, CAMEL_PIPE -> {
                 if (!camelKDeployer.isCamelKAvailable()) {
                     yield camelRouteDeployer.deploy(flowName, namespace, scaffold,
-                            type, imageOverride, ephemeral, resilience, secrets, ownerRef);
+                            type, imageOverride, ephemeral, resilience, secrets, configMaps, ownerRef);
                 }
                 yield camelKDeployer.deploy(flowName, namespace, type, spec.getKaotoDesign(), ownerRef);
             }

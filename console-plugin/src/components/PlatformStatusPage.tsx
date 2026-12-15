@@ -16,7 +16,7 @@ import { Table, Thead, Tbody, Tr, Th, Td } from '@patternfly/react-table';
 import { API_BASE, PLATFORM_NAMESPACE, PROXY_BASE } from '../constants';
 import { integrationFlowsUrl } from '../utils/k8sUrls';
 import { useFlowNamespace } from '../hooks/useFlowNamespace';
-import { canListAllIntegrationFlows } from '../utils/accessReview';
+import { canListAllIntegrationFlows, canManageGitOpsSettings } from '../utils/accessReview';
 
 const K8S_CORE = '/api/kubernetes/api/v1';
 const K8S_APPS = '/api/kubernetes/apis/apps/v1';
@@ -75,6 +75,17 @@ const PlatformStatusPage: React.FC = () => {
   const [argoApps, setArgoApps] = React.useState(0);
   const [loading, setLoading] = React.useState(true);
   const [lastRefresh, setLastRefresh] = React.useState('');
+  const [canConfigureGitOps, setCanConfigureGitOps] = React.useState(false);
+
+  React.useEffect(() => {
+    let cancelled = false;
+    canManageGitOpsSettings().then((ok) => {
+      if (!cancelled) setCanConfigureGitOps(ok);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const checkServices = React.useCallback(async () => {
     const checks: ServiceCheck[] = [];
@@ -322,13 +333,13 @@ const PlatformStatusPage: React.FC = () => {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '12px', marginBottom: '24px' }}>
         <Card isCompact style={{ borderLeft: '3px solid #2b9af3' }}>
           <CardBody>
-            <div style={{ fontSize: '28px', fontWeight: 700, color: '#2b9af3' }}>{flowCount}</div>
+            <div style={{ fontSize: '28px', fontWeight: 700, color: 'var(--integration-link)' }}>{flowCount}</div>
             <div style={{ fontSize: '12px', color: 'var(--integration-text-subtle)' }}>Integration Flows</div>
           </CardBody>
         </Card>
         <Card isCompact style={{ borderLeft: '3px solid #f0ab00' }}>
           <CardBody>
-            <div style={{ fontSize: '28px', fontWeight: 700, color: '#f0ab00' }}>{pipelineCount}</div>
+            <div style={{ fontSize: '28px', fontWeight: 700, color: 'var(--integration-warning)' }}>{pipelineCount}</div>
             <div style={{ fontSize: '12px', color: 'var(--integration-text-subtle)' }}>PipelineRuns</div>
           </CardBody>
         </Card>
@@ -360,9 +371,11 @@ const PlatformStatusPage: React.FC = () => {
       {!loading && gitOpsCount === 0 && (
         <Alert variant="info" isInline title="GitOps services hidden" style={{ marginBottom: '16px' }}
           actionLinks={
-            <Button variant="link" isInline component="a" href="/integration-gitops-settings">
-              Configure GitOps Settings
-            </Button>
+            canConfigureGitOps ? (
+              <Button variant="link" isInline component="a" href="/integration-gitops-settings">
+                Configure GitOps Settings
+              </Button>
+            ) : undefined
           }
         >
           Gitea, ArgoCD and Tekton checks are shown only when at least one Integration Flow uses GitOps mode.
@@ -383,12 +396,12 @@ const PlatformStatusPage: React.FC = () => {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                   <div style={{ flex: 1 }}>
                     <div style={{ fontWeight: 600, fontSize: '13px' }}>{svc.name}</div>
-                    <div style={{ fontSize: '11px', color: 'var(--integration-text-subtle)' }}>{svc.description}</div>
+                    <div style={{ fontSize: 'var(--integration-font-size-xs)', color: 'var(--integration-text-subtle)' }}>{svc.description}</div>
                   </div>
                   <div style={{ textAlign: 'right', display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <div>
                       <Label color={statusLabelColor[svc.status] || 'grey'} isCompact>{svc.status.toUpperCase()}</Label>
-                      <div style={{ fontSize: '11px', color: 'var(--integration-text-subtle)', marginTop: '2px' }}>{svc.detail}</div>
+                      <div style={{ fontSize: 'var(--integration-font-size-xs)', color: 'var(--integration-text-subtle)', marginTop: '2px' }}>{svc.detail}</div>
                     </div>
                     {svc.link && (
                       <Button variant="link" isInline component="a" href={svc.link} style={{ fontSize: '12px' }}>{'\u2197'}</Button>

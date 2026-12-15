@@ -113,7 +113,7 @@ const FlowLogsTab: React.FC<FlowLogsTabProps> = ({ flowNamespace, flowName, heig
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height }} data-integration-tab-fill>
-      <Toolbar style={{ padding: '8px 12px', borderBottom: '1px solid var(--pf-global--BorderColor--100, #3c3f42)' }}>
+      <Toolbar style={{ padding: '8px 12px', borderBottom: '1px solid var(--integration-border)' }}>
         <ToolbarContent>
           <ToolbarItem>
             <FormSelect
@@ -151,7 +151,7 @@ const FlowLogsTab: React.FC<FlowLogsTabProps> = ({ flowNamespace, flowName, heig
           </ToolbarItem>
           {pendingRuntime && (
             <ToolbarItem>
-              <span style={{ fontSize: '12px', color: 'var(--pf-global--Color--200, #6a6e73)' }}>
+              <span style={{ fontSize: '12px', color: 'var(--integration-text-subtle)' }}>
                 Waiting for worker pod startup...
               </span>
             </ToolbarItem>
@@ -173,7 +173,7 @@ const FlowLogsTab: React.FC<FlowLogsTabProps> = ({ flowNamespace, flowName, heig
       )}
 
       {data && (
-        <div style={{ padding: '8px 12px', fontSize: '11px', color: '#6a6e73', borderBottom: '1px solid #3c3f42' }}>
+        <div style={{ padding: '8px 12px', fontSize: 'var(--integration-font-size-xs)', color: 'var(--integration-text-subtle)', borderBottom: '1px solid var(--integration-border)' }}>
           {data.namespace}/{data.podName}
           {data.container ? ` (${data.container})` : ''}
           {' · '}
@@ -203,7 +203,7 @@ const FlowLogsTab: React.FC<FlowLogsTabProps> = ({ flowNamespace, flowName, heig
           overflow: 'auto',
           fontSize: '12px',
           lineHeight: 1.5,
-          fontFamily: 'var(--pf-global--FontFamily--monospace, monospace)',
+          fontFamily: 'var(--integration-font-mono)',
           backgroundColor: 'var(--integration-bg-dark)',
           color: 'var(--integration-text-primary)',
           whiteSpace: 'pre-wrap',

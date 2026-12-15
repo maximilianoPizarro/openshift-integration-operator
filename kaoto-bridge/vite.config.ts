@@ -11,6 +11,11 @@ export default defineConfig({
   base: '/',
   resolve: {
     alias: [
+      // @kaoto/kaoto 2.14.0 exports only the public API. Catalog providers live under lib/.
+      {
+        find: /^@kaoto\/kaoto\/lib\/(.*)$/,
+        replacement: path.join(nm, '@kaoto/kaoto/lib') + '/$1',
+      },
       { find: /^~(.+)/, replacement: path.join(nm, '$1') },
     ],
   },

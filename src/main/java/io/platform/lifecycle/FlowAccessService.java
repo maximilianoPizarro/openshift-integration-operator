@@ -17,6 +17,10 @@ import jakarta.ws.rs.WebApplicationException;
 @ApplicationScoped
 public class FlowAccessService {
 
+    /** Same names as {@link GitSettingsResource}; duplicated to avoid a class cycle. */
+    private static final String GIT_CONFIGMAP = "integration-platform-git";
+    private static final String GIT_SECRET = "integration-git-basic-auth";
+
     @Inject
     KubernetesClient operatorClient;
 
@@ -35,6 +39,18 @@ public class FlowAccessService {
 
     public void requireFlowAccess(String token, String namespace, String verb) {
         if (!canAccessFlow(token, namespace, verb)) {
+            throw new WebApplicationException("Forbidden", 403);
+        }
+    }
+
+    public void requireGitSettingsAccess(String token, String namespace, String verb) {
+        if (!canAccessNamedResource(token, namespace, "", "configmaps", GIT_CONFIGMAP, verb)) {
+            throw new WebApplicationException("Forbidden", 403);
+        }
+    }
+
+    public void requireGitSecretAccess(String token, String namespace, String verb) {
+        if (!canAccessNamedResource(token, namespace, "", "secrets", GIT_SECRET, verb)) {
             throw new WebApplicationException("Forbidden", 403);
         }
     }
@@ -65,6 +81,27 @@ public class FlowAccessService {
                             .withGroup("platform.io")
                             .withResource("integrationflows")
                             .withVerb("list")
+                            .build())
+                    .endSpec()
+                    .build();
+            SelfSubjectAccessReview result = userClient.authorization()
+                    .v1().selfSubjectAccessReview().create(review);
+            return result.getStatus() != null && Boolean.TRUE.equals(result.getStatus().getAllowed());
+        }
+    }
+
+    private boolean canAccessNamedResource(
+            String token, String namespace, String group, String resource,
+            String name, String verb) {
+        try (KubernetesClient userClient = clientForToken(token)) {
+            SelfSubjectAccessReview review = new SelfSubjectAccessReviewBuilder()
+                    .withNewSpec()
+                    .withResourceAttributes(new ResourceAttributesBuilder()
+                            .withGroup(group)
+                            .withResource(resource)
+                            .withName(name)
+                            .withNamespace(namespace)
+                            .withVerb(verb)
                             .build())
                     .endSpec()
                     .build();

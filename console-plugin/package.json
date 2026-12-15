@@ -17,7 +17,8 @@
       "flowDesignerPage": "./src/components/FlowDesignerPage",
       "platformStatusPage": "./src/components/PlatformStatusPage",
       "flowOverviewPage": "./src/components/FlowOverviewPage",
-      "gitOpsSettingsPage": "./src/components/GitOpsSettingsPage"
+      "gitOpsSettingsPage": "./src/components/GitOpsSettingsPage",
+      "flags": "./src/flags/useGitOpsAdminFlag"
     },
     "dependencies": {
       "@console/pluginAPI": ">=4.22.0-0"

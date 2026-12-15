@@ -31,14 +31,15 @@ import EphemeralBadge from './ephemeral/EphemeralBadge';
 import { resolveMinimalTemplateProperties, type TemplatePropertyConfig } from '../utils/templateProperties';
 import ConfirmDeleteModal from './modals/ConfirmDeleteModal';
 import ConfirmLifecycleModal from './modals/ConfirmLifecycleModal';
-import TemplateCatalogModal, { TemplateSelection } from './modals/TemplateCatalogModal';
-import { API_BASE as K8S_FLOW_API, PROXY_BASE } from '../constants';
+import TemplateCatalogModal, { TemplateSelection, type SuggestedConfigMap } from './modals/TemplateCatalogModal';
+import { API_BASE as K8S_FLOW_API, PLATFORM_NAMESPACE, PROXY_BASE } from '../constants';
 import { buildPodLinks } from '../utils/podLinks';
 import { useFlowNamespace } from '../hooks/useFlowNamespace';
 import { designerRoute, flowApiPath, integrationFlowUrl, integrationFlowsUrl } from '../utils/k8sUrls';
 import { canListAllIntegrationFlows } from '../utils/accessReview';
 
 const API_BASE = K8S_FLOW_API;
+const K8S_CORE = '/api/kubernetes/api/v1';
 
 function extractPlaceholders(properties: Record<string, string>): string[] {
   const keys = new Set<string>();
@@ -117,7 +118,7 @@ function k8sFetch(url: string, opts: RequestInit = {}): Promise<Response> {
 const INTEGRATION_TYPES = [
   { value: 'CAMEL_ROUTE', label: 'Camel Route', color: '#f0ab00', bgColor: 'rgba(232,89,12,0.2)', icon: '\u2699' },
   { value: 'CAMEL_KAMELET', label: 'Kamelet', color: '#8476d1', bgColor: 'rgba(137,87,229,0.15)', icon: '\u2B29' },
-  { value: 'CAMEL_PIPE', label: 'Pipe', color: '#2b9af3', bgColor: 'rgba(56,139,253,0.15)', icon: '\u2192' },
+  { value: 'CAMEL_PIPE', label: 'Pipe', color: 'var(--integration-link)', bgColor: 'rgba(56,139,253,0.15)', icon: '\u2192' },
   { value: 'CAMEL_TEST', label: 'Test', color: '#3e8635', bgColor: 'rgba(47,158,68,0.15)', icon: '\u2713' },
   { value: 'SONATAFLOW', label: 'SonataFlow', color: '#009596', bgColor: 'rgba(0,149,150,0.15)', icon: '\u29BF' },
 ] as const;
@@ -148,7 +149,7 @@ const phaseMeta: Record<string, { color: string; icon: string }> = {
   Deploying: { color: '#0066cc', icon: '\u21BB' },
   PartiallyHealthy: { color: '#f0ab00', icon: '\u26A0' },
   Error: { color: '#c9190b', icon: '\u2716' },
-  Pending: { color: '#6a6e73', icon: '\u25CB' },
+  Pending: { color: 'var(--integration-text-subtle)', icon: '\u25CB' },
 };
 
 type LabelColor = 'blue' | 'teal' | 'green' | 'orange' | 'purple' | 'red' | 'grey' | 'yellow';
@@ -198,6 +199,8 @@ const IntegrationFlowPage: React.FC = () => {
   const [error, setError] = React.useState<string | null>(null);
   const [showCreate, setShowCreate] = React.useState(false);
   const [newName, setNewName] = React.useState('');
+  /** Target namespace for create — defaults to the project you are standing in. */
+  const [createNamespace, setCreateNamespace] = React.useState('');
   const [newEngine, setNewEngine] = React.useState<string>('CAMEL_ROUTE');
   const [creating, setCreating] = React.useState(false);
   const [deleteTarget, setDeleteTarget] = React.useState<{ namespace: string; name: string } | null>(null);
@@ -214,6 +217,12 @@ const IntegrationFlowPage: React.FC = () => {
   const [templatePropertyConfig, setTemplatePropertyConfig] = React.useState<TemplatePropertyConfig | null>(null);
   const [createSecretMode, setCreateSecretMode] = React.useState(false);
   const [ephemeralSecretData, setEphemeralSecretData] = React.useState<Record<string, string>>({});
+  const [suggestedConfigMaps, setSuggestedConfigMaps] = React.useState<SuggestedConfigMap[]>([]);
+  const [configMapName, setConfigMapName] = React.useState('');
+  const [createConfigMapMode, setCreateConfigMapMode] = React.useState(false);
+  const [configMapData, setConfigMapData] = React.useState<Record<string, string>>({});
+  const [configMapEnvFrom, setConfigMapEnvFrom] = React.useState(true);
+  const [configMapMountPath, setConfigMapMountPath] = React.useState('');
 
   const [search, setSearch] = React.useState('');
   const [filterType, setFilterType] = React.useState('');
@@ -221,34 +230,38 @@ const IntegrationFlowPage: React.FC = () => {
   const [page, setPage] = React.useState(1);
   const [refreshing, setRefreshing] = React.useState(false);
   const [lastRefreshed, setLastRefreshed] = React.useState('');
+  /** Opt-in cluster-wide list — default stays in the active project for scale. */
+  const [listAllNamespaces, setListAllNamespaces] = React.useState(false);
+  const [canListAll, setCanListAll] = React.useState(false);
+
+  React.useEffect(() => {
+    canListAllIntegrationFlows().then(setCanListAll).catch(() => setCanListAll(false));
+  }, []);
 
   const fetchFlows = React.useCallback(async (manual = false) => {
-    if (!flowNamespace) {
+    if (!flowNamespace && !listAllNamespaces) {
       setFlows([]);
       setClusterWide(false);
-      setError('Select an OpenShift project to view or create integration flows.');
+      setError('Select an OpenShift project to view integration flows, or enable All namespaces.');
       setLoading(false);
       return;
     }
     if (manual) setRefreshing(true);
     try {
-      let resp = await k8sFetch(integrationFlowsUrl(flowNamespace));
-      if (resp.ok) {
+      if (listAllNamespaces && (canListAll || await canListAllIntegrationFlows())) {
+        const clusterResp = await k8sFetch(integrationFlowsUrl());
+        if (!clusterResp.ok) throw new Error(`HTTP ${clusterResp.status}`);
+        const data = await clusterResp.json();
+        setFlows(data.items || []);
+        setClusterWide(true);
+        setError(null);
+      } else {
+        const resp = await k8sFetch(integrationFlowsUrl(flowNamespace));
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
         const data = await resp.json();
         setFlows(data.items || []);
         setClusterWide(false);
         setError(null);
-      } else {
-        throw new Error(`HTTP ${resp.status}`);
-      }
-
-      if (await canListAllIntegrationFlows()) {
-        const clusterResp = await k8sFetch(integrationFlowsUrl());
-        if (clusterResp.ok) {
-          const data = await clusterResp.json();
-          setFlows(data.items || []);
-          setClusterWide(true);
-        }
       }
     } catch (e: any) {
       setError(e.message);
@@ -259,12 +272,14 @@ const IntegrationFlowPage: React.FC = () => {
         setLastRefreshed(new Date().toLocaleTimeString());
       }
     }
-  }, [flowNamespace]);
+  }, [flowNamespace, listAllNamespaces, canListAll]);
 
   React.useEffect(() => {
+    // Skip heavy list fetch while the create form is open.
+    if (showCreate) return;
     setLoading(true);
     fetchFlows();
-  }, [fetchFlows]);
+  }, [fetchFlows, showCreate]);
 
   const filtered = React.useMemo(() => {
     let result = flows;
@@ -319,8 +334,31 @@ const IntegrationFlowPage: React.FC = () => {
       setEphemeralSecretData({});
       setCreateSecretMode(false);
     }
+
+    const cms = selection.suggestedConfigMaps || [];
+    setSuggestedConfigMaps(cms);
+    if (cms.length > 0) {
+      const primary = cms[0];
+      setConfigMapName(primary.name || '');
+      setConfigMapEnvFrom(!!primary.envFrom);
+      setConfigMapMountPath(primary.mountPath || '');
+      setConfigMapData(primary.data || {});
+      setCreateConfigMapMode(!!primary.data && Object.keys(primary.data).length > 0);
+    } else {
+      setConfigMapName('');
+      setConfigMapEnvFrom(true);
+      setConfigMapMountPath('');
+      setConfigMapData({});
+      setCreateConfigMapMode(false);
+    }
     
     setEphemeralMode(true);
+    setCreateNamespace(flowNamespace || PLATFORM_NAMESPACE);
+    setShowCreate(true);
+  };
+
+  const openCreateForm = () => {
+    setCreateNamespace(flowNamespace || PLATFORM_NAMESPACE);
     setShowCreate(true);
   };
 
@@ -332,13 +370,21 @@ const IntegrationFlowPage: React.FC = () => {
     setTemplatePropertyConfig(null);
     setCreateSecretMode(false);
     setEphemeralSecretData({});
+    setSuggestedConfigMaps([]);
+    setConfigMapName('');
+    setCreateConfigMapMode(false);
+    setConfigMapData({});
+    setConfigMapEnvFrom(true);
+    setConfigMapMountPath('');
   };
 
   const handleCreate = async () => {
     const flowName = newName.trim().toLowerCase().replace(/[^a-z0-9-]/g, '-').replace(/^-|-$/g, '');
+    // Use only the Create form field — never silently swap to the active project.
+    const targetNs = createNamespace.trim();
     if (!flowName) return;
-    if (!flowNamespace) {
-      alert('Select an OpenShift project before creating a flow.');
+    if (!targetNs) {
+      alert('Enter a target namespace before creating a flow.');
       return;
     }
     setCreating(true);
@@ -360,11 +406,11 @@ const IntegrationFlowPage: React.FC = () => {
         const secretObj = {
           apiVersion: 'v1',
           kind: 'Secret',
-          metadata: { name: finalSecretName, namespace: flowNamespace },
+          metadata: { name: finalSecretName, namespace: targetNs },
           type: 'Opaque',
           data: encodedData,
         };
-        const secResp = await k8sFetch(`${K8S_FLOW_API}/namespaces/${flowNamespace}/secrets`, {
+        const secResp = await k8sFetch(`${K8S_CORE}/namespaces/${targetNs}/secrets`, {
           method: 'POST',
           body: JSON.stringify(secretObj),
         });
@@ -384,6 +430,40 @@ const IntegrationFlowPage: React.FC = () => {
         if (finalSecretName) {
           spec.secrets = [{ name: finalSecretName, envFrom: true }];
         }
+
+        let finalConfigMapName = configMapName.trim();
+        if (createConfigMapMode && Object.keys(configMapData).length > 0) {
+          finalConfigMapName = finalConfigMapName || `${flowName}-config`;
+          const cmObj = {
+            apiVersion: 'v1',
+            kind: 'ConfigMap',
+            metadata: { name: finalConfigMapName, namespace: targetNs },
+            data: configMapData,
+          };
+          const cmResp = await k8sFetch(`${K8S_CORE}/namespaces/${targetNs}/configmaps`, {
+            method: 'POST',
+            body: JSON.stringify(cmObj),
+          });
+          if (!cmResp.ok && cmResp.status !== 409) {
+            const errData = await cmResp.json().catch(() => ({}));
+            throw new Error(errData.message || `Failed to create ConfigMap: HTTP ${cmResp.status}`);
+          }
+        }
+        if (finalConfigMapName) {
+          const cmRef: Record<string, unknown> = { name: finalConfigMapName };
+          if (configMapMountPath.trim()) {
+            cmRef.mountPath = configMapMountPath.trim();
+          } else {
+            cmRef.envFrom = configMapEnvFrom;
+          }
+          const extra = suggestedConfigMaps.slice(1).map(cm => {
+            const ref: Record<string, unknown> = { name: cm.name };
+            if (cm.mountPath) ref.mountPath = cm.mountPath;
+            else ref.envFrom = cm.envFrom !== false;
+            return ref;
+          });
+          spec.configMaps = [cmRef, ...extra];
+        }
       } else {
         spec.deploymentMode = 'GITOPS';
         spec.gitRepository = `https://gitea-gitea.apps.cluster-xtvzv.dynamic.redhatworkshops.io/user1/${flowName}`;
@@ -392,10 +472,10 @@ const IntegrationFlowPage: React.FC = () => {
       const newFlow = {
         apiVersion: 'platform.io/v1alpha1',
         kind: 'IntegrationFlow',
-        metadata: { name: flowName, namespace: flowNamespace },
+        metadata: { name: flowName, namespace: targetNs },
         spec,
       };
-      const resp = await k8sFetch(integrationFlowsUrl(flowNamespace), {
+      const resp = await k8sFetch(integrationFlowsUrl(targetNs), {
         method: 'POST',
         body: JSON.stringify(newFlow),
       });
@@ -405,8 +485,10 @@ const IntegrationFlowPage: React.FC = () => {
       }
       setShowCreate(false);
       setNewName('');
+      setCreateNamespace('');
       clearTemplate();
-      await fetchFlows();
+      // Open the designer in the namespace that was actually used for create.
+      window.location.assign(designerRoute(targetNs, flowName));
     } catch (e: any) {
       alert(`Error: ${e.message}`);
     } finally {
@@ -469,37 +551,45 @@ const IntegrationFlowPage: React.FC = () => {
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
         <div>
-          <Title headingLevel="h1" size="xl">Integration Flows</Title>
-          <span style={{ fontSize: '12px', color: 'var(--pf-global--Color--200, #6a6e73)' }}>
-            {flows.length} flow{flows.length !== 1 ? 's' : ''} {clusterWide ? 'cluster-wide' : `in ${flowNamespace}`}
-            {lastRefreshed ? ` · Updated ${lastRefreshed}` : ''}
-          </span>
+          <Title headingLevel="h1" size="xl">
+            {showCreate ? 'Create Integration Flow' : 'Integration Flows'}
+          </Title>
+          {!showCreate && (
+            <span style={{ fontSize: '12px', color: 'var(--integration-text-subtle)' }}>
+              {flows.length} flow{flows.length !== 1 ? 's' : ''} {clusterWide ? 'cluster-wide' : `in ${flowNamespace || '—'}`}
+              {lastRefreshed ? ` · Updated ${lastRefreshed}` : ''}
+            </span>
+          )}
         </div>
         <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-          <Button
-            variant="secondary"
-            onClick={() => fetchFlows(true)}
-            isDisabled={refreshing || !flowNamespace}
-          >
-            {refreshing ? 'Refreshing…' : '\u21BB Refresh'}
-          </Button>
+          {!showCreate && (
+            <Button
+              variant="secondary"
+              onClick={() => fetchFlows(true)}
+              isDisabled={refreshing || (!flowNamespace && !listAllNamespaces)}
+            >
+              {refreshing ? 'Refreshing…' : '\u21BB Refresh'}
+            </Button>
+          )}
           <Button
             variant={showCreate ? 'secondary' : 'primary'}
             onClick={() => {
               if (showCreate) {
                 setShowCreate(false);
+                setCreateNamespace('');
                 clearTemplate();
               } else {
-                setShowCreate(true);
+                openCreateForm();
               }
             }}
           >
-            {showCreate ? 'Cancel' : '+ Create Flow'}
+            {showCreate ? 'Back to list' : '+ Create Flow'}
           </Button>
         </div>
       </div>
 
-      {/* Summary labels */}
+      {/* Summary labels — hidden during create to keep the form fast */}
+      {!showCreate && (
       <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '12px', alignItems: 'center' }}>
         {INTEGRATION_TYPES.map(t => {
           const count = typeCounts[t.value] || 0;
@@ -518,7 +608,7 @@ const IntegrationFlowPage: React.FC = () => {
             </Label>
           );
         })}
-        <span style={{ width: 1, backgroundColor: 'var(--pf-global--BorderColor--100, #3c3f42)', margin: '0 4px', alignSelf: 'stretch' }} />
+        <span style={{ width: 1, backgroundColor: 'var(--integration-border)', margin: '0 4px', alignSelf: 'stretch' }} />
         {Object.entries(phaseCounts).map(([ph, count]) => {
           const active = filterPhase === ph;
           return (
@@ -533,9 +623,23 @@ const IntegrationFlowPage: React.FC = () => {
             </Label>
           );
         })}
+        {canListAll && (
+          <>
+            <span style={{ width: 1, backgroundColor: 'var(--integration-border)', margin: '0 4px', alignSelf: 'stretch' }} />
+            <Label
+              color={listAllNamespaces ? 'blue' : 'grey'}
+              variant={listAllNamespaces ? 'filled' : 'outline'}
+              onClick={() => setListAllNamespaces(v => !v)}
+              style={{ cursor: 'pointer' }}
+            >
+              All namespaces
+            </Label>
+          </>
+        )}
       </div>
+      )}
 
-      {error && (
+      {!showCreate && error && (
         <Alert variant="danger" isInline title={`Error loading flows: ${error}`} style={{ marginBottom: '12px' }} />
       )}
 
@@ -574,31 +678,65 @@ const IntegrationFlowPage: React.FC = () => {
               Customize the route below to fit your use case, then click Create. The flow will be fully independent after creation.
             </Alert>
           )}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-            <TextInput
-              value={newName}
-              onChange={(_event, value) => setNewName(value)}
-              onKeyDown={(e) => e.key === 'Enter' && !templateLoaded && handleCreate()}
-              placeholder="flow-name"
-              aria-label="Flow name"
-              style={{ width: '220px' }}
-            />
-            <FormSelect
-              value={newEngine}
-              onChange={(_event, value) => setNewEngine(value)}
-              aria-label="Integration type"
-              style={{ width: '150px' }}
+          <div style={{ display: 'flex', alignItems: 'flex-end', gap: '10px', flexWrap: 'wrap' }}>
+            <div>
+              <label htmlFor="create-flow-name" style={{ display: 'block', fontSize: 'var(--integration-font-size-xs)', fontWeight: 600, marginBottom: '4px' }}>
+                Name
+              </label>
+              <TextInput
+                id="create-flow-name"
+                value={newName}
+                onChange={(_event, value) => setNewName(value)}
+                onKeyDown={(e) => e.key === 'Enter' && !templateLoaded && handleCreate()}
+                placeholder="flow-name"
+                aria-label="Flow name"
+                style={{ width: '220px' }}
+              />
+            </div>
+            <div>
+              <label htmlFor="create-flow-namespace" style={{ display: 'block', fontSize: 'var(--integration-font-size-xs)', fontWeight: 600, marginBottom: '4px' }}>
+                Namespace
+              </label>
+              <TextInput
+                id="create-flow-namespace"
+                value={createNamespace}
+                onChange={(_event, value) => setCreateNamespace(value)}
+                placeholder="target-namespace"
+                aria-label="Target namespace"
+                style={{ width: '220px' }}
+              />
+            </div>
+            <div>
+              <label htmlFor="create-flow-type" style={{ display: 'block', fontSize: 'var(--integration-font-size-xs)', fontWeight: 600, marginBottom: '4px' }}>
+                Type
+              </label>
+              <FormSelect
+                id="create-flow-type"
+                value={newEngine}
+                onChange={(_event, value) => setNewEngine(value)}
+                aria-label="Integration type"
+                style={{ width: '150px' }}
+              >
+                {INTEGRATION_TYPES.map(t => (
+                  <FormSelectOption key={t.value} value={t.value} label={t.label} />
+                ))}
+              </FormSelect>
+            </div>
+            <Button
+              variant="primary"
+              onClick={handleCreate}
+              isDisabled={creating || !createNamespace.trim() || !newName.trim()}
             >
-              {INTEGRATION_TYPES.map(t => (
-                <FormSelectOption key={t.value} value={t.value} label={t.label} />
-              ))}
-            </FormSelect>
-            <Button variant="primary" onClick={handleCreate} isDisabled={creating}>
-              {creating ? 'Creating...' : 'Create'}
+              {creating ? 'Creating...' : `Create in ${createNamespace.trim() || '…'}`}
             </Button>
             <Button variant="secondary" onClick={() => setShowTemplateModal(true)}>
               Use Template...
             </Button>
+          </div>
+          <div style={{ marginTop: '6px', fontSize: 'var(--integration-font-size-xs)', color: 'var(--integration-text-subtle)' }}>
+            The flow is created in the Namespace field above
+            {flowNamespace ? ` (prefilled from project ${flowNamespace})` : ` (prefilled with ${PLATFORM_NAMESPACE})`}.
+            After create you open the designer in that namespace.
           </div>
           {templateDesign && (
             <div style={{ marginTop: '12px' }}>
@@ -633,7 +771,7 @@ const IntegrationFlowPage: React.FC = () => {
               onTtlChange={setTtlSeconds}
             />
             <EphemeralPropertiesEditor
-              flowNamespace={flowNamespace}
+              flowNamespace={createNamespace.trim() || flowNamespace || PLATFORM_NAMESPACE}
               enabled={ephemeralMode}
               properties={ephemeralProperties}
               onPropertiesChange={setEphemeralProperties}
@@ -645,12 +783,24 @@ const IntegrationFlowPage: React.FC = () => {
               onCreateSecretModeChange={setCreateSecretMode}
               secretData={ephemeralSecretData}
               onSecretDataChange={setEphemeralSecretData}
+              configMapName={configMapName}
+              onConfigMapNameChange={setConfigMapName}
+              createConfigMapMode={createConfigMapMode}
+              onCreateConfigMapModeChange={setCreateConfigMapMode}
+              configMapData={configMapData}
+              onConfigMapDataChange={setConfigMapData}
+              configMapEnvFrom={configMapEnvFrom}
+              onConfigMapEnvFromChange={setConfigMapEnvFrom}
+              configMapMountPath={configMapMountPath}
+              onConfigMapMountPathChange={setConfigMapMountPath}
             />
           </div>
         </div>
       )}
 
-      {/* Search + filter bar */}
+      {/* List UI — hidden while creating so large catalogs do not slow the form */}
+      {!showCreate && (
+      <>
       <Toolbar>
         <ToolbarContent>
           <ToolbarItem>
@@ -695,7 +845,7 @@ const IntegrationFlowPage: React.FC = () => {
             </ToolbarItem>
           )}
           <ToolbarItem style={{ marginLeft: 'auto' }}>
-            <span style={{ fontSize: '12px', color: 'var(--pf-global--Color--200, #6a6e73)' }}>
+            <span style={{ fontSize: '12px', color: 'var(--integration-text-subtle)' }}>
               {filtered.length} result{filtered.length !== 1 ? 's' : ''}
             </span>
           </ToolbarItem>
@@ -749,7 +899,7 @@ const IntegrationFlowPage: React.FC = () => {
                   <Tr key={flow.metadata.uid || `${flowNs}/${flowName}`}>
                     <Td dataLabel="Name">
                       <a href={designerRoute(flowNs, flowName)}
-                        style={{ color: 'var(--pf-global--link--Color, #2b9af3)', textDecoration: 'none', fontWeight: 500 }}>
+                        style={{ color: 'var(--integration-link)', textDecoration: 'none', fontWeight: 500 }}>
                         {flowName}
                       </a>
                     </Td>
@@ -779,7 +929,7 @@ const IntegrationFlowPage: React.FC = () => {
                     </Td>
                     <Td dataLabel="Conditions">
                       {conditions.length === 0 ? (
-                        <span style={{ color: 'var(--pf-global--Color--200, #8a8d90)' }}>{'\u2014'}</span>
+                        <span style={{ color: 'var(--integration-text-subtle)' }}>{'\u2014'}</span>
                       ) : (
                         <div style={{ display: 'flex', gap: '3px', alignItems: 'center' }}>
                           {conditions.map((c) => (
@@ -794,16 +944,16 @@ const IntegrationFlowPage: React.FC = () => {
                       {flow.spec.gitRepository ? (
                         <>
                           <a href={flow.spec.gitRepository} target="_blank" rel="noopener noreferrer"
-                            style={{ color: 'var(--pf-global--link--Color, #2b9af3)', textDecoration: 'none', fontSize: '12px' }}>
+                            style={{ color: 'var(--integration-link)', textDecoration: 'none', fontSize: '12px' }}>
                             {flow.spec.gitRepository.split('/').slice(-2).join('/')} {'\u2197'}
                           </a>
                           {flow.status?.gitCommitHash && (
-                            <span style={{ marginLeft: '6px', fontSize: '11px', color: 'var(--pf-global--Color--200, #6a6e73)', fontFamily: 'monospace' }}>
+                            <span style={{ marginLeft: '6px', fontSize: 'var(--integration-font-size-xs)', color: 'var(--integration-text-subtle)', fontFamily: 'monospace' }}>
                               @{flow.status.gitCommitHash.substring(0, 7)}
                             </span>
                           )}
                         </>
-                      ) : <span style={{ color: 'var(--pf-global--Color--200, #8a8d90)' }}>{'\u2014'}</span>}
+                      ) : <span style={{ color: 'var(--integration-text-subtle)' }}>{'\u2014'}</span>}
                     </Td>
                     <Td dataLabel="Resources">
                       {(() => {
@@ -839,7 +989,7 @@ const IntegrationFlowPage: React.FC = () => {
                       })()}
                     </Td>
                     <Td dataLabel="Age">
-                      <span style={{ fontSize: '12px', color: 'var(--pf-global--Color--200, #8a8d90)' }}>{timeAgo(flow.metadata.creationTimestamp)}</span>
+                      <span style={{ fontSize: '12px', color: 'var(--integration-text-subtle)' }}>{timeAgo(flow.metadata.creationTimestamp)}</span>
                     </Td>
                     <Td dataLabel="Actions" style={{ textAlign: 'right' }}>
                       <Dropdown
@@ -885,6 +1035,8 @@ const IntegrationFlowPage: React.FC = () => {
             />
           )}
         </>
+      )}
+      </>
       )}
     </PageSection>
   );

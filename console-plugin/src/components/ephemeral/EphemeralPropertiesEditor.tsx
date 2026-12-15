@@ -10,11 +10,10 @@ import {
   Radio,
 } from '@patternfly/react-core';
 import { PlusCircleIcon, MinusCircleIcon } from '@patternfly/react-icons';
-import { API_BASE as K8S_FLOW_API } from '../../constants';
 import type { TemplatePropertyConfig } from '../../utils/templateProperties';
 import { recordToPropertyEntries, propertyEntriesToRecord } from '../../utils/templateProperties';
 
-const API_BASE = K8S_FLOW_API;
+const K8S_CORE = '/api/kubernetes/api/v1';
 
 function getCsrfToken(): string {
   const match = document.cookie.match(/csrf-token=([^;]+)/);
@@ -34,6 +33,16 @@ export interface EphemeralPropertiesEditorProps {
   onCreateSecretModeChange: (create: boolean) => void;
   secretData: Record<string, string>;
   onSecretDataChange: (data: Record<string, string>) => void;
+  configMapName?: string;
+  onConfigMapNameChange?: (name: string) => void;
+  createConfigMapMode?: boolean;
+  onCreateConfigMapModeChange?: (create: boolean) => void;
+  configMapData?: Record<string, string>;
+  onConfigMapDataChange?: (data: Record<string, string>) => void;
+  configMapEnvFrom?: boolean;
+  onConfigMapEnvFromChange?: (envFrom: boolean) => void;
+  configMapMountPath?: string;
+  onConfigMapMountPathChange?: (path: string) => void;
 }
 
 const EphemeralPropertiesEditor: React.FC<EphemeralPropertiesEditorProps> = ({
@@ -49,13 +58,26 @@ const EphemeralPropertiesEditor: React.FC<EphemeralPropertiesEditorProps> = ({
   onCreateSecretModeChange,
   secretData,
   onSecretDataChange,
+  configMapName = '',
+  onConfigMapNameChange,
+  createConfigMapMode = false,
+  onCreateConfigMapModeChange,
+  configMapData = {},
+  onConfigMapDataChange,
+  configMapEnvFrom = true,
+  onConfigMapEnvFromChange,
+  configMapMountPath = '',
+  onConfigMapMountPathChange,
 }) => {
   const [expanded, setExpanded] = React.useState(false);
   const [secrets, setSecrets] = React.useState<string[]>([]);
+  const [configMaps, setConfigMaps] = React.useState<string[]>([]);
   const [loadingSecrets, setLoadingSecrets] = React.useState(false);
+  const [loadingConfigMaps, setLoadingConfigMaps] = React.useState(false);
 
   const entries = React.useMemo(() => recordToPropertyEntries(properties), [properties]);
   const secretEntries = React.useMemo(() => recordToPropertyEntries(secretData), [secretData]);
+  const configMapEntries = React.useMemo(() => recordToPropertyEntries(configMapData), [configMapData]);
 
   const updateSecretEntry = (index: number, field: 'key' | 'value', value: string) => {
     const next = [...secretEntries];
@@ -72,17 +94,34 @@ const EphemeralPropertiesEditor: React.FC<EphemeralPropertiesEditorProps> = ({
     onSecretDataChange(propertyEntriesToRecord(next));
   };
 
+  const updateConfigMapEntry = (index: number, field: 'key' | 'value', value: string) => {
+    if (!onConfigMapDataChange) return;
+    const next = [...configMapEntries];
+    next[index] = { ...next[index], [field]: value };
+    onConfigMapDataChange(propertyEntriesToRecord(next));
+  };
+
+  const addConfigMapEntry = () => {
+    onConfigMapDataChange?.(propertyEntriesToRecord([...configMapEntries, { key: '', value: '' }]));
+  };
+
+  const removeConfigMapEntry = (index: number) => {
+    const next = configMapEntries.filter((_, i) => i !== index);
+    onConfigMapDataChange?.(propertyEntriesToRecord(next));
+  };
+
   React.useEffect(() => {
     if (!enabled) return;
     const hasProps = Object.keys(properties).length > 0;
     const hasRequired = (templateConfig?.requiredSecrets?.length ?? 0) > 0;
-    setExpanded(hasProps || hasRequired);
-  }, [enabled, templateName, templateConfig, properties]);
+    const hasCm = !!configMapName || Object.keys(configMapData).length > 0;
+    setExpanded(hasProps || hasRequired || hasCm);
+  }, [enabled, templateName, templateConfig, properties, configMapName, configMapData]);
 
   React.useEffect(() => {
     if (!enabled || !expanded || !flowNamespace) return;
     setLoadingSecrets(true);
-    fetch(`${API_BASE}/namespaces/${flowNamespace}/secrets`, {
+    fetch(`${K8S_CORE}/namespaces/${flowNamespace}/secrets`, {
       headers: { 'X-CSRFToken': getCsrfToken() },
     })
       .then(r => (r.ok ? r.json() : { items: [] }))
@@ -94,6 +133,20 @@ const EphemeralPropertiesEditor: React.FC<EphemeralPropertiesEditorProps> = ({
       })
       .catch(() => setSecrets([]))
       .finally(() => setLoadingSecrets(false));
+
+    setLoadingConfigMaps(true);
+    fetch(`${K8S_CORE}/namespaces/${flowNamespace}/configmaps`, {
+      headers: { 'X-CSRFToken': getCsrfToken() },
+    })
+      .then(r => (r.ok ? r.json() : { items: [] }))
+      .then((data: { items?: { metadata?: { name?: string } }[] }) => {
+        const names = (data.items || [])
+          .map(s => s.metadata?.name)
+          .filter((n): n is string => !!n && !n.startsWith('kube-') && !n.startsWith('openshift-'));
+        setConfigMaps(names.sort());
+      })
+      .catch(() => setConfigMaps([]))
+      .finally(() => setLoadingConfigMaps(false));
   }, [enabled, expanded, flowNamespace]);
 
   const updateEntry = (index: number, field: 'key' | 'value', value: string) => {
@@ -226,7 +279,7 @@ const EphemeralPropertiesEditor: React.FC<EphemeralPropertiesEditorProps> = ({
                 />
               )}
             </FormSelect>
-            <p style={{ fontSize: '11px', color: 'var(--integration-text-subtle)', marginTop: '4px' }}>
+            <p style={{ fontSize: 'var(--integration-font-size-xs)', color: 'var(--integration-text-subtle)', marginTop: '4px' }}>
               Maps to <code>spec.secrets[].envFrom: true</code>. Do not paste API keys in property values.
             </p>
           </FormGroup>
@@ -270,12 +323,135 @@ const EphemeralPropertiesEditor: React.FC<EphemeralPropertiesEditorProps> = ({
                 Add secret key
               </Button>
             </div>
-            <p style={{ fontSize: '11px', color: 'var(--integration-text-subtle)', marginTop: '4px' }}>
+            <p style={{ fontSize: 'var(--integration-font-size-xs)', color: 'var(--integration-text-subtle)', marginTop: '4px' }}>
               A Secret named <code>{templateName ? `${templateName}-credentials` : 'flow-credentials'}</code> will be created automatically.
             </p>
           </FormGroup>
         )}
       </div>
+
+      {onConfigMapNameChange && (
+        <div style={{ marginTop: '16px', borderTop: '1px solid var(--integration-border)', paddingTop: '12px' }}>
+          <p style={{ fontSize: '12px', fontWeight: 600, marginBottom: '8px' }}>ConfigMap (optional)</p>
+          <div style={{ marginBottom: '12px', display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
+            <Radio
+              isChecked={!createConfigMapMode}
+              name="configmap-mode"
+              onChange={() => onCreateConfigMapModeChange?.(false)}
+              label="Use existing ConfigMap"
+              id="configmap-mode-existing"
+            />
+            <Radio
+              isChecked={createConfigMapMode}
+              name="configmap-mode"
+              onChange={() => onCreateConfigMapModeChange?.(true)}
+              label="Create new ConfigMap"
+              id="configmap-mode-create"
+            />
+          </div>
+
+          {!createConfigMapMode ? (
+            <FormGroup label="Select ConfigMap" fieldId="ephemeral-configmap">
+              <FormSelect
+                id="ephemeral-configmap"
+                value={configMapName}
+                onChange={(_e, value) => onConfigMapNameChange(value)}
+                aria-label="Kubernetes ConfigMap"
+              >
+                <FormSelectOption value="" label={loadingConfigMaps ? 'Loading ConfigMaps...' : '— None —'} />
+                {configMaps.map(name => (
+                  <FormSelectOption key={name} value={name} label={name} />
+                ))}
+              </FormSelect>
+            </FormGroup>
+          ) : (
+            <FormGroup label="New ConfigMap data" fieldId="ephemeral-configmap-data">
+              <TextInput
+                value={configMapName}
+                onChange={(_e, v) => onConfigMapNameChange(v)}
+                placeholder="demo-greeting-config"
+                aria-label="ConfigMap name"
+                style={{ marginBottom: '8px', fontFamily: 'monospace', fontSize: '12px' }}
+              />
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                {configMapEntries.length === 0 ? (
+                  <p style={{ fontSize: '12px', color: 'var(--integration-text-subtle)', margin: 0 }}>
+                    No keys yet. Add DEMO_GREETING or message.txt for file mounts.
+                  </p>
+                ) : (
+                  configMapEntries.map((entry, index) => (
+                    <div key={`cm-${index}`} style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
+                      <TextInput
+                        value={entry.key}
+                        onChange={(_e, v) => updateConfigMapEntry(index, 'key', v)}
+                        placeholder="DEMO_GREETING"
+                        aria-label={`ConfigMap key ${index + 1}`}
+                        style={{ flex: '1 1 200px', fontFamily: 'monospace', fontSize: '12px' }}
+                      />
+                      <TextInput
+                        value={entry.value}
+                        onChange={(_e, v) => updateConfigMapEntry(index, 'value', v)}
+                        placeholder="Hello from ConfigMap"
+                        aria-label={`ConfigMap value ${index + 1}`}
+                        style={{ flex: '1 1 200px', fontFamily: 'monospace', fontSize: '12px' }}
+                      />
+                      <Button
+                        variant="plain"
+                        aria-label="Remove ConfigMap key"
+                        onClick={() => removeConfigMapEntry(index)}
+                        style={{ padding: '4px' }}
+                      >
+                        <MinusCircleIcon />
+                      </Button>
+                    </div>
+                  ))
+                )}
+                <Button variant="link" icon={<PlusCircleIcon />} onClick={addConfigMapEntry} style={{ alignSelf: 'flex-start', paddingLeft: 0 }}>
+                  Add ConfigMap key
+                </Button>
+              </div>
+            </FormGroup>
+          )}
+
+          <div style={{ marginTop: '12px', display: 'flex', gap: '16px', flexWrap: 'wrap', alignItems: 'center' }}>
+            <Radio
+              isChecked={configMapEnvFrom && !configMapMountPath}
+              name="configmap-inject"
+              onChange={() => {
+                onConfigMapEnvFromChange?.(true);
+                onConfigMapMountPathChange?.('');
+              }}
+              label="Inject as envFrom"
+              id="configmap-inject-env"
+            />
+            <Radio
+              isChecked={!!configMapMountPath || (!configMapEnvFrom && !!configMapName)}
+              name="configmap-inject"
+              onChange={() => {
+                onConfigMapEnvFromChange?.(false);
+                if (!configMapMountPath) onConfigMapMountPathChange?.('/etc/demo-config');
+              }}
+              label="Mount as files"
+              id="configmap-inject-mount"
+            />
+          </div>
+          {(!!configMapMountPath || (!configMapEnvFrom && !!configMapName)) && (
+            <FormGroup label="Mount path" fieldId="ephemeral-configmap-mount" style={{ marginTop: '8px' }}>
+              <TextInput
+                id="ephemeral-configmap-mount"
+                value={configMapMountPath}
+                onChange={(_e, v) => onConfigMapMountPathChange?.(v)}
+                placeholder="/etc/demo-config"
+                aria-label="ConfigMap mount path"
+                style={{ fontFamily: 'monospace', fontSize: '12px' }}
+              />
+            </FormGroup>
+          )}
+          <p style={{ fontSize: '11px', color: 'var(--integration-text-subtle)', marginTop: '4px' }}>
+            Maps to <code>spec.configMaps[]</code> — use for non-secret settings (no auth demos).
+          </p>
+        </div>
+      )}
     </ExpandableSection>
   );
 };

@@ -3,6 +3,8 @@ import * as React from 'react';
 import {
   Alert,
   Button,
+  Label,
+  LabelGroup,
   Modal,
   ModalBody,
   ModalFooter,
@@ -11,7 +13,16 @@ import {
   Spinner,
   Title,
 } from '@patternfly/react-core';
+import { KeyIcon } from '@patternfly/react-icons';
 import { fetchFlowCatalog, offlineCatalogDocsUrl } from '../../utils/flowCatalog';
+
+export interface SuggestedConfigMap {
+  name: string;
+  envFrom?: boolean;
+  mountPath?: string;
+  subPath?: string;
+  data?: Record<string, string>;
+}
 
 export interface FlowTemplate {
   name: string;
@@ -21,6 +32,7 @@ export interface FlowTemplate {
   pattern: string;
   kaotoDesign: string;
   suggestedProperties?: Record<string, string>;
+  suggestedConfigMaps?: SuggestedConfigMap[];
   requiredSecrets?: string[];
   authType?: string;
   credentialHints?: string;
@@ -43,6 +55,7 @@ export interface TemplateSelection {
   components: string;
   description: string;
   suggestedProperties?: Record<string, string>;
+  suggestedConfigMaps?: SuggestedConfigMap[];
   requiredSecrets?: string[];
   authType?: string;
   credentialHints?: string;
@@ -116,7 +129,10 @@ const TemplateCatalogModal: React.FC<TemplateCatalogModalProps> = ({
       components: flow.components,
       description: flow.description,
       suggestedProperties: flow.suggestedProperties,
+      suggestedConfigMaps: flow.suggestedConfigMaps,
       requiredSecrets: flow.requiredSecrets,
+      authType: flow.authType,
+      credentialHints: flow.credentialHints,
     });
     onClose();
   };
@@ -131,7 +147,7 @@ const TemplateCatalogModal: React.FC<TemplateCatalogModalProps> = ({
     >
       <ModalHeader title="Browse Flow Templates" />
       <ModalBody>
-        <p style={{ marginBottom: '12px', color: 'var(--pf-global--Color--200, #6a6e73)', fontSize: '13px' }}>
+        <p style={{ marginBottom: '12px', color: 'var(--integration-text-subtle)', fontSize: '13px' }}>
           Templates are starting points — select one, customize the route, then click Create.
           Your flow is fully independent after creation.
         </p>
@@ -144,7 +160,7 @@ const TemplateCatalogModal: React.FC<TemplateCatalogModalProps> = ({
             onClear={() => setSearch('')}
             style={{ flex: 1, minWidth: '200px' }}
           />
-          <span style={{ fontSize: '12px', color: 'var(--pf-global--Color--200, #6a6e73)' }}>
+          <span style={{ fontSize: '12px', color: 'var(--integration-text-subtle)' }}>
             {loading ? 'Loading...' : `Showing ${totalVisible} of ${totalFlows}`}
           </span>
         </div>
@@ -190,7 +206,7 @@ const TemplateCatalogModal: React.FC<TemplateCatalogModalProps> = ({
         ) : (
           <div style={{ maxHeight: '55vh', overflowY: 'auto', paddingRight: '4px' }}>
             {filtered.length === 0 ? (
-              <p style={{ textAlign: 'center', color: 'var(--pf-global--Color--200, #6a6e73)', padding: '24px' }}>
+              <p style={{ textAlign: 'center', color: 'var(--integration-text-subtle)', padding: '24px' }}>
                 No templates match your search.
               </p>
             ) : (
@@ -222,41 +238,26 @@ const TemplateCatalogModal: React.FC<TemplateCatalogModalProps> = ({
                         onMouseEnter={(e) => { (e.currentTarget as HTMLDivElement).style.borderColor = 'var(--integration-link)'; }}
                         onMouseLeave={(e) => { (e.currentTarget as HTMLDivElement).style.borderColor = 'var(--integration-border)'; }}
                       >
-                        <div style={{ fontSize: '11px', color: 'var(--integration-link)', fontWeight: 600, marginBottom: '4px' }}>
+                        <div style={{ fontSize: 'var(--integration-font-size-xs)', color: 'var(--integration-link)', fontWeight: 600, marginBottom: '4px' }}>
                           {flow.pattern}
                         </div>
                         <div style={{ fontWeight: 600, fontSize: '13px', marginBottom: '4px', color: 'var(--integration-text-primary)' }}>{flow.name}</div>
                         <div style={{ fontSize: '12px', color: 'var(--integration-text-subtle)', marginBottom: '6px', lineHeight: 1.4 }}>
                           {flow.description}
                         </div>
-                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
-                          <span style={{
-                            fontSize: '10px', padding: '1px 6px', borderRadius: '999px',
-                            background: 'var(--integration-bg-secondary)',
-                            fontWeight: 600,
-                          }}>
-                            {flow.type}
-                          </span>
+                        {/* PatternFly Labels rather than hand-rolled pills: themed in
+                            light and dark mode and consistent with the rest of the console. */}
+                        <LabelGroup numLabels={5} isCompact aria-label={`Tags for ${flow.name}`}>
+                          <Label isCompact color="grey">{flow.type}</Label>
                           {flow.authType && (
-                            <span style={{
-                              fontSize: '10px', padding: '1px 6px', borderRadius: '999px',
-                              background: 'var(--pf-global--palette--gold-50, #fdf7e7)',
-                              color: 'var(--pf-global--palette--gold-700, #795600)',
-                              fontWeight: 600,
-                            }}>
+                            <Label isCompact color="orange" icon={<KeyIcon />}>
                               {flow.authType}
-                            </span>
+                            </Label>
                           )}
                           {flow.components.split(', ').slice(0, 3).map(c => (
-                            <span key={c} style={{
-                              fontSize: '10px', padding: '1px 6px', borderRadius: '999px',
-                              background: 'var(--pf-global--palette--blue-50, #e7f1fa)',
-                              color: 'var(--pf-global--palette--blue-600, #004368)',
-                            }}>
-                              {c}
-                            </span>
+                            <Label key={c} isCompact color="blue">{c}</Label>
                           ))}
-                        </div>
+                        </LabelGroup>
                       </div>
                     ))}
                   </div>

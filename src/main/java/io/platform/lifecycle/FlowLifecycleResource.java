@@ -24,6 +24,9 @@ public class FlowLifecycleResource {
     FlowAccessService flowAccessService;
 
     @Inject
+    FlowLifecycleService flowLifecycleService;
+
+    @Inject
     io.platform.service.git.GitProviderFactory gitProviderFactory;
 
     @Inject
@@ -34,6 +37,39 @@ public class FlowLifecycleResource {
 
     @Inject
     io.platform.service.git.GitUrlResolver gitUrlResolver;
+
+    @POST
+    @Path("/{name}/restart")
+    public Response restartWorker(@HeaderParam("Authorization") String authHeader,
+                                  @PathParam("namespace") String namespace,
+                                  @PathParam("name") String name) {
+        try {
+            String token = flowAccessService.requireToken(authHeader);
+            var flow = flowAccessService.getFlow(token, namespace, name, "patch");
+            String deployment = flowLifecycleService.restartWorker(flow);
+            if (deployment == null) {
+                return Response.status(404).entity(Map.of(
+                        "error", "Worker deployment not found for flow " + name)).build();
+            }
+            if (flow.getStatus() != null) {
+                flow.getStatus().setPhase(IntegrationFlowStatus.Phase.Deploying);
+                flow.getStatus().setCurrentState("deploying");
+                flow.getStatus().setMessage("Worker restart requested");
+                client.resources(IntegrationFlow.class).inNamespace(namespace).resource(flow).updateStatus();
+            }
+            LOG.infof("Flow %s/%s worker restart requested (%s)", namespace, name, deployment);
+            return Response.ok(Map.of(
+                    "name", name,
+                    "namespace", namespace,
+                    "deployment", deployment,
+                    "action", "restart")).build();
+        } catch (WebApplicationException e) {
+            throw e;
+        } catch (Exception e) {
+            LOG.errorf(e, "Failed to restart worker for %s/%s", namespace, name);
+            return Response.serverError().entity(Map.of("error", e.getMessage())).build();
+        }
+    }
 
     @PATCH
     @Path("/{name}/state")

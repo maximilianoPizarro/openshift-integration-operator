@@ -3,6 +3,8 @@ import * as React from 'react';
 import {
   Alert,
   Button,
+  EmptyState,
+  EmptyStateBody,
   Form,
   FormGroup,
   FormHelperText,
@@ -14,6 +16,8 @@ import {
   Title,
 } from '@patternfly/react-core';
 
+import { PLATFORM_NAMESPACE } from '../constants';
+import { canManageGitOpsSettings } from '../utils/accessReview';
 import { proxyFetch } from '../utils/proxyFetch';
 
 interface GitSettings {
@@ -34,6 +38,7 @@ const PROVIDERS = [
 ];
 
 const GitOpsSettingsPage: React.FC = () => {
+  const [access, setAccess] = React.useState<'pending' | 'allowed' | 'denied'>('pending');
   const [loading, setLoading] = React.useState(true);
   const [saving, setSaving] = React.useState(false);
   const [testing, setTesting] = React.useState(false);
@@ -68,7 +73,20 @@ const GitOpsSettingsPage: React.FC = () => {
   }, []);
 
   React.useEffect(() => {
-    load();
+    let cancelled = false;
+    canManageGitOpsSettings().then((ok) => {
+      if (cancelled) return;
+      if (!ok) {
+        setAccess('denied');
+        setLoading(false);
+        return;
+      }
+      setAccess('allowed');
+      load();
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [load]);
 
   const handleSave = async () => {
@@ -123,6 +141,24 @@ const GitOpsSettingsPage: React.FC = () => {
       setTesting(false);
     }
   };
+
+  if (access === 'denied') {
+    return (
+      <PageSection>
+        <EmptyState
+          variant="lg"
+          status="danger"
+          titleText="Access denied"
+          headingLevel="h1"
+        >
+          <EmptyStateBody>
+            You do not have permission to update ConfigMap integration-platform-git in namespace{' '}
+            {PLATFORM_NAMESPACE}.
+          </EmptyStateBody>
+        </EmptyState>
+      </PageSection>
+    );
+  }
 
   return (
     <PageSection>

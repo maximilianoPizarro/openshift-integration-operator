@@ -22,6 +22,10 @@ rbac:
     # When true (default), any authenticated user can manage IntegrationFlows in their active project.
     # Set false and bind Role/ClusterRole explicitly to tighten access post-install.
     enabled: true
+  gitopsAdminRole:
+    # When true (default), create Role openshift-integration-gitops-admin in the release namespace.
+    # Bind it explicitly to groups/users who may configure Git; no RoleBinding to system:authenticated.
+    enabled: true
 
 workers:
   # Default thresholds for per-flow HPAs (one HPA per IntegrationFlow worker Deployment)
@@ -105,7 +109,7 @@ kaoto:
   routeHost: ""
   image:
     repository: quay.io/maximilianopizarro/kaoto-bridge
-    tag: latest
+    tag: v0.9.0
   replicas: 1
   resources:
     requests:

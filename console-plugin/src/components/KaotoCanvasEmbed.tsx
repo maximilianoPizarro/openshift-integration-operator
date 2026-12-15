@@ -13,10 +13,20 @@ const MSG_LOAD = 'kaoto-load-design';
 const MSG_REQUEST_SAVE = 'kaoto-request-save';
 const MSG_UPDATE = 'kaoto-design-update';
 const MSG_READY = 'kaoto-bridge-ready';
+const MSG_OPEN_NEW_TAB = 'kaoto-open-new-tab';
+
+function resolveBridgeOrigin(kaotoUrl: string): string | null {
+  try {
+    return new URL(kaotoUrl, window.location.origin).origin;
+  } catch {
+    return null;
+  }
+}
 
 /**
  * Embeds the Kaoto bridge (or full Kaoto app) via iframe and syncs YAML with postMessage.
- * Bridge protocol: kaoto-bridge-ready, kaoto-load-design, kaoto-request-save, kaoto-design-update.
+ * Bridge protocol: kaoto-bridge-ready, kaoto-load-design, kaoto-request-save, kaoto-design-update, kaoto-open-new-tab.
+ * Messages are accepted only from the iframe contentWindow and the bridge origin.
  */
 const KaotoCanvasEmbed: React.FC<KaotoCanvasEmbedProps> = ({
   flowName,
@@ -31,15 +41,22 @@ const KaotoCanvasEmbed: React.FC<KaotoCanvasEmbedProps> = ({
   const [status, setStatus] = React.useState<string | null>(null);
   const designRef = React.useRef(design);
   designRef.current = design;
+  /** Skip the next external→iframe push: design change came from the bridge (live typing). */
+  const skipEchoLoadRef = React.useRef(false);
+  const bridgeOrigin = React.useMemo(() => resolveBridgeOrigin(kaotoUrl), [kaotoUrl]);
 
-  const postToBridge = React.useCallback((data: Record<string, unknown>) => {
-    const win = iframeRef.current?.contentWindow;
-    if (!win) return;
-    win.postMessage(data, '*');
-  }, []);
+  const postToBridge = React.useCallback(
+    (data: Record<string, unknown>) => {
+      const win = iframeRef.current?.contentWindow;
+      if (!win || !bridgeOrigin) return;
+      win.postMessage(data, bridgeOrigin);
+    },
+    [bridgeOrigin],
+  );
 
   const pushDesign = React.useCallback(() => {
     const yaml = designRef.current || '';
+    skipEchoLoadRef.current = false;
     postToBridge({ type: MSG_LOAD, design: yaml, flowName });
     setLastApplied(yaml);
     setStatus(yaml ? 'Route loaded into Kaoto' : 'Sent empty design (Kaoto shows default timer)');
@@ -47,6 +64,8 @@ const KaotoCanvasEmbed: React.FC<KaotoCanvasEmbedProps> = ({
 
   React.useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
+      if (event.source !== iframeRef.current?.contentWindow) return;
+      if (!bridgeOrigin || event.origin !== bridgeOrigin) return;
       const data = event.data;
       if (!data || typeof data !== 'object') return;
       if (data.type === MSG_READY) {
@@ -58,25 +77,31 @@ const KaotoCanvasEmbed: React.FC<KaotoCanvasEmbedProps> = ({
         return;
       }
       if (data.type === MSG_UPDATE && typeof data.design === 'string') {
-        if (data.live) {
-          onDesignChange(data.design);
-          return;
-        }
+        // Live form edits must not bounce back as MSG_LOAD — that remounts the
+        // canvas and closes the property form (e.g. when pressing Backspace).
+        skipEchoLoadRef.current = true;
         onDesignChange(data.design);
-        setStatus('Design applied from Kaoto');
+        setLastApplied(data.design);
+        if (!data.live) {
+          setStatus('Design applied from Kaoto');
+        }
       }
     };
     window.addEventListener('message', handleMessage);
     return () => window.removeEventListener('message', handleMessage);
-  }, [flowName, onDesignChange, postToBridge]);
+  }, [flowName, onDesignChange, postToBridge, bridgeOrigin]);
 
   // When parent design changes externally (e.g. YAML tab / template) and differs from last push
   React.useEffect(() => {
     if (!bridgeReady) return;
     if (design === lastApplied) return;
+    if (skipEchoLoadRef.current) {
+      skipEchoLoadRef.current = false;
+      return;
+    }
     // Debounce: only auto-push if bridge idle and design came from outside live edits
     const t = window.setTimeout(() => {
-      if (design !== lastApplied) {
+      if (design !== lastApplied && !skipEchoLoadRef.current) {
         postToBridge({ type: MSG_LOAD, design: design || '', flowName });
         setLastApplied(design || '');
       }
@@ -93,12 +118,28 @@ const KaotoCanvasEmbed: React.FC<KaotoCanvasEmbedProps> = ({
     try {
       const url = new URL(kaotoUrl, window.location.origin);
       url.searchParams.set('flow', flowName);
+      url.searchParams.set('parentOrigin', window.location.origin);
       return url.toString();
     } catch {
       const sep = kaotoUrl.includes('?') ? '&' : '?';
-      return `${kaotoUrl}${sep}flow=${encodeURIComponent(flowName)}`;
+      return `${kaotoUrl}${sep}flow=${encodeURIComponent(flowName)}&parentOrigin=${encodeURIComponent(window.location.origin)}`;
     }
   }, [kaotoUrl, flowName]);
+
+  const openInNewTab = () => {
+    // Storage must be written on the bridge origin. The iframe opens the tab
+    // without noopener so Chromium can clone that sessionStorage.
+    const win = iframeRef.current?.contentWindow;
+    if (!win || !bridgeOrigin) return;
+    win.postMessage(
+      {
+        type: MSG_OPEN_NEW_TAB,
+        design: designRef.current || '',
+        flowName,
+      },
+      { targetOrigin: bridgeOrigin, includeUserActivation: true } as WindowPostMessageOptions,
+    );
+  };
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height, minHeight: 0, flex: 1 }}>
@@ -113,29 +154,26 @@ const KaotoCanvasEmbed: React.FC<KaotoCanvasEmbedProps> = ({
           backgroundColor: 'var(--integration-bg-dark)',
         }}
       >
-        <span style={{ fontSize: '12px', color: 'var(--pf-global--Color--200, #6a6e73)' }}>
+        <span style={{ fontSize: '12px', color: 'var(--integration-text-subtle)' }}>
           Kaoto Designer — <strong>{flowName}</strong>
           {bridgeReady ? ' · bridge connected' : ' · connecting…'}
         </span>
-        <Button variant="secondary" onClick={pushDesign} style={{ fontSize: '11px' }}>
+        <Button variant="secondary" onClick={pushDesign} style={{ fontSize: 'var(--integration-font-size-xs)' }}>
           Reload route into Kaoto
         </Button>
-        <Button variant="primary" onClick={requestSave} style={{ fontSize: '11px' }}>
+        <Button variant="primary" onClick={requestSave} style={{ fontSize: 'var(--integration-font-size-xs)' }}>
           Apply from Kaoto
         </Button>
         <Button
           variant="link"
-          component="a"
-          href={kaotoUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+          onClick={openInNewTab}
           style={{ fontSize: '12px', marginLeft: 'auto' }}
         >
           Open in new tab ↗
         </Button>
       </div>
       {status && (
-        <div style={{ fontSize: '11px', padding: '4px 10px', color: 'var(--pf-global--Color--200, #6a6e73)' }}>
+        <div style={{ fontSize: 'var(--integration-font-size-xs)', padding: '4px 10px', color: 'var(--integration-text-subtle)' }}>
           {status}
         </div>
       )}
@@ -151,7 +189,7 @@ const KaotoCanvasEmbed: React.FC<KaotoCanvasEmbedProps> = ({
           width: '100%',
           height: '100%',
         }}
-        sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals"
         onLoad={() => {
           // Fallback for non-bridge Kaoto: still try a load after iframe paints
           window.setTimeout(() => {

@@ -1,5 +1,6 @@
 package io.platform.ephemeral;
 
+import io.fabric8.kubernetes.api.model.ConfigMapVolumeSourceBuilder;
 import io.fabric8.kubernetes.api.model.OwnerReference;
 import io.fabric8.kubernetes.api.model.EnvFromSourceBuilder;
 import io.fabric8.kubernetes.api.model.SecretVolumeSourceBuilder;
@@ -11,6 +12,7 @@ import io.fabric8.kubernetes.api.model.apps.Deployment;
 import io.fabric8.kubernetes.api.model.apps.DeploymentBuilder;
 import io.fabric8.kubernetes.api.model.apps.DeploymentSpecBuilder;
 import io.fabric8.kubernetes.client.KubernetesClient;
+import io.platform.api.v1alpha1.ConfigMapRef;
 import io.platform.api.v1alpha1.EphemeralSpec;
 import io.platform.api.v1alpha1.IntegrationType;
 import io.platform.api.v1alpha1.ResilienceSpec;
@@ -21,8 +23,11 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import org.jboss.logging.Logger;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -80,6 +85,14 @@ public class CamelRouteEphemeralDeployer {
                          IntegrationType integrationType, String workerImageOverride,
                          EphemeralSpec ephemeralSpec, ResilienceSpec resilience,
                          List<SecretRef> secrets, OwnerReference ownerRef) {
+        return deploy(flowName, namespace, scaffold, integrationType, workerImageOverride,
+                ephemeralSpec, resilience, secrets, null, ownerRef);
+    }
+
+    public String deploy(String flowName, String namespace, ScaffoldingService.ScaffoldResult scaffold,
+                         IntegrationType integrationType, String workerImageOverride,
+                         EphemeralSpec ephemeralSpec, ResilienceSpec resilience,
+                         List<SecretRef> secrets, List<ConfigMapRef> configMaps, OwnerReference ownerRef) {
         Set<String> components = scaffold.detectedComponents() != null && !scaffold.detectedComponents().isEmpty()
                 ? scaffold.detectedComponents()
                 : componentDetector.detectComponents(scaffold.workflowDefinition());
@@ -152,6 +165,35 @@ public class CamelRouteEphemeralDeployer {
             }
         }
 
+        if (configMaps != null) {
+            for (ConfigMapRef ref : configMaps) {
+                if (ref.getName() == null || ref.getName().isBlank()) {
+                    continue;
+                }
+                if (ref.isEnvFrom()) {
+                    envFromSources.add(new EnvFromSourceBuilder()
+                            .withNewConfigMapRef(ref.getName(), false)
+                            .build());
+                } else if (ref.getMountPath() != null && !ref.getMountPath().isBlank()) {
+                    String volName = "cm-" + ref.getName();
+                    extraVolumes.add(new VolumeBuilder()
+                            .withName(volName)
+                            .withConfigMap(new ConfigMapVolumeSourceBuilder()
+                                    .withName(ref.getName())
+                                    .withDefaultMode(420).build())
+                            .build());
+                    var mountBuilder = new VolumeMountBuilder()
+                            .withName(volName)
+                            .withMountPath(ref.getMountPath())
+                            .withReadOnly(true);
+                    if (ref.getSubPath() != null && !ref.getSubPath().isBlank()) {
+                        mountBuilder.withSubPath(ref.getSubPath());
+                    }
+                    extraMounts.add(mountBuilder.build());
+                }
+            }
+        }
+
         var containerBuilder = new io.fabric8.kubernetes.api.model.ContainerBuilder()
                 .withName("worker")
                 .withImage(workerImage)
@@ -191,6 +233,11 @@ public class CamelRouteEphemeralDeployer {
             podSpecBuilder.addToVolumes(v);
         }
 
+        // Hash ConfigMap payload into the pod template so design/property changes force a rollout.
+        String sourcesHash = sha256Hex(
+                cmData.getOrDefault("flow.camel.yaml", "") + "\n"
+                        + cmData.getOrDefault("application.properties", ""));
+
         Deployment deployment = new DeploymentBuilder()
                 .withNewMetadata()
                     .withName(deployName)
@@ -202,7 +249,10 @@ public class CamelRouteEphemeralDeployer {
                         .withReplicas(1)
                         .withNewSelector().addToMatchLabels(labels).endSelector()
                         .withNewTemplate()
-                            .withNewMetadata().addToLabels(labels).endMetadata()
+                            .withNewMetadata()
+                                .addToLabels(labels)
+                                .addToAnnotations("platform.io/sources-hash", sourcesHash)
+                            .endMetadata()
                             .withSpec(podSpecBuilder.build())
                         .endTemplate()
                         .build())
@@ -226,10 +276,11 @@ public class CamelRouteEphemeralDeployer {
                 .build();
         kubernetesClient.services().inNamespace(namespace).resource(service).createOrReplace();
 
-        LOG.infof("Deployed ephemeral Camel route worker %s in %s (properties=%d keys, secrets=%d)",
+        LOG.infof("Deployed ephemeral Camel route worker %s in %s (properties=%d keys, secrets=%d, configMaps=%d)",
                 deployName, namespace,
                 mergedProperties.isBlank() ? 0 : mergedProperties.split("\n").length,
-                secrets != null ? secrets.size() : 0);
+                secrets != null ? secrets.size() : 0,
+                configMaps != null ? configMaps.size() : 0);
         return "deployment/" + deployName;
     }
 
@@ -240,5 +291,15 @@ public class CamelRouteEphemeralDeployer {
         labels.put(EphemeralResourceLabels.LABEL_COMPONENT, "ephemeral-worker");
         labels.put("app.kubernetes.io/part-of", "integration-platform");
         return labels;
+    }
+
+    static String sha256Hex(String content) {
+        try {
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            byte[] hash = digest.digest(content.getBytes(StandardCharsets.UTF_8));
+            return HexFormat.of().formatHex(hash);
+        } catch (Exception e) {
+            return Integer.toHexString(content.hashCode());
+        }
     }
 }

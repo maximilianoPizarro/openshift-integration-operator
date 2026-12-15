@@ -8,9 +8,12 @@ import io.platform.api.v1alpha1.IntegrationFlowStatus;
 import io.platform.api.v1alpha1.IntegrationType;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
+import io.platform.service.GitOpsManifestGenerator;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 import org.jboss.logging.Logger;
 
+import java.time.Instant;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 @ApplicationScoped
@@ -40,6 +43,69 @@ public class FlowLifecycleService {
             case "running" -> scaleUp(flow);
             default -> LOG.warnf("Unknown desiredState %s for flow %s", desiredState, flowName);
         }
+    }
+
+    /**
+     * Forces a rolling restart of the flow worker so ConfigMap-mounted design changes are picked up.
+     *
+     * @return deployment name that was annotated, or null if none found
+     */
+    public String restartWorker(IntegrationFlow flow) {
+        String flowName = flow.getMetadata().getName();
+        String flowNamespace = flow.getMetadata().getNamespace();
+        var spec = flow.getSpec();
+        IntegrationFlowStatus status = flow.getStatus();
+
+        String deploymentName = null;
+        String namespace = flowNamespace;
+
+        if (spec != null && spec.getDeploymentMode() == DeploymentMode.EPHEMERAL) {
+            deploymentName = resolveDeploymentNameFromRef(
+                    status != null ? status.getEphemeralWorkerRef() : null);
+            if (deploymentName == null || deploymentName.isBlank()) {
+                deploymentName = GitOpsManifestGenerator.ephemeralDeploymentName(flowName);
+            }
+        } else {
+            IntegrationType type = spec != null ? spec.getResolvedType() : IntegrationType.CAMEL_ROUTE;
+            if (type == IntegrationType.SONATAFLOW) {
+                namespace = status != null && status.getSonataFlowNamespace() != null
+                        ? status.getSonataFlowNamespace() : sonataFlowNamespace;
+                deploymentName = status != null && status.getSonataFlowName() != null
+                        ? status.getSonataFlowName() : sonataFlowCrPrefix + flowName;
+            } else {
+                deploymentName = GitOpsManifestGenerator.deploymentName(flowName);
+            }
+        }
+
+        if (!annotateRestart(namespace, deploymentName)) {
+            return null;
+        }
+        return deploymentName;
+    }
+
+    private String resolveDeploymentNameFromRef(String workerRef) {
+        if (workerRef == null || workerRef.isBlank()) {
+            return null;
+        }
+        return workerRef.contains("/") ? workerRef.split("/", 2)[1] : workerRef;
+    }
+
+    private boolean annotateRestart(String namespace, String name) {
+        Deployment dep = client.apps().deployments().inNamespace(namespace).withName(name).get();
+        if (dep == null) {
+            LOG.warnf("Deployment %s/%s not found for worker restart", namespace, name);
+            return false;
+        }
+        client.apps().deployments().inNamespace(namespace).withName(name).edit(d -> {
+            var meta = d.getSpec().getTemplate().getMetadata();
+            if (meta.getAnnotations() == null) {
+                meta.setAnnotations(new LinkedHashMap<>());
+            }
+            meta.getAnnotations().put("kubectl.kubernetes.io/restartedAt", Instant.now().toString());
+            return d;
+        });
+        LOG.infof("Restarted deployment %s/%s (rollout annotation)", namespace, name);
+        return true;
     }
 
     private void scaleToZero(IntegrationFlow flow) {

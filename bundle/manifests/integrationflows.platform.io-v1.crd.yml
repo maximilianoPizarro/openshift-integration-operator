@@ -152,6 +152,20 @@ spec:
                       type: "string"
                   type: "object"
                 type: "array"
+              configMaps:
+                description: "ConfigMaps to inject into the ephemeral worker (envFrom or file mount)"
+                items:
+                  properties:
+                    envFrom:
+                      type: "boolean"
+                    mountPath:
+                      type: "string"
+                    name:
+                      type: "string"
+                    subPath:
+                      type: "string"
+                  type: "object"
+                type: "array"
               targetClusters:
                 items:
                   type: "string"

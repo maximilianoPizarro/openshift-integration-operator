@@ -26,6 +26,7 @@ public class IntegrationFlowSpec {
     private java.util.List<String> editors;
     private java.util.List<String> viewers;
     private java.util.List<SecretRef> secrets;
+    private java.util.List<ConfigMapRef> configMaps;
     private DeploymentMode deploymentMode = DeploymentMode.GITOPS;
     private EphemeralSpec ephemeral;
 
@@ -189,6 +190,14 @@ public class IntegrationFlowSpec {
 
     public void setSecrets(java.util.List<SecretRef> secrets) {
         this.secrets = secrets;
+    }
+
+    public java.util.List<ConfigMapRef> getConfigMaps() {
+        return configMaps;
+    }
+
+    public void setConfigMaps(java.util.List<ConfigMapRef> configMaps) {
+        this.configMaps = configMaps;
     }
 
     public DeploymentMode getDeploymentMode() {
