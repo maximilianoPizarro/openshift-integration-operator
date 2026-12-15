@@ -23,8 +23,11 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import org.jboss.logging.Logger;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -230,6 +233,11 @@ public class CamelRouteEphemeralDeployer {
             podSpecBuilder.addToVolumes(v);
         }
 
+        // Hash ConfigMap payload into the pod template so design/property changes force a rollout.
+        String sourcesHash = sha256Hex(
+                cmData.getOrDefault("flow.camel.yaml", "") + "\n"
+                        + cmData.getOrDefault("application.properties", ""));
+
         Deployment deployment = new DeploymentBuilder()
                 .withNewMetadata()
                     .withName(deployName)
@@ -241,7 +249,10 @@ public class CamelRouteEphemeralDeployer {
                         .withReplicas(1)
                         .withNewSelector().addToMatchLabels(labels).endSelector()
                         .withNewTemplate()
-                            .withNewMetadata().addToLabels(labels).endMetadata()
+                            .withNewMetadata()
+                                .addToLabels(labels)
+                                .addToAnnotations("platform.io/sources-hash", sourcesHash)
+                            .endMetadata()
                             .withSpec(podSpecBuilder.build())
                         .endTemplate()
                         .build())
@@ -280,5 +291,15 @@ public class CamelRouteEphemeralDeployer {
         labels.put(EphemeralResourceLabels.LABEL_COMPONENT, "ephemeral-worker");
         labels.put("app.kubernetes.io/part-of", "integration-platform");
         return labels;
+    }
+
+    static String sha256Hex(String content) {
+        try {
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            byte[] hash = digest.digest(content.getBytes(StandardCharsets.UTF_8));
+            return HexFormat.of().formatHex(hash);
+        } catch (Exception e) {
+            return Integer.toHexString(content.hashCode());
+        }
     }
 }

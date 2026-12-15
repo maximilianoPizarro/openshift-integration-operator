@@ -37,6 +37,14 @@ class FlowLifecycleResourceTest {
     }
 
     @Test
+    void restartWorkerRequiresAuth() {
+        given()
+            .when().post("/api/namespaces/" + NS + "/flows/nonexistent-flow-xyz/restart")
+            .then()
+            .statusCode(401);
+    }
+
+    @Test
     void getConfigReturnsPlatformSettings() {
         given()
             .when().get("/api/config")

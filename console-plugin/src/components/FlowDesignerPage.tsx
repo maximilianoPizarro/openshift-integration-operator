@@ -181,6 +181,8 @@ const FlowDesignerPage: React.FC = () => {
   const [activeTab, setActiveTab] = React.useState<TabId>(initialTabFromUrl());
   const [platformConfig, setPlatformConfig] = React.useState<PlatformConfig | null>(null);
   const [lifecycleModal, setLifecycleModal] = React.useState<'pause' | 'stop' | null>(null);
+  const [restarting, setRestarting] = React.useState(false);
+  const [needsRestart, setNeedsRestart] = React.useState(false);
   const [zoom, setZoom] = React.useState(1);
   const [fullscreen, setFullscreen] = React.useState(false);
   const [sidebarInFullscreen, setSidebarInFullscreen] = React.useState(false);
@@ -301,11 +303,12 @@ const FlowDesignerPage: React.FC = () => {
           setGitSyncStatus('CR saved, Git sync pending');
         }
       } else {
-        setGitSyncStatus('Design saved; ephemeral runtime will reconcile');
+        setGitSyncStatus('Design saved — click Restart Worker to apply');
+        setNeedsRestart(true);
       }
 
       setSaved(true);
-      setTimeout(() => { setSaved(false); setGitSyncStatus(null); }, 5000);
+      setTimeout(() => { setSaved(false); setGitSyncStatus(null); }, 8000);
       await fetchFlow();
     } catch (e: any) {
       alert(`Save failed: ${e.message}`);
@@ -317,6 +320,84 @@ const FlowDesignerPage: React.FC = () => {
   const handleNodeClick = React.useCallback((node: FlowNode) => {
     setSelectedYamlRange({ start: node.yamlLineStart, end: node.yamlLineEnd });
   }, []);
+
+  const resolveWorkerDeploymentName = (): { namespace: string; name: string } => {
+    const ref = flow?.status?.ephemeralWorkerRef;
+    if (ref) {
+      const name = ref.includes('/') ? ref.split('/')[1] : ref;
+      return { namespace: flowNamespace, name };
+    }
+    if (flow?.spec?.integrationType === 'SONATAFLOW' || flow?.spec?.engine === 'SONATAFLOW') {
+      return {
+        namespace: flow?.status?.sonataFlowNamespace || 'kogito-bpm',
+        name: flow?.status?.sonataFlowName || `iflow-${flowName}`,
+      };
+    }
+    const isEph = flow?.spec?.deploymentMode === 'EPHEMERAL' || flow?.status?.deploymentMode === 'EPHEMERAL';
+    return {
+      namespace: flowNamespace,
+      name: isEph ? `iflow-${flowName}-worker` : `iflow-${flowName}`,
+    };
+  };
+
+  const restartWorkerViaK8s = async (namespace: string, name: string) => {
+    const url = `/api/kubernetes/apis/apps/v1/namespaces/${namespace}/deployments/${name}`;
+    const resp = await fetch(url, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/strategic-merge-patch+json',
+        'X-CSRFToken': getCsrfToken(),
+      },
+      body: JSON.stringify({
+        spec: {
+          template: {
+            metadata: {
+              annotations: {
+                'kubectl.kubernetes.io/restartedAt': new Date().toISOString(),
+              },
+            },
+          },
+        },
+      }),
+    });
+    if (!resp.ok) {
+      const err = await resp.json().catch(() => ({}));
+      throw new Error(err.message || `HTTP ${resp.status}`);
+    }
+  };
+
+  const handleRestartWorker = async () => {
+    setRestarting(true);
+    try {
+      const proxyResp = await fetch(`${PROXY_BASE}${flowApiPath(flowNamespace, flowName, '/restart')}`, {
+        method: 'POST',
+        headers: { 'X-CSRFToken': getCsrfToken() },
+      });
+      if (proxyResp.ok) {
+        setNeedsRestart(false);
+        setGitSyncStatus('Worker restarting…');
+        setTimeout(() => setGitSyncStatus(null), 5000);
+        await fetchFlow();
+        return;
+      }
+      // Fallback for clusters that do not have the restart API yet
+      if (proxyResp.status === 404 || proxyResp.status === 405) {
+        const target = resolveWorkerDeploymentName();
+        await restartWorkerViaK8s(target.namespace, target.name);
+        setNeedsRestart(false);
+        setGitSyncStatus(`Restarted ${target.name}`);
+        setTimeout(() => setGitSyncStatus(null), 5000);
+        await fetchFlow();
+        return;
+      }
+      const err = await proxyResp.json().catch(() => ({}));
+      throw new Error(err.error || `HTTP ${proxyResp.status}`);
+    } catch (e: any) {
+      alert(`Restart failed: ${e.message}`);
+    } finally {
+      setRestarting(false);
+    }
+  };
 
   const changeState = async (desiredState: string) => {
     setStateChanging(true);
@@ -491,6 +572,15 @@ const FlowDesignerPage: React.FC = () => {
             {phase !== 'Stopped' && (
               <Button variant="danger" onClick={() => setLifecycleModal('stop')} isDisabled={stateChanging}>
                 {'\u25A0'} Stop
+              </Button>
+            )}
+            {(phase === 'Running' || phase === 'Deploying' || phase === 'Paused' || needsRestart) && (
+              <Button
+                variant={needsRestart ? 'primary' : 'secondary'}
+                onClick={handleRestartWorker}
+                isDisabled={restarting || stateChanging || saving}
+              >
+                {restarting ? 'Restarting…' : needsRestart ? 'Restart Worker' : '\u21BB Restart Worker'}
               </Button>
             )}
             {circuitState === 'open' && (
