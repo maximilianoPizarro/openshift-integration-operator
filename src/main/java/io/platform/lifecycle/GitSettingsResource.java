@@ -102,23 +102,18 @@ public class GitSettingsResource {
         String username = stringVal(body.get("username"), "");
         String password = stringVal(body.get("password"), "");
 
+        // Never write blank values — empty envFrom overrides Quarkus defaults and crashes startup.
+        String effectiveUrl = url.isBlank() ? "https://gitea.example.com" : url;
+        String effectiveOrg = org.isBlank() ? "user1" : org;
+
         Map<String, String> data = new LinkedHashMap<>();
         data.put("GIT_PROVIDER", provider);
-        data.put("GIT_URL", url);
-        data.put("GIT_ORG", org);
-        data.put("GITEA_URL", url);
-        data.put("GITEA_ORG", org);
-        // Keep GITHUB/GITLAB base URLs usable when switching providers
-        if ("github".equals(provider) && url.isBlank()) {
-            data.put("GITHUB_URL", "https://api.github.com");
-        } else if ("github".equals(provider)) {
-            data.put("GITHUB_URL", url);
-        }
-        if ("gitlab".equals(provider) && url.isBlank()) {
-            data.put("GITLAB_URL", "https://gitlab.com");
-        } else if ("gitlab".equals(provider)) {
-            data.put("GITLAB_URL", url);
-        }
+        data.put("GIT_URL", effectiveUrl);
+        data.put("GIT_ORG", effectiveOrg);
+        data.put("GITEA_URL", effectiveUrl);
+        data.put("GITEA_ORG", effectiveOrg);
+        data.put("GITHUB_URL", "github".equals(provider) && !url.isBlank() ? url : "https://api.github.com");
+        data.put("GITLAB_URL", "gitlab".equals(provider) && !url.isBlank() ? url : "https://gitlab.com");
 
         upsertConfigMap(data);
 

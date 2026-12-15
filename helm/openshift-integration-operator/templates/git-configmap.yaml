@@ -1,6 +1,9 @@
 {{- $provider := .Values.git.provider | default "auto" }}
-{{- $url := .Values.git.url | default .Values.gitea.url | default "" }}
-{{- $org := .Values.git.org | default .Values.gitea.org | default "" }}
+{{- /* Empty strings override Quarkus defaults via envFrom and crash the operator — always seed non-blank. */}}
+{{- $url := .Values.git.url | default .Values.gitea.url | default "https://gitea.example.com" }}
+{{- if eq $url "" }}{{- $url = "https://gitea.example.com" }}{{- end }}
+{{- $org := .Values.git.org | default .Values.gitea.org | default "user1" }}
+{{- if eq $org "" }}{{- $org = "user1" }}{{- end }}
 {{- $githubUrl := .Values.github.url | default "https://api.github.com" }}
 {{- $gitlabUrl := .Values.gitlab.url | default "https://gitlab.com" }}
 apiVersion: v1
