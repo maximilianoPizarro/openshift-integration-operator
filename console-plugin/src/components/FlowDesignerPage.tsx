@@ -36,7 +36,8 @@ import ConfirmLifecycleModal from './modals/ConfirmLifecycleModal';
 import KaotoCanvasEmbed from './KaotoCanvasEmbed';
 import { API_BASE, PLATFORM_NAMESPACE, PROXY_BASE } from '../constants';
 import { buildPodLinks } from '../utils/podLinks';
-import { flowApiPath, integrationFlowUrl, consoleFlowUrl } from '../utils/k8sUrls';
+import { flowApiPath, integrationFlowUrl, consoleFlowUrl, designerRoute } from '../utils/k8sUrls';
+import { toYaml } from '../utils/toYaml';
 
 interface PlatformConfig {
   kaotoUrl?: string;
@@ -62,7 +63,9 @@ interface IntegrationFlow {
     deploymentMode?: string;
     ephemeral?: { ttlSeconds?: number; properties?: Record<string, string>; disableProperties?: string[] };
     secrets?: Array<{ name: string; mountPath?: string; envFrom?: boolean; subPath?: string }>;
+    configMaps?: Array<{ name: string; mountPath?: string; envFrom?: boolean; subPath?: string }>;
   };
+
   status?: {
     phase: string; message?: string; gitCommitHash?: string; argoApplicationName?: string;
     currentState?: string; circuitBreakerState?: string; prometheusRuleName?: string;
@@ -786,7 +789,7 @@ const FlowDesignerPage: React.FC = () => {
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                     <Alert variant="warning" isInline title={`${dependencies.length} flow${dependencies.length !== 1 ? 's' : ''} depend${dependencies.length === 1 ? 's' : ''} on this flow. Deleting or modifying may break them.`} />
                     {dependencies.map(dep => (
-                      <a key={dep.name} href={`/integration-flows/${dep.name}`}
+                      <a key={dep.name} href={designerRoute(flowNamespace, dep.name)}
                         style={{ padding: '10px 12px', borderRadius: '6px', border: '1px solid var(--integration-border)', textDecoration: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                         <div>
                           <span style={{ color: 'var(--pf-global--link--Color, #2b9af3)', fontWeight: 500, fontSize: '13px' }}>{dep.name}</span>
@@ -808,7 +811,7 @@ const FlowDesignerPage: React.FC = () => {
                   fontSize: '13px', lineHeight: 1.6,
                   backgroundColor: 'var(--integration-bg-dark)',
                   color: 'var(--integration-text-primary)',
-                }}>{JSON.stringify(flow.spec, null, 2)}</pre>
+                }}>{toYaml(flow.spec)}</pre>
                 {isEphemeral && (
                   <div style={{
                     width: '320px', borderLeft: '1px solid var(--integration-border)',
@@ -850,6 +853,18 @@ const FlowDesignerPage: React.FC = () => {
     - name: my-tls-cert
       mountPath: /etc/certs`}</pre>
 
+                    <div style={{ fontSize: '12px', fontWeight: 600, marginBottom: '6px' }}>Mount ConfigMaps:</div>
+                    <pre style={{
+                      fontSize: '10px', lineHeight: 1.5, padding: '8px', borderRadius: '4px',
+                      backgroundColor: 'rgba(0,0,0,0.3)', color: '#79c0ff', marginBottom: '12px',
+                      fontFamily: 'monospace', overflow: 'auto',
+                    }}>{`spec:
+  configMaps:
+    - name: demo-greeting-config
+      envFrom: true
+    - name: demo-message-config
+      mountPath: /etc/demo-config`}</pre>
+
                     <div style={{ fontSize: '12px', fontWeight: 600, marginBottom: '6px' }}>Auto-detected components:</div>
                     <div style={{ fontSize: '11px', color: 'var(--pf-global--Color--200, #6a6e73)', lineHeight: 1.6 }}>
                       <div><code>kafka</code> {'\u2192'} broker URL</div>
@@ -886,7 +901,7 @@ const FlowDesignerPage: React.FC = () => {
                 fontSize: '13px', lineHeight: 1.6,
                 backgroundColor: 'var(--integration-bg-dark)',
                 color: 'var(--integration-text-primary)',
-              }}>{JSON.stringify(flow.status || { phase: 'Pending', message: 'Waiting for reconciliation' }, null, 2)}</pre>
+              }}>{toYaml(flow.status || { phase: 'Pending', message: 'Waiting for reconciliation' })}</pre>
             </Tab>
           </Tabs>
         </div>
@@ -907,7 +922,7 @@ const FlowDesignerPage: React.FC = () => {
                       const links = buildPodLinks(flowNamespace, flowName, flow.status?.sonataFlowNamespace);
                       return (
                         <>
-                          <Button variant="link" isInline component="a" href={`/integration-flows/${flowName}?tab=logs`}>
+                          <Button variant="link" isInline component="a" href={`${designerRoute(flowNamespace, flowName)}?tab=logs`}>
                             <span style={{ color: '#2b9af3' }}>{'\u2630'}</span> Logs
                           </Button>
                           <Button variant="link" isInline component="a" href={links.runtimePodsUrl}>
@@ -1067,6 +1082,11 @@ const FlowDesignerPage: React.FC = () => {
                     {flow.spec.secrets && flow.spec.secrets.length > 0 && (
                       <div style={{ fontSize: '11px', marginTop: '2px' }}>
                         <span style={{ color: '#f0ab00' }}>{'\uD83D\uDD12'}</span> {flow.spec.secrets.length} secret{flow.spec.secrets.length > 1 ? 's' : ''} mounted
+                      </div>
+                    )}
+                    {flow.spec.configMaps && flow.spec.configMaps.length > 0 && (
+                      <div style={{ fontSize: '11px', marginTop: '2px' }}>
+                        <span style={{ color: '#2b9af3' }}>{'\uD83D\uDCC4'}</span> {flow.spec.configMaps.length} ConfigMap{flow.spec.configMaps.length > 1 ? 's' : ''} mounted
                       </div>
                     )}
                     <Button variant="link" isInline

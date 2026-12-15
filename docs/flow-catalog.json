@@ -1552,8 +1552,14 @@
         "components": "timer, http, unmarshal, log",
         "description": "Polls CoinDesk every 30s and logs the current Exchange rate in USD \u2014 results in worker pod logs (Flow Logs tab), not HTTP response.",
         "pattern": "Simple Poll + Log",
-        "kaotoDesign": "- route:\n    id: publicapi-bitcoin-price-poll\n    from:\n      uri: \"timer:bitcoin\"\n      parameters:\n        period: \"30000\"\n      steps:\n        - to:\n            uri: \"https://open.er-api.com/v6/latest/USD\"\n        - unmarshal:\n            json: {}\n        - setProperty:\n            name: btcPrice\n            jsonpath:\n              expression: \"$.rates.EUR\"\n        - setProperty:\n            name: btcCurrency\n            jsonpath:\n              expression: \"$.base_code\"\n        - log:\n            message: \"Exchange rate: ${exchangeProperty.btcPrice} ${exchangeProperty.btcCurrency}\""
+        "authType": "none",
+        "suggestedProperties": {
+          "timer.period": "30000",
+          "demo.base-currency": "USD"
+        },
+        "kaotoDesign": "- route:\n    id: publicapi-bitcoin-price-poll\n    from:\n      uri: \"timer:bitcoin\"\n      parameters:\n        period: \"{{timer.period:30000}}\"\n      steps:\n        - to:\n            uri: \"https://open.er-api.com/v6/latest/{{demo.base-currency:USD}}\"\n        - unmarshal:\n            json: {}\n        - setProperty:\n            name: btcPrice\n            jsonpath:\n              expression: \"$.rates.EUR\"\n        - setProperty:\n            name: btcCurrency\n            jsonpath:\n              expression: \"$.base_code\"\n        - log:\n            message: \"Exchange rate: ${exchangeProperty.btcPrice} ${exchangeProperty.btcCurrency}\""
       },
+
       {
         "name": "publicapi-spacex-latest-launch",
         "type": "CAMEL_ROUTE",
@@ -1753,12 +1759,79 @@
         "components": "timer, https, jsonpath, choice, doTry",
         "description": "Polls Open-Meteo every 2 min for Madrid weather \u2014 logs heat alert when temperature exceeds 30\u00b0C (no API key)",
         "pattern": "Scheduled Public API Poll",
-        "kaotoDesign": "- route:\n    id: open-meteo-weather-poll\n    from:\n      uri: \"timer:meteoPoll\"\n      parameters:\n        period: \"120000\"\n      steps:\n        - doTry:\n            steps:\n              - setHeader:\n                  name: CamelHttpMethod\n                  constant: GET\n              - to:\n                  uri: \"https://api.open-meteo.com/v1/forecast?latitude=40.42&longitude=-3.70&current=temperature_2m,wind_speed_10m\"\n              - unmarshal:\n                  json: {}\n              - setProperty:\n                  name: temperature\n                  jsonpath:\n                    expression: \"$.current.temperature_2m\"\n              - setProperty:\n                  name: windSpeed\n                  jsonpath:\n                    expression: \"$.current.wind_speed_10m\"\n              - choice:\n                  when:\n                    - simple: \"${exchangeProperty.temperature} > 30\"\n                      steps:\n                        - log:\n                            message: \"HEAT ALERT: ${exchangeProperty.temperature}\u00b0C, wind ${exchangeProperty.windSpeed} km/h (Madrid)\"\n                  otherwise:\n                    steps:\n                      - log:\n                          message: \"Weather OK: ${exchangeProperty.temperature}\u00b0C, wind ${exchangeProperty.windSpeed} km/h (Madrid)\"\n            doCatch:\n              - exception:\n                  - \"java.lang.Exception\"\n                steps:\n                  - log:\n                      message: \"Open-Meteo API error: ${exception.message}\""
+        "authType": "none",
+        "suggestedProperties": {
+          "timer.period": "120000",
+          "meteo.latitude": "40.42",
+          "meteo.longitude": "-3.70",
+          "meteo.heat-threshold": "30"
+        },
+        "kaotoDesign": "- route:\n    id: open-meteo-weather-poll\n    from:\n      uri: \"timer:meteoPoll\"\n      parameters:\n        period: \"{{timer.period:120000}}\"\n      steps:\n        - doTry:\n            steps:\n              - setHeader:\n                  name: CamelHttpMethod\n                  constant: GET\n              - to:\n                  uri: \"https://api.open-meteo.com/v1/forecast?latitude={{meteo.latitude:40.42}}&longitude={{meteo.longitude:-3.70}}&current=temperature_2m,wind_speed_10m\"\n              - unmarshal:\n                  json: {}\n              - setProperty:\n                  name: temperature\n                  jsonpath:\n                    expression: \"$.current.temperature_2m\"\n              - setProperty:\n                  name: windSpeed\n                  jsonpath:\n                    expression: \"$.current.wind_speed_10m\"\n              - choice:\n                  when:\n                    - simple: \"${exchangeProperty.temperature} > {{meteo.heat-threshold:30}}\"\n                      steps:\n                        - log:\n                            message: \"HEAT ALERT: ${exchangeProperty.temperature}\u00b0C, wind ${exchangeProperty.windSpeed} km/h\"\n                  otherwise:\n                    steps:\n                      - log:\n                          message: \"Weather OK: ${exchangeProperty.temperature}\u00b0C, wind ${exchangeProperty.windSpeed} km/h\"\n            doCatch:\n              - exception:\n                  - \"java.lang.Exception\"\n                steps:\n                  - log:\n                      message: \"Open-Meteo API error: ${exception.message}\""
+      },
+      {
+        "name": "publicapi-props-httpbin-uuid",
+        "type": "CAMEL_ROUTE",
+        "components": "timer, https, log",
+        "description": "No-auth demo: poll httpbin /uuid using spec.ephemeral.properties for period and base URL (edit properties in Create form).",
+        "pattern": "Properties-driven Poll",
+        "authType": "none",
+        "suggestedProperties": {
+          "timer.period": "20000",
+          "demo.httpbin.base-url": "https://httpbin.org"
+        },
+        "credentialHints": "No secrets required — tweak timer.period and demo.httpbin.base-url in Worker properties",
+        "kaotoDesign": "- route:\n    id: publicapi-props-httpbin-uuid\n    from:\n      uri: \"timer:httpbin-uuid\"\n      parameters:\n        period: \"{{timer.period:20000}}\"\n      steps:\n        - to:\n            uri: \"{{demo.httpbin.base-url:https://httpbin.org}}/uuid\"\n        - log:\n            message: \"httpbin uuid response: ${body}\""
+      },
+      {
+        "name": "publicapi-cm-env-greeting",
+        "type": "CAMEL_ROUTE",
+        "components": "timer, log",
+        "description": "No-auth demo: inject DEMO_GREETING / DEMO_CITY from a ConfigMap via spec.configMaps[].envFrom (created from the template).",
+        "pattern": "ConfigMap envFrom",
+        "authType": "none",
+        "suggestedProperties": {
+          "timer.period": "15000"
+        },
+        "suggestedConfigMaps": [
+          {
+            "name": "demo-greeting-config",
+            "envFrom": true,
+            "data": {
+              "DEMO_GREETING": "Hello from ConfigMap",
+              "DEMO_CITY": "Buenos Aires"
+            }
+          }
+        ],
+        "credentialHints": "Creates ConfigMap demo-greeting-config and mounts it as env; no Secret needed",
+        "kaotoDesign": "- route:\n    id: publicapi-cm-env-greeting\n    from:\n      uri: \"timer:cm-greeting\"\n      parameters:\n        period: \"{{timer.period:15000}}\"\n      steps:\n        - log:\n            message: \"${env:DEMO_GREETING} \u2014 city=${env:DEMO_CITY}\""
+      },
+      {
+        "name": "publicapi-cm-file-message",
+        "type": "CAMEL_ROUTE",
+        "components": "timer, file, log",
+        "description": "No-auth demo: mount a ConfigMap file at /etc/demo-config and log its contents each tick.",
+        "pattern": "ConfigMap file mount",
+        "authType": "none",
+        "suggestedProperties": {
+          "timer.period": "20000"
+        },
+        "suggestedConfigMaps": [
+          {
+            "name": "demo-message-config",
+            "mountPath": "/etc/demo-config",
+            "data": {
+              "message.txt": "Hello from a ConfigMap file mount"
+            }
+          }
+        ],
+        "credentialHints": "Creates ConfigMap demo-message-config mounted at /etc/demo-config; no Secret needed",
+        "kaotoDesign": "- route:\n    id: publicapi-cm-file-message\n    from:\n      uri: \"timer:cm-file\"\n      parameters:\n        period: \"{{timer.period:20000}}\"\n      steps:\n        - setBody:\n            simple: \"${file:/etc/demo-config/message.txt}\"\n        - log:\n            message: \"ConfigMap file says: ${body}\""
       }
     ]
   },
   {
     "id": "saas-messaging",
+
     "icon": "\ud83d\udcac",
     "title": "Messaging & Chat",
     "flows": [

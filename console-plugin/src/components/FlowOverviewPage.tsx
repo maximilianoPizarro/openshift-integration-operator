@@ -13,7 +13,7 @@ import {
 } from '@patternfly/react-core';
 import { ExternalLinkAltIcon, ArrowRightIcon } from '@patternfly/react-icons';
 import { DOCS_BASE_URL, GITHUB_REPO_URL, PLATFORM_NAMESPACE, PLUGIN_NAME } from '../constants';
-import { integrationFlowsUrl } from '../utils/k8sUrls';
+import { designerRoute, integrationFlowsUrl } from '../utils/k8sUrls';
 import { useFlowNamespace } from '../hooks/useFlowNamespace';
 import { canListAllIntegrationFlows } from '../utils/accessReview';
 import { loadPlatformConfig } from '../utils/flowCatalog';
@@ -472,7 +472,7 @@ const FlowOverviewPage: React.FC = () => {
           <CardBody>
             {errorFlows.map(f => (
               <div key={f.metadata.name} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '6px 0', borderBottom: '1px solid var(--integration-border)' }}>
-                <a href={`/integration-flows/${f.metadata.name}`}
+                <a href={designerRoute(f.metadata.namespace || flowNamespace, f.metadata.name)}
                   style={{ color: 'var(--integration-link)', textDecoration: 'none', fontWeight: 500, fontSize: '13px' }}>
                   {f.metadata.name}
                 </a>
@@ -497,7 +497,7 @@ const FlowOverviewPage: React.FC = () => {
               </p>
             ) : recentFlows.map(f => (
               <div key={f.metadata.name} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '6px 0', borderBottom: '1px solid var(--integration-border)' }}>
-                <a href={`/integration-flows/${f.metadata.name}`}
+                <a href={designerRoute(f.metadata.namespace || flowNamespace, f.metadata.name)}
                   style={{ color: 'var(--integration-link)', textDecoration: 'none', fontSize: '13px' }}>
                   {f.metadata.name}
                 </a>

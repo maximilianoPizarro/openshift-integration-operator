@@ -13,6 +13,14 @@ import {
 } from '@patternfly/react-core';
 import { fetchFlowCatalog, offlineCatalogDocsUrl } from '../../utils/flowCatalog';
 
+export interface SuggestedConfigMap {
+  name: string;
+  envFrom?: boolean;
+  mountPath?: string;
+  subPath?: string;
+  data?: Record<string, string>;
+}
+
 export interface FlowTemplate {
   name: string;
   type: string;
@@ -21,6 +29,7 @@ export interface FlowTemplate {
   pattern: string;
   kaotoDesign: string;
   suggestedProperties?: Record<string, string>;
+  suggestedConfigMaps?: SuggestedConfigMap[];
   requiredSecrets?: string[];
   authType?: string;
   credentialHints?: string;
@@ -43,6 +52,7 @@ export interface TemplateSelection {
   components: string;
   description: string;
   suggestedProperties?: Record<string, string>;
+  suggestedConfigMaps?: SuggestedConfigMap[];
   requiredSecrets?: string[];
   authType?: string;
   credentialHints?: string;
@@ -116,7 +126,10 @@ const TemplateCatalogModal: React.FC<TemplateCatalogModalProps> = ({
       components: flow.components,
       description: flow.description,
       suggestedProperties: flow.suggestedProperties,
+      suggestedConfigMaps: flow.suggestedConfigMaps,
       requiredSecrets: flow.requiredSecrets,
+      authType: flow.authType,
+      credentialHints: flow.credentialHints,
     });
     onClose();
   };

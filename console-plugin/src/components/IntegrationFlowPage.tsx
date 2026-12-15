@@ -31,7 +31,7 @@ import EphemeralBadge from './ephemeral/EphemeralBadge';
 import { resolveMinimalTemplateProperties, type TemplatePropertyConfig } from '../utils/templateProperties';
 import ConfirmDeleteModal from './modals/ConfirmDeleteModal';
 import ConfirmLifecycleModal from './modals/ConfirmLifecycleModal';
-import TemplateCatalogModal, { TemplateSelection } from './modals/TemplateCatalogModal';
+import TemplateCatalogModal, { TemplateSelection, type SuggestedConfigMap } from './modals/TemplateCatalogModal';
 import { API_BASE as K8S_FLOW_API, PROXY_BASE } from '../constants';
 import { buildPodLinks } from '../utils/podLinks';
 import { useFlowNamespace } from '../hooks/useFlowNamespace';
@@ -39,6 +39,7 @@ import { designerRoute, flowApiPath, integrationFlowUrl, integrationFlowsUrl } f
 import { canListAllIntegrationFlows } from '../utils/accessReview';
 
 const API_BASE = K8S_FLOW_API;
+const K8S_CORE = '/api/kubernetes/api/v1';
 
 function extractPlaceholders(properties: Record<string, string>): string[] {
   const keys = new Set<string>();
@@ -214,6 +215,12 @@ const IntegrationFlowPage: React.FC = () => {
   const [templatePropertyConfig, setTemplatePropertyConfig] = React.useState<TemplatePropertyConfig | null>(null);
   const [createSecretMode, setCreateSecretMode] = React.useState(false);
   const [ephemeralSecretData, setEphemeralSecretData] = React.useState<Record<string, string>>({});
+  const [suggestedConfigMaps, setSuggestedConfigMaps] = React.useState<SuggestedConfigMap[]>([]);
+  const [configMapName, setConfigMapName] = React.useState('');
+  const [createConfigMapMode, setCreateConfigMapMode] = React.useState(false);
+  const [configMapData, setConfigMapData] = React.useState<Record<string, string>>({});
+  const [configMapEnvFrom, setConfigMapEnvFrom] = React.useState(true);
+  const [configMapMountPath, setConfigMapMountPath] = React.useState('');
 
   const [search, setSearch] = React.useState('');
   const [filterType, setFilterType] = React.useState('');
@@ -319,6 +326,23 @@ const IntegrationFlowPage: React.FC = () => {
       setEphemeralSecretData({});
       setCreateSecretMode(false);
     }
+
+    const cms = selection.suggestedConfigMaps || [];
+    setSuggestedConfigMaps(cms);
+    if (cms.length > 0) {
+      const primary = cms[0];
+      setConfigMapName(primary.name || '');
+      setConfigMapEnvFrom(!!primary.envFrom);
+      setConfigMapMountPath(primary.mountPath || '');
+      setConfigMapData(primary.data || {});
+      setCreateConfigMapMode(!!primary.data && Object.keys(primary.data).length > 0);
+    } else {
+      setConfigMapName('');
+      setConfigMapEnvFrom(true);
+      setConfigMapMountPath('');
+      setConfigMapData({});
+      setCreateConfigMapMode(false);
+    }
     
     setEphemeralMode(true);
     setShowCreate(true);
@@ -332,6 +356,12 @@ const IntegrationFlowPage: React.FC = () => {
     setTemplatePropertyConfig(null);
     setCreateSecretMode(false);
     setEphemeralSecretData({});
+    setSuggestedConfigMaps([]);
+    setConfigMapName('');
+    setCreateConfigMapMode(false);
+    setConfigMapData({});
+    setConfigMapEnvFrom(true);
+    setConfigMapMountPath('');
   };
 
   const handleCreate = async () => {
@@ -364,7 +394,7 @@ const IntegrationFlowPage: React.FC = () => {
           type: 'Opaque',
           data: encodedData,
         };
-        const secResp = await k8sFetch(`${K8S_FLOW_API}/namespaces/${flowNamespace}/secrets`, {
+        const secResp = await k8sFetch(`${K8S_CORE}/namespaces/${flowNamespace}/secrets`, {
           method: 'POST',
           body: JSON.stringify(secretObj),
         });
@@ -383,6 +413,40 @@ const IntegrationFlowPage: React.FC = () => {
         spec.ephemeral = ephemeral;
         if (finalSecretName) {
           spec.secrets = [{ name: finalSecretName, envFrom: true }];
+        }
+
+        let finalConfigMapName = configMapName.trim();
+        if (createConfigMapMode && Object.keys(configMapData).length > 0) {
+          finalConfigMapName = finalConfigMapName || `${flowName}-config`;
+          const cmObj = {
+            apiVersion: 'v1',
+            kind: 'ConfigMap',
+            metadata: { name: finalConfigMapName, namespace: flowNamespace },
+            data: configMapData,
+          };
+          const cmResp = await k8sFetch(`${K8S_CORE}/namespaces/${flowNamespace}/configmaps`, {
+            method: 'POST',
+            body: JSON.stringify(cmObj),
+          });
+          if (!cmResp.ok && cmResp.status !== 409) {
+            const errData = await cmResp.json().catch(() => ({}));
+            throw new Error(errData.message || `Failed to create ConfigMap: HTTP ${cmResp.status}`);
+          }
+        }
+        if (finalConfigMapName) {
+          const cmRef: Record<string, unknown> = { name: finalConfigMapName };
+          if (configMapMountPath.trim()) {
+            cmRef.mountPath = configMapMountPath.trim();
+          } else {
+            cmRef.envFrom = configMapEnvFrom;
+          }
+          const extra = suggestedConfigMaps.slice(1).map(cm => {
+            const ref: Record<string, unknown> = { name: cm.name };
+            if (cm.mountPath) ref.mountPath = cm.mountPath;
+            else ref.envFrom = cm.envFrom !== false;
+            return ref;
+          });
+          spec.configMaps = [cmRef, ...extra];
         }
       } else {
         spec.deploymentMode = 'GITOPS';
@@ -645,6 +709,16 @@ const IntegrationFlowPage: React.FC = () => {
               onCreateSecretModeChange={setCreateSecretMode}
               secretData={ephemeralSecretData}
               onSecretDataChange={setEphemeralSecretData}
+              configMapName={configMapName}
+              onConfigMapNameChange={setConfigMapName}
+              createConfigMapMode={createConfigMapMode}
+              onCreateConfigMapModeChange={setCreateConfigMapMode}
+              configMapData={configMapData}
+              onConfigMapDataChange={setConfigMapData}
+              configMapEnvFrom={configMapEnvFrom}
+              onConfigMapEnvFromChange={setConfigMapEnvFrom}
+              configMapMountPath={configMapMountPath}
+              onConfigMapMountPathChange={setConfigMapMountPath}
             />
           </div>
         </div>

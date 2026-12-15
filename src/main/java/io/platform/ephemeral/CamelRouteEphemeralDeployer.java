@@ -1,5 +1,6 @@
 package io.platform.ephemeral;
 
+import io.fabric8.kubernetes.api.model.ConfigMapVolumeSourceBuilder;
 import io.fabric8.kubernetes.api.model.OwnerReference;
 import io.fabric8.kubernetes.api.model.EnvFromSourceBuilder;
 import io.fabric8.kubernetes.api.model.SecretVolumeSourceBuilder;
@@ -11,6 +12,7 @@ import io.fabric8.kubernetes.api.model.apps.Deployment;
 import io.fabric8.kubernetes.api.model.apps.DeploymentBuilder;
 import io.fabric8.kubernetes.api.model.apps.DeploymentSpecBuilder;
 import io.fabric8.kubernetes.client.KubernetesClient;
+import io.platform.api.v1alpha1.ConfigMapRef;
 import io.platform.api.v1alpha1.EphemeralSpec;
 import io.platform.api.v1alpha1.IntegrationType;
 import io.platform.api.v1alpha1.ResilienceSpec;
@@ -80,6 +82,14 @@ public class CamelRouteEphemeralDeployer {
                          IntegrationType integrationType, String workerImageOverride,
                          EphemeralSpec ephemeralSpec, ResilienceSpec resilience,
                          List<SecretRef> secrets, OwnerReference ownerRef) {
+        return deploy(flowName, namespace, scaffold, integrationType, workerImageOverride,
+                ephemeralSpec, resilience, secrets, null, ownerRef);
+    }
+
+    public String deploy(String flowName, String namespace, ScaffoldingService.ScaffoldResult scaffold,
+                         IntegrationType integrationType, String workerImageOverride,
+                         EphemeralSpec ephemeralSpec, ResilienceSpec resilience,
+                         List<SecretRef> secrets, List<ConfigMapRef> configMaps, OwnerReference ownerRef) {
         Set<String> components = scaffold.detectedComponents() != null && !scaffold.detectedComponents().isEmpty()
                 ? scaffold.detectedComponents()
                 : componentDetector.detectComponents(scaffold.workflowDefinition());
@@ -138,6 +148,35 @@ public class CamelRouteEphemeralDeployer {
                             .withName(volName)
                             .withSecret(new SecretVolumeSourceBuilder()
                                     .withSecretName(ref.getName())
+                                    .withDefaultMode(420).build())
+                            .build());
+                    var mountBuilder = new VolumeMountBuilder()
+                            .withName(volName)
+                            .withMountPath(ref.getMountPath())
+                            .withReadOnly(true);
+                    if (ref.getSubPath() != null && !ref.getSubPath().isBlank()) {
+                        mountBuilder.withSubPath(ref.getSubPath());
+                    }
+                    extraMounts.add(mountBuilder.build());
+                }
+            }
+        }
+
+        if (configMaps != null) {
+            for (ConfigMapRef ref : configMaps) {
+                if (ref.getName() == null || ref.getName().isBlank()) {
+                    continue;
+                }
+                if (ref.isEnvFrom()) {
+                    envFromSources.add(new EnvFromSourceBuilder()
+                            .withNewConfigMapRef(ref.getName(), false)
+                            .build());
+                } else if (ref.getMountPath() != null && !ref.getMountPath().isBlank()) {
+                    String volName = "cm-" + ref.getName();
+                    extraVolumes.add(new VolumeBuilder()
+                            .withName(volName)
+                            .withConfigMap(new ConfigMapVolumeSourceBuilder()
+                                    .withName(ref.getName())
                                     .withDefaultMode(420).build())
                             .build());
                     var mountBuilder = new VolumeMountBuilder()
@@ -226,10 +265,11 @@ public class CamelRouteEphemeralDeployer {
                 .build();
         kubernetesClient.services().inNamespace(namespace).resource(service).createOrReplace();
 
-        LOG.infof("Deployed ephemeral Camel route worker %s in %s (properties=%d keys, secrets=%d)",
+        LOG.infof("Deployed ephemeral Camel route worker %s in %s (properties=%d keys, secrets=%d, configMaps=%d)",
                 deployName, namespace,
                 mergedProperties.isBlank() ? 0 : mergedProperties.split("\n").length,
-                secrets != null ? secrets.size() : 0);
+                secrets != null ? secrets.size() : 0,
+                configMaps != null ? configMaps.size() : 0);
         return "deployment/" + deployName;
     }
 
