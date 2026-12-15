@@ -15,9 +15,18 @@ const MSG_UPDATE = 'kaoto-design-update';
 const MSG_READY = 'kaoto-bridge-ready';
 const MSG_OPEN_NEW_TAB = 'kaoto-open-new-tab';
 
+function resolveBridgeOrigin(kaotoUrl: string): string | null {
+  try {
+    return new URL(kaotoUrl, window.location.origin).origin;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Embeds the Kaoto bridge (or full Kaoto app) via iframe and syncs YAML with postMessage.
  * Bridge protocol: kaoto-bridge-ready, kaoto-load-design, kaoto-request-save, kaoto-design-update, kaoto-open-new-tab.
+ * Messages are accepted only from the iframe contentWindow and the bridge origin.
  */
 const KaotoCanvasEmbed: React.FC<KaotoCanvasEmbedProps> = ({
   flowName,
@@ -32,12 +41,16 @@ const KaotoCanvasEmbed: React.FC<KaotoCanvasEmbedProps> = ({
   const [status, setStatus] = React.useState<string | null>(null);
   const designRef = React.useRef(design);
   designRef.current = design;
+  const bridgeOrigin = React.useMemo(() => resolveBridgeOrigin(kaotoUrl), [kaotoUrl]);
 
-  const postToBridge = React.useCallback((data: Record<string, unknown>) => {
-    const win = iframeRef.current?.contentWindow;
-    if (!win) return;
-    win.postMessage(data, '*');
-  }, []);
+  const postToBridge = React.useCallback(
+    (data: Record<string, unknown>) => {
+      const win = iframeRef.current?.contentWindow;
+      if (!win || !bridgeOrigin) return;
+      win.postMessage(data, bridgeOrigin);
+    },
+    [bridgeOrigin],
+  );
 
   const pushDesign = React.useCallback(() => {
     const yaml = designRef.current || '';
@@ -48,6 +61,8 @@ const KaotoCanvasEmbed: React.FC<KaotoCanvasEmbedProps> = ({
 
   React.useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
+      if (event.source !== iframeRef.current?.contentWindow) return;
+      if (!bridgeOrigin || event.origin !== bridgeOrigin) return;
       const data = event.data;
       if (!data || typeof data !== 'object') return;
       if (data.type === MSG_READY) {
@@ -68,7 +83,7 @@ const KaotoCanvasEmbed: React.FC<KaotoCanvasEmbedProps> = ({
     };
     window.addEventListener('message', handleMessage);
     return () => window.removeEventListener('message', handleMessage);
-  }, [flowName, onDesignChange, postToBridge]);
+  }, [flowName, onDesignChange, postToBridge, bridgeOrigin]);
 
   // When parent design changes externally (e.g. YAML tab / template) and differs from last push
   React.useEffect(() => {
@@ -93,10 +108,11 @@ const KaotoCanvasEmbed: React.FC<KaotoCanvasEmbedProps> = ({
     try {
       const url = new URL(kaotoUrl, window.location.origin);
       url.searchParams.set('flow', flowName);
+      url.searchParams.set('parentOrigin', window.location.origin);
       return url.toString();
     } catch {
       const sep = kaotoUrl.includes('?') ? '&' : '?';
-      return `${kaotoUrl}${sep}flow=${encodeURIComponent(flowName)}`;
+      return `${kaotoUrl}${sep}flow=${encodeURIComponent(flowName)}&parentOrigin=${encodeURIComponent(window.location.origin)}`;
     }
   }, [kaotoUrl, flowName]);
 
@@ -104,14 +120,14 @@ const KaotoCanvasEmbed: React.FC<KaotoCanvasEmbedProps> = ({
     // Storage must be written on the bridge origin. The iframe opens the tab
     // without noopener so Chromium can clone that sessionStorage.
     const win = iframeRef.current?.contentWindow;
-    if (!win) return;
+    if (!win || !bridgeOrigin) return;
     win.postMessage(
       {
         type: MSG_OPEN_NEW_TAB,
         design: designRef.current || '',
         flowName,
       },
-      { targetOrigin: '*', includeUserActivation: true } as WindowPostMessageOptions,
+      { targetOrigin: bridgeOrigin, includeUserActivation: true } as WindowPostMessageOptions,
     );
   };
 

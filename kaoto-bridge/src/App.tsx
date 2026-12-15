@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { SuggestionRegistryProvider } from '@kaoto/forms';
 import { readInitialDesign, writeDesignForNewTab } from './designHandoff';
 import { InteractiveRouteVisualization } from './InteractiveRouteVisualization';
@@ -20,6 +20,17 @@ function readDesignAndDetachOpener(): string {
   return design;
 }
 
+/** Expected console parent origin from ?parentOrigin= (set by KaotoCanvasEmbed). */
+function readParentOrigin(): string | null {
+  try {
+    const raw = new URLSearchParams(window.location.search).get('parentOrigin');
+    if (!raw) return null;
+    return new URL(raw).origin;
+  } catch {
+    return null;
+  }
+}
+
 const FALLBACK_ROUTE = `- route:
     from:
       uri: timer:tick
@@ -38,15 +49,32 @@ export function App() {
   const [code, setCode] = useState(readDesignAndDetachOpener);
   const codeRef = useRef(code);
   codeRef.current = code;
+  const parentOrigin = useMemo(() => readParentOrigin(), []);
 
-  const postToParent = useCallback((data: Record<string, unknown>) => {
-    if (window.parent && window.parent !== window) {
-      window.parent.postMessage(data, '*');
-    }
-  }, []);
+  const postToParent = useCallback(
+    (data: Record<string, unknown>) => {
+      if (!window.parent || window.parent === window) return;
+      // Require an explicit parent origin — never broadcast to '*'.
+      if (!parentOrigin) return;
+      window.parent.postMessage(data, parentOrigin);
+    },
+    [parentOrigin],
+  );
+
+  const isTrustedParent = useCallback(
+    (event: MessageEvent) => {
+      if (parentOrigin) {
+        return event.origin === parentOrigin;
+      }
+      // Standalone / new-tab without embed: only same-origin messages.
+      return event.origin === window.location.origin;
+    },
+    [parentOrigin],
+  );
 
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
+      if (!isTrustedParent(event)) return;
       const data = event.data;
       if (!data || typeof data !== 'object') return;
       if (data.type === MSG_LOAD && typeof data.design === 'string') {
@@ -80,7 +108,7 @@ export function App() {
     window.addEventListener('message', onMessage);
     postToParent({ type: MSG_READY });
     return () => window.removeEventListener('message', onMessage);
-  }, [postToParent]);
+  }, [postToParent, isTrustedParent]);
 
   const onCodeChange = useCallback(
     (next: string) => {

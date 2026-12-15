@@ -314,9 +314,6 @@ spec:
           - get
           - list
           - watch
-          - create
-          - update
-          - patch
         - apiGroups:
           - apps
           resources:
@@ -478,6 +475,25 @@ spec:
           - patch
           - delete
         serviceAccountName: openshift-integration-operator
+      permissions:
+      - serviceAccountName: openshift-integration-operator
+        rules:
+        - apiGroups:
+          - ""
+          resources:
+          - secrets
+          resourceNames:
+          - integration-git-basic-auth
+          verbs:
+          - get
+          - update
+          - patch
+        - apiGroups:
+          - ""
+          resources:
+          - secrets
+          verbs:
+          - create
       deployments:
       - label:
           app.kubernetes.io/name: openshift-integration-operator
@@ -532,7 +548,7 @@ spec:
                 - name: KAOTO_ENABLED
                   value: "true"
                 - name: KAOTO_IMAGE
-                  value: quay.io/kaotoio/kaoto-app:main
+                  value: quay.io/maximilianopizarro/kaoto-bridge:v0.9.0
                 - name: KAOTO_REPLICAS
                   value: "1"
                 - name: OTEL_COLLECTOR_ENABLED
@@ -697,7 +713,23 @@ spec:
     image: quay.io/maximilianopizarro/openshift-integration-operator:v0.9.0
   - name: console-plugin
     image: quay.io/maximilianopizarro/integration-console-plugin:v0.9.0
+  - name: kaoto-bridge
+    image: quay.io/maximilianopizarro/kaoto-bridge:v0.9.0
   - name: camel-worker-core
     image: quay.io/maximilianopizarro/camel-worker-core:v0.9.0
+  - name: camel-worker-messaging
+    image: quay.io/maximilianopizarro/camel-worker-messaging:v0.9.0
+  - name: camel-worker-http
+    image: quay.io/maximilianopizarro/camel-worker-http:v0.9.0
+  - name: camel-worker-data
+    image: quay.io/maximilianopizarro/camel-worker-data:v0.9.0
+  - name: camel-worker-cloud
+    image: quay.io/maximilianopizarro/camel-worker-cloud:v0.9.0
+  - name: camel-worker-ai
+    image: quay.io/maximilianopizarro/camel-worker-ai:v0.9.0
   - name: camel-worker-full
     image: quay.io/maximilianopizarro/camel-worker-full:v0.9.0
+  - name: camel-yaml-worker
+    image: quay.io/maximilianopizarro/camel-yaml-worker:v0.9.0
+  - name: camel-test-runner
+    image: quay.io/maximilianopizarro/camel-test-runner:v0.9.0

@@ -109,7 +109,7 @@ kaoto:
   routeHost: ""
   image:
     repository: quay.io/maximilianopizarro/kaoto-bridge
-    tag: latest
+    tag: v0.9.0
   replicas: 1
   resources:
     requests:

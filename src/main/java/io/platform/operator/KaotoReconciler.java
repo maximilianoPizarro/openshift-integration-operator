@@ -201,7 +201,7 @@ public class KaotoReconciler {
                 .getOptionalValue("kaoto.image", String.class)
                 // Host-bridge image: embeds RouteVisualization + postMessage protocol for CR sync.
                 // Override with quay.io/kaotoio/kaoto-app:main for the full standalone Kaoto UI.
-                .orElse("quay.io/maximilianopizarro/kaoto-bridge:latest");
+                .orElse("quay.io/maximilianopizarro/kaoto-bridge:v0.9.0");
     }
 
     private static int replicas() {

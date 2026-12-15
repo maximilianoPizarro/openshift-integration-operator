@@ -57,6 +57,8 @@ annotations:
       image: quay.io/maximilianopizarro/openshift-integration-operator:v0.9.0
     - name: console-plugin
       image: quay.io/maximilianopizarro/integration-console-plugin:v0.9.0
+    - name: kaoto-bridge
+      image: quay.io/maximilianopizarro/kaoto-bridge:v0.9.0
     - name: camel-worker-core
       image: quay.io/maximilianopizarro/camel-worker-core:v0.9.0
     - name: camel-worker-messaging

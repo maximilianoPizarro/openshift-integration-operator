@@ -45,6 +45,16 @@ class FlowLifecycleResourceTest {
     }
 
     @Test
+    void gitSettingsTestRequiresAuth() {
+        given()
+            .contentType("application/json")
+            .body("{\"url\":\"http://169.254.169.254/latest/meta-data/\"}")
+            .when().post("/api/platform/git-settings/test")
+            .then()
+            .statusCode(401);
+    }
+
+    @Test
     void getConfigReturnsPlatformSettings() {
         given()
             .when().get("/api/config")

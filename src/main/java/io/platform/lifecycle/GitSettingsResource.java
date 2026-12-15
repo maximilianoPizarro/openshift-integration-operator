@@ -167,42 +167,44 @@ public class GitSettingsResource {
         return currentSettings();
     }
 
-    /** Cheap connectivity check — no credentials echoed. */
+    /**
+     * Cheap connectivity check — no credentials echoed.
+     * Only probes the URL already stored in ConfigMap {@code integration-platform-git}
+     * (or the operator default). Caller-supplied URLs are ignored to prevent SSRF.
+     */
     @jakarta.ws.rs.POST
     @Path("/test")
     public Response testConnection(@HeaderParam("Authorization") String authHeader, Map<String, Object> body) {
         String token = flowAccessService.requireToken(authHeader);
         flowAccessService.requireGitSettingsAccess(token, platformNamespace, "get");
-        String url = body != null ? stringVal(body.get("url"), "") : "";
+        Map<String, String> cm = readConfigMap();
+        String url = firstNonBlank(cm.get("GIT_URL"), gitUrl.orElse(""), "");
         if (url.isBlank()) {
-            Map<String, String> cm = readConfigMap();
-            url = firstNonBlank(cm.get("GIT_URL"), gitUrl.orElse(""), "");
-        }
-        if (url.isBlank()) {
-            return Response.status(400).entity(Map.of("ok", false, "error", "url required")).build();
+            return Response.status(400).entity(Map.of("ok", false, "error", "GIT_URL is not configured")).build();
         }
         try {
+            var uri = java.net.URI.create(url);
+            String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase();
+            if (!scheme.equals("https") && !scheme.equals("http")) {
+                return Response.status(400).entity(Map.of("ok", false, "error", "GIT_URL must be http(s)")).build();
+            }
             var client = java.net.http.HttpClient.newBuilder()
-                    .followRedirects(java.net.http.HttpClient.Redirect.NORMAL)
+                    .followRedirects(java.net.http.HttpClient.Redirect.NEVER)
                     .connectTimeout(java.time.Duration.ofSeconds(5))
                     .build();
-            var req = java.net.http.HttpRequest.newBuilder(java.net.URI.create(url))
+            var req = java.net.http.HttpRequest.newBuilder(uri)
                     .timeout(java.time.Duration.ofSeconds(8))
                     .method("HEAD", java.net.http.HttpRequest.BodyPublishers.noBody())
                     .build();
             var resp = client.send(req, java.net.http.HttpResponse.BodyHandlers.discarding());
             int code = resp.statusCode();
             boolean ok = code > 0 && code < 500;
-            return Response.ok(Map.of(
-                    "ok", ok,
-                    "statusCode", code,
-                    "url", url
-            )).build();
+            // Do not echo statusCode/url details that aid probing; callers only need ok.
+            return Response.ok(Map.of("ok", ok)).build();
         } catch (Exception e) {
             return Response.ok(Map.of(
                     "ok", false,
-                    "error", e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName(),
-                    "url", url
+                    "error", "connection failed"
             )).build();
         }
     }
