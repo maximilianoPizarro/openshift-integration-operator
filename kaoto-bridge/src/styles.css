@@ -1,0 +1,46 @@
+/* PatternFly 6 — required for topology control bar, toolbars, cards */
+@import '@patternfly/patternfly/patternfly.css';
+@import '@patternfly/patternfly/patternfly-addons.css';
+@import '@patternfly/react-core/dist/styles/base.css';
+
+/* PatternFly Topology — without these the zoom/layout bar renders as smashed plain text */
+@import '@patternfly/react-topology/dist/esm/css/topology-controlbar.css';
+@import '@patternfly/react-topology/dist/esm/css/topology-components.css';
+@import '@patternfly/react-topology/dist/esm/css/topology-side-bar.css';
+@import '@patternfly/react-topology/dist/esm/css/topology-view.css';
+
+/* Carbon — Kaoto side panel / forms use Carbon components */
+@import '@carbon/styles/css/styles.css';
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--pf-t--global--background--color--primary--default, #151515);
+  color: var(--pf-t--global--text--color--regular, #f0f0f0);
+}
+
+/* Topology needs an unbroken height chain */
+.kaoto-bridge-root,
+.kaoto-bridge-viz,
+.canvas-page,
+.pf-topology-container,
+.pf-v6-c-page,
+.pf-topology-visualization-surface {
+  height: 100% !important;
+  min-height: 0;
+}
+
+.kaoto-bridge-root {
+  display: flex;
+  flex-direction: column;
+}
+
+.kaoto-bridge-viz {
+  flex: 1;
+  min-height: 0;
+}

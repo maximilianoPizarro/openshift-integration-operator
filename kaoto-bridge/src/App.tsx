@@ -64,10 +64,11 @@ export function App() {
   );
 
   return (
-    <div style={{ height: '100%', width: '100%' }}>
+    <div className="kaoto-bridge-root" data-theme-setting="dark">
       <RouteVisualization
         catalogUrl={catalogUrl()}
-        runtimeCatalogName="camel-main"
+        /* Must match catalog definition name (or leave unmatched to use findCatalog Main fallback) */
+        runtimeCatalogName="Camel Main 4.23.0"
         testingCatalogName="citrus"
         code={code || FALLBACK_ROUTE}
         codeChange={onCodeChange}

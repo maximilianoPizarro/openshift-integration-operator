@@ -616,14 +616,12 @@ const FlowDesignerPage: React.FC = () => {
             {!isSonataFlow && (
               <Tab eventKey="kaoto" title={<TabTitleText>Kaoto Designer</TabTitleText>}>
                 <div style={{ display: 'flex', flexDirection: 'column', height: tabFillHeight }} data-integration-tab-fill>
-                  {renderZoomToolbar()}
                   <div className="integration-kaoto-canvas" style={{ flex: 1, display: 'flex', minHeight: 0, minWidth: 0 }}>
                     <KaotoCanvasEmbed
                       flowName={flowName}
                       design={design}
                       kaotoUrl={kaotoUrl}
                       onDesignChange={setDesign}
-                      zoom={zoom}
                       height="100%"
                     />
                     {showKaotoPreview && (

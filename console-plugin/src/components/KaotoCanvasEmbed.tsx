@@ -6,7 +6,6 @@ export interface KaotoCanvasEmbedProps {
   design: string;
   kaotoUrl: string;
   onDesignChange: (design: string) => void;
-  zoom?: number;
   height?: string | number;
 }
 
@@ -24,7 +23,6 @@ const KaotoCanvasEmbed: React.FC<KaotoCanvasEmbedProps> = ({
   design,
   kaotoUrl,
   onDesignChange,
-  zoom = 1,
   height = '100%',
 }) => {
   const iframeRef = React.useRef<HTMLIFrameElement>(null);
@@ -149,11 +147,9 @@ const KaotoCanvasEmbed: React.FC<KaotoCanvasEmbedProps> = ({
           flex: 1,
           border: 'none',
           minWidth: 0,
-          minHeight: 0,
-          transform: `scale(${zoom})`,
-          transformOrigin: 'top left',
-          width: `${100 / zoom}%`,
-          height: `${100 / zoom}%`,
+          minHeight: 480,
+          width: '100%',
+          height: '100%',
         }}
         sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"
         onLoad={() => {
