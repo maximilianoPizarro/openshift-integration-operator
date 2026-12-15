@@ -52,7 +52,6 @@
         <dependency><groupId>org.apache.camel.quarkus</groupId><artifactId>camel-quarkus-paho-mqtt5</artifactId></dependency>
         <dependency><groupId>org.apache.camel.quarkus</groupId><artifactId>camel-quarkus-nats</artifactId></dependency>
         <dependency><groupId>org.apache.camel.quarkus</groupId><artifactId>camel-quarkus-pulsar</artifactId></dependency>
-        <dependency><groupId>org.apache.camel.quarkus</groupId><artifactId>camel-quarkus-stomp</artifactId></dependency>
         <dependency><groupId>org.apache.camel.quarkus</groupId><artifactId>camel-quarkus-azure-servicebus</artifactId></dependency>
         <dependency><groupId>org.apache.camel.quarkus</groupId><artifactId>camel-quarkus-google-pubsub</artifactId></dependency>
         <dependency><groupId>org.apache.camel.quarkus</groupId><artifactId>camel-quarkus-disruptor</artifactId></dependency>
@@ -95,7 +94,6 @@
         <dependency><groupId>org.apache.camel.quarkus</groupId><artifactId>camel-quarkus-azure-eventhubs</artifactId></dependency>
         <dependency><groupId>org.apache.camel.quarkus</groupId><artifactId>camel-quarkus-google-storage</artifactId></dependency>
         <dependency><groupId>org.apache.camel.quarkus</groupId><artifactId>camel-quarkus-google-bigquery</artifactId></dependency>
-        <dependency><groupId>org.apache.camel.quarkus</groupId><artifactId>camel-quarkus-google-pubsub</artifactId></dependency>
         <dependency><groupId>org.apache.camel.quarkus</groupId><artifactId>camel-quarkus-ibm-cos</artifactId></dependency>
         <!-- AI / ML -->
         <dependency><groupId>org.apache.camel.quarkus</groupId><artifactId>camel-quarkus-langchain4j-chat</artifactId></dependency>
@@ -113,7 +111,6 @@
         <dependency><groupId>org.apache.camel.quarkus</groupId><artifactId>camel-quarkus-google-drive</artifactId></dependency>
         <dependency><groupId>org.apache.camel.quarkus</groupId><artifactId>camel-quarkus-mail</artifactId></dependency>
         <dependency><groupId>org.apache.camel.quarkus</groupId><artifactId>camel-quarkus-git</artifactId></dependency>
-        <dependency><groupId>org.apache.camel.quarkus</groupId><artifactId>camel-quarkus-github</artifactId></dependency>
         <dependency><groupId>org.apache.camel.quarkus</groupId><artifactId>camel-quarkus-jira</artifactId></dependency>
         <dependency><groupId>org.apache.camel.quarkus</groupId><artifactId>camel-quarkus-ssh</artifactId></dependency>
         <dependency><groupId>org.apache.camel.quarkus</groupId><artifactId>camel-quarkus-hashicorp-vault</artifactId></dependency>
