@@ -14,58 +14,57 @@
   <script defer src="assets/site.js"></script>
 </head>
 <body class="site-page">
-  <header class="site-masthead" role="banner">
-    <div class="site-masthead__brand">
-      <button type="button" class="site-masthead__toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">
-        <span class="site-masthead__toggle-icon" aria-hidden="true"></span>
-      </button>
-      <a class="site-masthead__logo" href="index.html">
-        <img src="assets/logo.png" alt="" width="28" height="28">
-        <span>OpenShift Integration Operator</span>
-      </a>
-    </div>
-    <nav class="site-masthead__nav" id="site-nav" aria-label="Primary">
-      <ul class="site-masthead__nav-list">
-        <li><a class="site-masthead__nav-link" href="index.html">Home</a></li>
-        <li><a class="site-masthead__nav-link" href="try-it-now.html">Try It Now</a></li>
-        <li><a class="site-masthead__nav-link" href="quickstart.html">Quick Start</a></li>
-        <li><a class="site-masthead__nav-link" href="architecture.html">Architecture</a></li>
-        <li><a class="site-masthead__nav-link" href="ready-flows.html">Ready Flows</a></li>
-        <li class="nav-dropdown">
-          <a class="site-masthead__nav-link" href="#" onclick="event.preventDefault(); this.parentElement.classList.toggle('is-open');">Tools ▾</a>
-          <ul class="nav-dropdown-menu">
-            <li><a href="worker-selector.html">Worker Image Selector</a></li>
-            <li><a href="yaml-generator.html">CR YAML Generator</a></li>
-            <li><a href="examples-catalog.html">Examples Catalog</a></li>
-            <li><a href="security.html">Security Report</a></li>
-            <li><a href="operations.html">Operations</a></li>
-            <li><a href="troubleshooting.html">Troubleshooting</a></li>
-          </ul>
-        </li>
-        <li class="nav-dropdown">
-          <a class="site-masthead__nav-link" href="#" onclick="event.preventDefault(); this.parentElement.classList.toggle('is-open');">About ▾</a>
-          <ul class="nav-dropdown-menu">
-            <li><a href="comparison.html">Comparison</a></li>
-            <li><a href="migrating-from-camel-k.html">Migrate</a></li>
-            <li><a href="faq.html">FAQ</a></li>
-            <li><a href="changelog.html">Changelog</a></li>
-            <li><a href="contributing.html">Contribute</a></li>
-          </ul>
-        </li>
-      </ul>
-    </nav>
-  </header>
+  <div id="site-masthead"></div>
+
 
   <header class="site-hero">
     <div class="container">
-      <span class="badge">Apache 2.0 · Open Source</span> <a href="https://github.com/maximilianoPizarro/openshift-integration-operator/releases/latest" class="badge badge--version" data-site-version-badge style="text-decoration: none; color: inherit; border: 1px solid var(--pf-v5-global--primary-color--100, #0066cc); background: rgba(0,102,204,0.1);">v0.8.1</a>
+      <p class="hero-eyebrow">Integration lifecycle platform for OpenShift</p>
       <h1>OpenShift Integration Operator</h1>
       <p class="subtitle">The missing lifecycle layer for Apache Camel on OpenShift</p>
       <p class="description">
         Design visually, deploy with GitOps, observe in real time — Apache Camel + CNCF SonataFlow,
         visual Kaoto designer, MCP/AI integration, and native Kubernetes orchestration.
       </p>
-      <p class="description" style="margin-top: 1rem;">
+      <p class="badge-row">
+        <span class="badge">Apache 2.0</span>
+        <a href="https://github.com/maximilianoPizarro/openshift-integration-operator/releases/latest" class="badge badge--version" data-site-version-badge>v0.9.0</a>
+        <span class="badge">OpenShift 4.14 – 5.0</span>
+        <span class="badge">OperatorHub &amp; Artifact Hub</span>
+      </p>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="try-it-now.html">Try it now — no prerequisites</a>
+        <a class="btn btn-secondary" href="quickstart.html">Read the quick start</a>
+      </div>
+      <p class="hero-secondary-links" style="margin-top: 1rem; text-align: center; font-size: 0.9rem;">
+        <a href="security.html">Security report</a> ·
+        <a href="comparison.html">Compare platforms</a> ·
+        <a href="contributing.html">Contribute a Flow</a> ·
+        <a href="migrating-from-camel-k.html">Migrating from Camel K</a>
+      </p>
+      <div class="stat-strip">
+        <div class="stat-strip__item">
+          <span class="stat-strip__value">5</span>
+          <span class="stat-strip__label">Integration types</span>
+        </div>
+        <div class="stat-strip__item">
+          <span class="stat-strip__value">265+</span>
+          <span class="stat-strip__label">Ready-to-run flows</span>
+        </div>
+        <div class="stat-strip__item">
+          <span class="stat-strip__value">310</span>
+          <span class="stat-strip__label">Camel Quarkus components</span>
+        </div>
+        <div class="stat-strip__item">
+          <span class="stat-strip__value">9</span>
+          <span class="stat-strip__label">Prebuilt worker images</span>
+        </div>
+        <div class="stat-strip__item">
+          <span class="stat-strip__value">30s</span>
+          <span class="stat-strip__label">To first running flow</span>
+        </div>
+      </div>
+      <p class="hero-shields">
         <a href="https://operatorhub.io/operator/openshift-integration-operator" target="_blank" rel="noopener noreferrer">
           <img src="https://img.shields.io/badge/OperatorHub-openshift--integration--operator-0078d4?logo=redhat" alt="OperatorHub">
         </a>
@@ -82,23 +81,14 @@
           <img src="https://www.bestpractices.dev/projects/13312/badge" alt="OpenSSF Best Practices">
         </a>
       </p>
-      <div class="hero-links">
-        <a class="btn btn-primary" href="try-it-now.html">Try it now — no prerequisites</a>
-        <a class="btn btn-secondary" href="https://github.com/maximilianoPizarro/openshift-integration-operator">View on GitHub</a>
-      </div>
-      <p class="hero-secondary-links" style="margin-top: 1rem; text-align: center; font-size: 0.9rem;">
-        <a href="security.html">Security report</a> ·
-        <a href="comparison.html">Compare platforms</a> ·
-        <a href="contributing.html">Contribute a Flow</a> ·
-        <a href="migrating-from-camel-k.html">Migrating from Camel K</a>
-      </p>
     </div>
   </header>
 
-  <main class="site-main home-with-toc">
+  <main id="main" class="site-main home-with-toc">
     
     <nav class="home-toc" aria-label="Table of contents">
       <ul>
+        <li><a href="#whats-new">What's new</a></li>
         <li><a href="#camel-history">Evolution</a></li>
         <li><a href="#ephemeral">Quick Try</a></li>
         <li><a href="#who-is-this-for">Audience</a></li>
@@ -112,8 +102,48 @@
         <li><a href="#reference-links">Links</a></li>
       </ul>
     </nav>
-    
+
     <div class="home-content">
+    <section id="whats-new">
+      <div class="container">
+        <span class="section-eyebrow">Release <span data-site-version-badge>v0.9.0</span> · December 2026</span>
+        <h2>Runs on OpenShift 5.0, designs without leaving the console</h2>
+        <p class="section-lead">
+          The console plugin moves to Console SDK 4.22, the Kaoto canvas loads and saves the custom
+          resource directly, and GitOps credentials become a console setting instead of a Helm upgrade.
+        </p>
+        <div class="card-grid">
+          <article class="card card--highlight">
+            <h3>OpenShift 5.0 support</h3>
+            <p>Dynamic plugin rebuilt on Console SDK <code>4.22</code> — React 18, <code>react-router</code> 7, and PatternFly 6.4. Still installs on OpenShift 4.14 and later.</p>
+          </article>
+          <article class="card card--highlight">
+            <h3>Kaoto host bridge</h3>
+            <p><code>kaotoDesign</code> loads straight into the visual canvas and Apply writes the edited YAML back to the custom resource. No copy-and-paste through the Source tab.</p>
+          </article>
+          <article class="card card--highlight">
+            <h3>GitOps settings in the console</h3>
+            <p>Provider, URL, organisation, and credentials are managed from the Platform Status page and stored in a ConfigMap and Secret. Passwords are never read back.</p>
+          </article>
+          <article class="card card--highlight">
+            <h3>Security rebuild</h3>
+            <p>Quarkus <code>3.40.2</code> (Netty ≥ 4.1.140) and Operator SDK <code>7.8.0</code> across the operator and every Camel worker image, on refreshed UBI 9 bases.</p>
+          </article>
+          <article class="card card--highlight">
+            <h3>Camel 4.22 catalog</h3>
+            <p>New ready-flow templates for schemes already covered by the worker tiers — scheduler, controlbus, AWS SES, NATS, MinIO, and more.</p>
+          </article>
+          <article class="card card--highlight">
+            <h3>Reliable console proxy</h3>
+            <p>The <code>ConsolePlugin</code> proxy is reconciled onto HTTPS 8443 continuously, removing the 502 responses on logs, telemetry, and lifecycle actions.</p>
+          </article>
+        </div>
+        <p style="margin-top: 1.5rem;">
+          <a class="btn btn-secondary" href="changelog.html">Full changelog</a>
+        </p>
+      </div>
+    </section>
+
     <section id="camel-history" style="background-color: var(--rh-light-gray); padding: 3rem 0;">
       <div class="container">
         <h2>The Evolution of Apache Camel</h2>
@@ -127,7 +157,7 @@
               This operator takes all that historical power and wraps it in a modern, GitOps-native, and visual user experience.
             </p>
             <p style="margin-top: 1rem;">
-              <a class="btn btn-secondary" href="evolution.html">Leer más →</a>
+              <a class="btn btn-secondary" href="evolution.html">Read the full story</a>
             </p>
           </div>
         </div>
@@ -200,7 +230,7 @@
     <section id="community">
       <div class="container">
         <div class="card" style="padding: 1.5rem; border-left: 3px solid #2b9af3;">
-          <h3 style="margin-top: 0;">250+ ready flows — add yours in 5 minutes</h3>
+          <h3 style="margin-top: 0;">265 ready flows — add yours in 5 minutes</h3>
           <p>Contribute a template to the global catalog — every cluster picks it up via GitHub Pages. No operator upgrade required for catalog-only changes.</p>
           <p>
             <a class="btn btn-primary" href="contributing.html">Contribute a Flow</a>
@@ -233,7 +263,7 @@
           <article class="card">
             <div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25ZM6.75 12h.008v.008H6.75V12Zm0 3h.008v.008H6.75V15Zm0 3h.008v.008H6.75V18Z" /></svg></div>
             <h3>Template Catalog</h3>
-            <p>Browse 250+ ready flows from the console create form — search, filter by category, and deploy in one click.</p>
+            <p>Browse 265 ready flows from the console create form — search, filter by category, and deploy in one click.</p>
           </article>
           <article class="card">
             <div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" /></svg></div>
@@ -367,7 +397,7 @@
         <h2>Quick Start</h2>
         <p class="section-lead">Evaluators: <a href="quickstart.html#track-a">Track A — 10 minutes with ephemeral</a>. Production: <a href="quickstart.html#track-b">Track B — full GitOps stack</a>.</p>
         <pre><code data-version-inject><span class="comment"># Install from Quay (OLM)</span>
-operator-sdk run bundle quay.io/maximilianopizarro/openshift-integration-operator-bundle:v0.8.1 \
+operator-sdk run bundle quay.io/maximilianopizarro/openshift-integration-operator-bundle:v0.9.0 \
   --namespace openshift-integration \
   --install-mode AllNamespaces \
   --timeout 10m
@@ -377,7 +407,7 @@ oc apply -f k8s/examples/09-ephemeral-demo.yaml
 oc get integrationflow ephemeral-camel-demo -n openshift-integration -w</code></pre>
         <p>
           See the full <a href="quickstart.html">Quick Start Guide</a> for GitOps examples, console plugin access, and verification steps.
-          Browse <a href="ready-flows.html"><strong>250+ Ready Flows</strong></a> or the
+          Browse <a href="ready-flows.html"><strong>265 Ready Flows</strong></a> or the
           <a href="examples-catalog.html">Examples Catalog</a> (310 Apache Camel Quarkus components).
           See the <a href="security.html">Security Report</a>.
         </p>
@@ -468,21 +498,21 @@ oc get integrationflow ephemeral-camel-demo -n openshift-integration -w</code></
         </div>
 
         <pre><code data-version-inject><span class="comment"># Default (all domains — 80+ extensions)</span>
-quay.io/maximilianopizarro/camel-worker-full:v0.8.1
+quay.io/maximilianopizarro/camel-worker-full:v0.9.0
 
 <span class="comment"># Domain-specific (smaller, faster startup)</span>
-quay.io/maximilianopizarro/camel-worker-core:v0.8.1        <span class="comment"># timer, log, direct, seda, bean</span>
-quay.io/maximilianopizarro/camel-worker-messaging:v0.8.1   <span class="comment"># kafka, amqp, jms, mqtt, nats</span>
-quay.io/maximilianopizarro/camel-worker-http:v0.8.1        <span class="comment"># platform-http, rest, graphql, grpc</span>
-quay.io/maximilianopizarro/camel-worker-data:v0.8.1        <span class="comment"># sql, jdbc, mongodb, file, ftp</span>
-quay.io/maximilianopizarro/camel-worker-cloud:v0.8.1       <span class="comment"># aws2-s3/sqs/sns, azure, google</span>
-quay.io/maximilianopizarro/camel-worker-ai:v0.8.1          <span class="comment"># langchain4j-chat, djl</span></code></pre>
+quay.io/maximilianopizarro/camel-worker-core:v0.9.0        <span class="comment"># timer, log, direct, seda, bean</span>
+quay.io/maximilianopizarro/camel-worker-messaging:v0.9.0   <span class="comment"># kafka, amqp, jms, mqtt, nats</span>
+quay.io/maximilianopizarro/camel-worker-http:v0.9.0        <span class="comment"># platform-http, rest, graphql, grpc</span>
+quay.io/maximilianopizarro/camel-worker-data:v0.9.0        <span class="comment"># sql, jdbc, mongodb, file, ftp</span>
+quay.io/maximilianopizarro/camel-worker-cloud:v0.9.0       <span class="comment"># aws2-s3/sqs/sns, azure, google</span>
+quay.io/maximilianopizarro/camel-worker-ai:v0.9.0          <span class="comment"># langchain4j-chat, djl</span></code></pre>
         <h4>Override auto-selection</h4>
         <pre><code data-version-inject>spec:
   deploymentMode: EPHEMERAL
   ephemeral:
     ttlSeconds: 3600
-    workerImage: quay.io/maximilianopizarro/camel-worker-messaging:v0.8.1</code></pre>
+    workerImage: quay.io/maximilianopizarro/camel-worker-messaging:v0.9.0</code></pre>
 
         <details style="margin-top: 1rem;">
           <summary><strong>Full Worker — Included Extensions</strong></summary>
@@ -551,28 +581,7 @@ quay.io/maximilianopizarro/camel-worker-ai:v0.8.1          <span class="comment"
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p>Built by <a href="https://github.com/maximilianoPizarro"><strong>maximilianoPizarro</strong></a></p>
-      <nav class="site-footer__links" aria-label="Footer">
-        <a href="index.html">Home</a>
-        <a href="try-it-now.html">Try It Now</a>
-        <a href="quickstart.html">Guide</a>
-        <a href="architecture.html">Architecture</a>
-        <a href="ready-flows.html">Ready Flows</a>
-        <a href="examples-catalog.html">Examples Catalog</a>
-        <a href="security.html">Security Report</a>
-        <a href="comparison.html">Comparison</a>
-        <a href="worker-selector.html">Tools</a>
-        <a href="faq.html">FAQ</a>
-        <a href="contributing.html">Contribute</a>
-        <a href="https://github.com/maximilianoPizarro/openshift-integration-operator" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://operatorhub.io/operator/openshift-integration-operator" target="_blank" rel="noopener noreferrer">OperatorHub</a>
-        <a href="https://artifacthub.io/packages/helm/openshift-integration-operator/openshift-integration-operator" target="_blank" rel="noopener noreferrer">Artifact Hub</a>
-        <a href="https://artifacthub.io/packages/helm/openshift-integration-operator/openshift-integration-operator?tab=security-report" target="_blank" rel="noopener noreferrer">Security report</a>
-      </nav>
-      <p>Licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.</p>
-    </div>
-  </footer>
+  <div id="site-footer"></div>
+
 </body>
 </html>

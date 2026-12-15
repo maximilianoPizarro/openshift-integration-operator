@@ -14,47 +14,8 @@
   <script defer src="assets/site.js"></script>
 </head>
 <body class="site-page site-page--doc">
-  <header class="site-masthead" role="banner">
-    <div class="site-masthead__brand">
-      <button type="button" class="site-masthead__toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">
-        <span class="site-masthead__toggle-icon" aria-hidden="true"></span>
-      </button>
-      <a class="site-masthead__logo" href="index.html">
-        <img src="assets/logo.png" alt="" width="28" height="28">
-        <span>OpenShift Integration Operator</span>
-      </a>
-    </div>
-    <nav class="site-masthead__nav" id="site-nav" aria-label="Primary">
-      <ul class="site-masthead__nav-list">
-        <li><a class="site-masthead__nav-link" href="index.html">Home</a></li>
-        <li><a class="site-masthead__nav-link" href="try-it-now.html">Try It Now</a></li>
-        <li><a class="site-masthead__nav-link" href="quickstart.html">Quick Start</a></li>
-        <li><a class="site-masthead__nav-link" href="architecture.html">Architecture</a></li>
-        <li><a class="site-masthead__nav-link" href="ready-flows.html">Ready Flows</a></li>
-        <li class="nav-dropdown">
-          <a class="site-masthead__nav-link" href="#" onclick="event.preventDefault(); this.parentElement.classList.toggle('is-open');">Tools ▾</a>
-          <ul class="nav-dropdown-menu">
-            <li><a href="worker-selector.html">Worker Image Selector</a></li>
-            <li><a href="yaml-generator.html">CR YAML Generator</a></li>
-            <li><a href="examples-catalog.html">Examples Catalog</a></li>
-            <li><a href="security.html">Security Report</a></li>
-            <li><a href="operations.html">Operations</a></li>
-            <li><a href="troubleshooting.html">Troubleshooting</a></li>
-          </ul>
-        </li>
-        <li class="nav-dropdown">
-          <a class="site-masthead__nav-link" href="#" onclick="event.preventDefault(); this.parentElement.classList.toggle('is-open');">About ▾</a>
-          <ul class="nav-dropdown-menu">
-            <li><a href="comparison.html">Comparison</a></li>
-            <li><a href="migrating-from-camel-k.html">Migrate</a></li>
-            <li><a href="faq.html">FAQ</a></li>
-            <li><a href="changelog.html">Changelog</a></li>
-            <li><a href="contributing.html">Contribute</a></li>
-          </ul>
-        </li>
-      </ul>
-    </nav>
-  </header>
+  <div id="site-masthead"></div>
+
 
 <header class="page-header">
     <div class="container">
@@ -69,7 +30,7 @@
     </div>
   </header>
 
-  <main class="site-main site-main--compact">
+  <main id="main" class="site-main site-main--compact">
     <div class="container">
       <section class="step" id="track-a">
         <h2><span class="step-num">A</span> Try in 10 Minutes (Ephemeral)</h2>
@@ -81,7 +42,7 @@ operator-sdk bundle validate ./bundle
 
 operator-sdk cleanup openshift-integration-operator -n openshift-integration
 
-operator-sdk run bundle quay.io/maximilianopizarro/openshift-integration-operator-bundle:v0.8.1 \
+operator-sdk run bundle quay.io/maximilianopizarro/openshift-integration-operator-bundle:v0.9.0 \
   --namespace openshift-integration \
   --install-mode AllNamespaces \
   --timeout 10m
@@ -153,8 +114,8 @@ helm repo update</code></pre>
   helm/openshift-integration-operator \
   --namespace openshift-integration \
   --create-namespace \
-  --set operator.image.tag=v0.8.1 \
-  --set consolePlugin.image.tag=v0.8.1 \
+  --set operator.image.tag=v0.9.0 \
+  --set consolePlugin.image.tag=v0.9.0 \
   --set gitea.password='your-gitea-password' \
   --set tekton.approvalEnabled=false</code></pre>
         <p>Optional worker scaling:</p>
@@ -162,8 +123,8 @@ helm repo update</code></pre>
   helm/openshift-integration-operator \
   --namespace openshift-integration \
   --create-namespace \
-  --set operator.image.tag=v0.8.1 \
-  --set consolePlugin.image.tag=v0.8.1 \
+  --set operator.image.tag=v0.9.0 \
+  --set consolePlugin.image.tag=v0.9.0 \
   --set workers.maxReplicas=20 \
   --set gitea.password='your-gitea-password'</code></pre>
       </section>
@@ -187,8 +148,8 @@ helm repo update</code></pre>
   helm/openshift-integration-operator \
   --namespace openshift-integration \
   --create-namespace \
-  --set operator.image.tag=v0.8.1 \
-  --set consolePlugin.image.tag=v0.8.1 \
+  --set operator.image.tag=v0.9.0 \
+  --set consolePlugin.image.tag=v0.9.0 \
   --set secrets.provider=external-secrets \
   --set secrets.externalSecrets.enabled=true \
   --set secrets.externalSecrets.secretStoreRef=cluster-secret-store \
@@ -204,13 +165,18 @@ helm repo update</code></pre>
         <h3>Verify sync</h3>
         <pre><code>oc get externalsecret integration-git-basic-auth -n openshift-integration
 oc get secret integration-git-basic-auth -n openshift-integration
+
+# Since v0.9.0 the operator consumes credentials through envFrom, not individual env vars
 oc get deploy openshift-integration-operator -n openshift-integration \
-  -o jsonpath='{.spec.template.spec.containers[0].env[?(@.name=="GIT_PASSWORD")].valueFrom.secretKeyRef.name}{"\n"}'</code></pre>
+  -o jsonpath='{.spec.template.spec.containers[0].envFrom}{"\n"}'</code></pre>
         <div class="note">
           <strong>Fallback:</strong> If ESO is not available, create the Secret manually with
           <code>oc create secret generic integration-git-basic-auth --from-literal=password=...</code>
           or use Sealed Secrets — see <a href="security.html#secrets-management">Security</a>.
+          You can also set the provider and credentials from the console — see
+          <a href="operations.html#git-settings">GitOps Settings at Runtime</a>.
         </div>
+      </section>
 
       <section class="step" id="camel-k-bootstrap">
         <h2><span class="step-num">B.2b</span> Optional: Bootstrap Camel K (Pipe &amp; Kamelet)</h2>
@@ -651,7 +617,7 @@ oc get pods -n openshift-integration -l app.kubernetes.io/component=console-plug
 
         <h3>List Page Features</h3>
         <ul style="margin-left: 1.25rem; color: var(--text-muted);">
-          <li><strong>Browse Templates</strong> — Pick from 250+ ready flows in the create form (backed by <code>flow-catalog.json</code>)</li>
+          <li><strong>Browse Templates</strong> — Pick from 265 ready flows in the create form (backed by <code>flow-catalog.json</code>)</li>
           <li><strong>Search</strong> — Filter by name, repository URL, or status message</li>
           <li><strong>Filters</strong> — Filter by integration type (CAMEL_ROUTE, CAMEL_KAMELET, etc.) and phase (Running, Building, Error)</li>
           <li><strong>Summary badges</strong> — Click on Running/Building/Error counts to quick-filter</li>
@@ -679,27 +645,7 @@ oc get pods -n openshift-integration -l app.kubernetes.io/component=console-plug
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p>Built by <a href="https://github.com/maximilianoPizarro"><strong>maximilianoPizarro</strong></a></p>
-      <nav class="site-footer__links" aria-label="Footer">
-        <a href="index.html">Home</a>
-        <a href="try-it-now.html">Try It Now</a>
-        <a href="quickstart.html">Guide</a>
-        <a href="architecture.html">Architecture</a>
-        <a href="ready-flows.html">Ready Flows</a>
-        <a href="examples-catalog.html">Examples Catalog</a>
-            <li><a href="security.html">Security Report</a></li>
-        <a href="worker-selector.html">Tools</a>
-        <a href="faq.html">FAQ</a>
-        <a href="contributing.html">Contribute</a>
-        <a href="https://github.com/maximilianoPizarro/openshift-integration-operator" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://operatorhub.io/operator/openshift-integration-operator" target="_blank" rel="noopener noreferrer">OperatorHub</a>
-        <a href="https://artifacthub.io/packages/helm/openshift-integration-operator/openshift-integration-operator" target="_blank" rel="noopener noreferrer">Artifact Hub</a>
-        <a href="https://artifacthub.io/packages/helm/openshift-integration-operator/openshift-integration-operator?tab=security-report" target="_blank" rel="noopener noreferrer">Security report</a>
-      </nav>
-      <p>Licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.</p>
-    </div>
-  </footer>
+  <div id="site-footer"></div>
+
 </body>
 </html>

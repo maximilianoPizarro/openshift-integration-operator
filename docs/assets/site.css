@@ -1431,3 +1431,690 @@ pre:hover .copy-btn {
 .nav-dropdown-menu a:hover {
   background: rgba(255,255,255,0.1);
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   Brand system — tokens, chrome, and trust surfaces
+   Layered after the base rules so it refines, never replaces.
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Brand surfaces */
+  --brand-ink: #0b0d10;
+  --brand-ink-raised: #15181d;
+  --brand-ink-line: rgba(255, 255, 255, 0.12);
+  --brand-accent: #ee0000;
+  --brand-accent-strong: #cc0000;
+  --brand-link: #0066cc;
+  --brand-link-strong: #004080;
+
+  /* Neutral scale */
+  --brand-n-0: #ffffff;
+  --brand-n-50: #fafafa;
+  --brand-n-100: #f2f4f6;
+  --brand-n-200: #e3e6ea;
+  --brand-n-300: #c7ccd3;
+  --brand-n-500: #6a6e73;
+  --brand-n-700: #3c3f42;
+  --brand-n-900: #151515;
+
+  /* Elevation */
+  --brand-shadow-xs: 0 1px 2px rgba(11, 13, 16, 0.06);
+  --brand-shadow-sm: 0 2px 6px rgba(11, 13, 16, 0.08);
+  --brand-shadow-md: 0 8px 24px rgba(11, 13, 16, 0.10);
+  --brand-shadow-lg: 0 20px 48px rgba(11, 13, 16, 0.16);
+
+  /* Geometry */
+  --brand-radius-sm: 4px;
+  --brand-radius-md: 8px;
+  --brand-radius-lg: 14px;
+  --brand-focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px var(--brand-link);
+}
+
+/* ── Accessibility primitives ─────────────────────────────── */
+
+.site-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 400;
+  padding: 0.65rem 1.25rem;
+  background: var(--brand-n-0);
+  color: var(--brand-n-900) !important;
+  font-weight: 700;
+  border-radius: 0 0 var(--brand-radius-md) 0;
+  box-shadow: var(--brand-shadow-md);
+}
+
+.site-skip-link:focus {
+  left: 0;
+}
+
+body.site-page a:focus-visible,
+body.site-page button:focus-visible,
+body.site-page input:focus-visible,
+body.site-page select:focus-visible,
+body.site-page [tabindex]:focus-visible {
+  outline: none;
+  box-shadow: var(--brand-focus-ring);
+  border-radius: var(--brand-radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body.site-page *,
+  body.site-page *::before,
+  body.site-page *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Utility strip above the masthead ─────────────────────── */
+
+.site-utility {
+  background: var(--brand-ink);
+  border-bottom: 1px solid var(--brand-ink-line);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.75rem;
+  letter-spacing: 0.01em;
+}
+
+.site-utility__inner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: var(--site-max-width);
+  margin-inline: auto;
+  padding: 0.4rem 1.5rem;
+}
+
+.site-utility__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.site-utility__item--release a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.05rem 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  color: #ffffff !important;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none !important;
+}
+
+.site-utility__item--release a:hover {
+  border-color: var(--brand-accent);
+  background: rgba(238, 0, 0, 0.16);
+}
+
+.site-utility__sep {
+  width: 1px;
+  height: 0.9rem;
+  background: var(--brand-ink-line);
+}
+
+.site-utility__links {
+  display: flex;
+  gap: 1.1rem;
+  margin-left: auto;
+}
+
+.site-utility__links a {
+  color: rgba(255, 255, 255, 0.72) !important;
+  text-decoration: none !important;
+}
+
+.site-utility__links a:hover {
+  color: #ffffff !important;
+}
+
+@media (max-width: 760px) {
+  .site-utility__inner { flex-wrap: wrap; row-gap: 0.35rem; }
+  .site-utility__sep { display: none; }
+  .site-utility__links { margin-left: 0; flex-wrap: wrap; gap: 0.9rem; }
+}
+
+/* ── Masthead refinements ─────────────────────────────────── */
+
+.site-masthead {
+  background-color: var(--brand-ink);
+  border-bottom: 1px solid var(--brand-ink-line);
+  box-shadow: var(--brand-shadow-sm);
+  min-height: 4rem;
+}
+
+.site-masthead__logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  min-width: 0;
+}
+
+.site-masthead__logo-name {
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.site-masthead__logo-tagline {
+  font-family: var(--pf-v5-global--FontFamily--text, "Red Hat Text", sans-serif);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.site-masthead__nav-link {
+  position: relative;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* ::before, not ::after — ::after carries the dropdown caret. */
+.site-masthead__nav-link.is-active::before {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: -0.1rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--brand-accent);
+}
+
+/* Caret rendered in CSS so the nav label stays plain text for screen readers. */
+.nav-dropdown > .site-masthead__nav-link[href="#"]::after {
+  content: "";
+  display: inline-block;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-left: 0.5rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  opacity: 0.65;
+  transition: transform 0.15s;
+}
+
+.nav-dropdown.is-open > .site-masthead__nav-link[href="#"]::after {
+  transform: translateY(1px) rotate(-135deg);
+}
+
+.nav-dropdown-menu {
+  border: 1px solid var(--brand-ink-line);
+  border-radius: var(--brand-radius-md);
+  box-shadow: var(--brand-shadow-lg);
+  padding-block: 0.35rem;
+  overflow: hidden;
+}
+
+@media (max-width: 1100px) {
+  .site-masthead__nav-link.is-active::before { display: none; }
+}
+
+/* ── Hero ─────────────────────────────────────────────────── */
+
+/* No `overflow: hidden` here: body.site-page is a column flex container, and a
+   non-visible overflow would resolve the hero's automatic min-height to 0, letting
+   the flex algorithm shrink it to its padding box and clip the headline. The
+   decorative ::before is absolutely positioned to inset:0, so it never escapes
+   the box anyway. */
+.site-hero,
+header.page-header,
+body.site-page header:not(.site-masthead) {
+  position: relative;
+  flex-shrink: 0;
+  background:
+    radial-gradient(1100px 460px at 50% -8%, rgba(0, 102, 204, 0.20), transparent 62%),
+    radial-gradient(760px 340px at 88% 12%, rgba(238, 0, 0, 0.12), transparent 60%),
+    linear-gradient(180deg, #11141a 0%, var(--brand-ink) 100%);
+  border-bottom: 1px solid var(--brand-ink-line);
+}
+
+.site-hero::before,
+header.page-header::before,
+body.site-page header:not(.site-masthead)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 85% 70% at 50% 0%, #000 35%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 0%, #000 35%, transparent 78%);
+  pointer-events: none;
+}
+
+.site-hero > .container,
+header.page-header > .container,
+body.site-page header:not(.site-masthead) > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.site-hero h1,
+header.page-header h1 {
+  letter-spacing: -0.025em;
+  font-size: clamp(2rem, 4.6vw, 3.25rem);
+}
+
+.site-hero .subtitle {
+  font-size: clamp(1.0625rem, 1.9vw, 1.375rem);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.88);
+  letter-spacing: -0.005em;
+}
+
+.site-hero .description {
+  max-width: 44rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.70);
+}
+
+/* Body-copy links inherit the brand red, which fails contrast on the dark hero. */
+.site-hero a:not(.btn):not(.badge),
+header.page-header a:not(.btn):not(.badge) {
+  color: rgba(255, 255, 255, 0.82) !important;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+}
+
+.site-hero a:not(.btn):not(.badge):hover,
+header.page-header a:not(.btn):not(.badge):hover {
+  color: #ffffff !important;
+  text-decoration-color: #ffffff;
+}
+
+.site-hero .hero-shields a,
+.site-hero .hero-shields a:hover {
+  text-decoration: none;
+}
+
+.hero-secondary-links {
+  color: rgba(255, 255, 255, 0.45) !important;
+}
+
+/* Small capitalised label above the hero headline. */
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.hero-eyebrow::before {
+  content: "";
+  width: 1.75rem;
+  height: 2px;
+  background: var(--brand-accent);
+}
+
+.site-hero .hero-links {
+  margin-top: 1.75rem;
+}
+
+/* ── Badges ───────────────────────────────────────────────── */
+
+.site-hero .badge {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.90);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.site-hero .badge--version {
+  background: rgba(238, 0, 0, 0.16) !important;
+  border-color: rgba(238, 0, 0, 0.55) !important;
+  color: #ffffff !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Compact row of shields; keeps them from fighting the headline. */
+.hero-shields {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0 0;
+  opacity: 0.92;
+}
+
+.hero-shields img {
+  height: 20px;
+  display: block;
+}
+
+/* ── Trust / metric strip ─────────────────────────────────── */
+
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1px;
+  margin-top: 2.5rem;
+  background: var(--brand-ink-line);
+  border: 1px solid var(--brand-ink-line);
+  border-radius: var(--brand-radius-lg);
+  overflow: hidden;
+}
+
+.stat-strip__item {
+  background: rgba(255, 255, 255, 0.025);
+  padding: 1.25rem 1rem;
+  text-align: center;
+}
+
+.stat-strip__value {
+  display: block;
+  font-family: var(--pf-v5-global--FontFamily--heading, "Red Hat Display", sans-serif);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-strip__label {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+/* Light-background variant for in-page sections. */
+.stat-strip--light {
+  background: var(--brand-n-200);
+  border-color: var(--brand-n-200);
+}
+
+.stat-strip--light .stat-strip__item { background: var(--brand-n-0); }
+.stat-strip--light .stat-strip__value { color: var(--brand-n-900); }
+.stat-strip--light .stat-strip__label { color: var(--brand-n-500); }
+
+/* ── Typography polish ────────────────────────────────────── */
+
+h2 {
+  font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+h3 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--brand-n-900);
+}
+
+.section-lead {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--brand-n-500);
+  max-width: 46rem;
+}
+
+/* Small capitalised label above a section heading. */
+.section-eyebrow {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand-accent);
+}
+
+/* ── Buttons ──────────────────────────────────────────────── */
+
+.btn {
+  padding: 0.6rem 1.4rem;
+  border-radius: var(--brand-radius-sm);
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+}
+
+.btn-primary {
+  box-shadow: var(--brand-shadow-sm);
+}
+
+.btn-primary:hover {
+  box-shadow: var(--brand-shadow-md);
+}
+
+.site-hero .btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.30);
+  color: #ffffff !important;
+}
+
+.site-hero .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #ffffff;
+  color: #ffffff !important;
+}
+
+/* ── Cards ────────────────────────────────────────────────── */
+
+.card {
+  border-color: var(--brand-n-200);
+  border-radius: var(--brand-radius-md);
+  box-shadow: var(--brand-shadow-xs);
+}
+
+.card:hover {
+  border-color: var(--brand-n-300);
+  box-shadow: var(--brand-shadow-md);
+}
+
+.card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.card p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+/* ── Footer ───────────────────────────────────────────────── */
+
+.site-footer {
+  padding: 0;
+  background: var(--brand-ink);
+  border-top: 3px solid var(--brand-accent);
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.site-footer__top {
+  display: grid;
+  grid-template-columns: minmax(16rem, 22rem) 1fr;
+  gap: 3rem;
+  padding: 3rem 0 2.5rem;
+}
+
+.site-footer__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--pf-v5-global--FontFamily--heading, "Red Hat Display", sans-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  letter-spacing: -0.01em;
+}
+
+.site-footer__blurb {
+  margin: 0.9rem 0 0;
+  max-width: 30rem;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.site-footer__release {
+  margin: 1rem 0 0;
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.site-footer__release a {
+  font-weight: 700;
+  color: #ffffff !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.site-footer__cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 2rem;
+}
+
+.site-footer__col-title {
+  margin: 0 0 0.9rem;
+  font-family: var(--pf-v5-global--FontFamily--text, "Red Hat Text", sans-serif);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.site-footer__col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.site-footer__col a {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.62) !important;
+  text-decoration: none !important;
+}
+
+.site-footer__col a:hover {
+  color: #ffffff !important;
+  text-decoration: underline !important;
+}
+
+.site-footer__bottom {
+  border-top: 1px solid var(--brand-ink-line);
+  padding: 1.5rem 0 2.5rem;
+}
+
+.site-footer__legal,
+.site-footer__disclaimer {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.site-footer__legal a {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.site-footer__disclaimer {
+  margin-top: 0.6rem;
+  max-width: 62rem;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+@media (max-width: 900px) {
+  .site-footer__top {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    padding-top: 2.5rem;
+  }
+}
+
+/* ── Tables ───────────────────────────────────────────────── */
+
+body.site-page table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  font-size: 0.875rem;
+  background: var(--brand-n-0);
+  border: 1px solid var(--brand-n-200);
+  border-radius: var(--brand-radius-md);
+  overflow: hidden;
+}
+
+body.site-page thead th {
+  background: var(--brand-n-100);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-n-700);
+  text-align: left;
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--brand-n-200);
+}
+
+body.site-page tbody td {
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--brand-n-200);
+  vertical-align: top;
+  color: var(--brand-n-700);
+}
+
+body.site-page tbody tr:last-child td { border-bottom: none; }
+body.site-page tbody tr:hover { background: var(--brand-n-50); }
+
+/* ── Callouts ─────────────────────────────────────────────── */
+
+.note {
+  border-radius: var(--brand-radius-md);
+}
+
+.callout {
+  display: flow-root;
+  margin: 1.5rem 0;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--brand-n-200);
+  border-left: 3px solid var(--brand-link);
+  border-radius: var(--brand-radius-md);
+  background: var(--brand-n-50);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.callout > :first-child { margin-top: 0; }
+.callout > :last-child { margin-bottom: 0; }
+
+.callout--warning { border-left-color: #ec7a08; background: #fffaf0; }
+.callout--danger  { border-left-color: #c9190b; background: #faeae8; }
+.callout--success { border-left-color: #3e8635; background: #f3faf2; }
+
+.callout__title {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 700;
+  color: var(--brand-n-900);
+}

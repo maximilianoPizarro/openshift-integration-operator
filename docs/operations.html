@@ -14,47 +14,8 @@
   <script defer src="assets/site.js"></script>
 </head>
 <body class="site-page site-page--doc">
-  <header class="site-masthead" role="banner">
-    <div class="site-masthead__brand">
-      <button type="button" class="site-masthead__toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">
-        <span class="site-masthead__toggle-icon" aria-hidden="true"></span>
-      </button>
-      <a class="site-masthead__logo" href="index.html">
-        <img src="assets/logo.png" alt="" width="28" height="28">
-        <span>OpenShift Integration Operator</span>
-      </a>
-    </div>
-    <nav class="site-masthead__nav" id="site-nav" aria-label="Primary">
-      <ul class="site-masthead__nav-list">
-        <li><a class="site-masthead__nav-link" href="index.html">Home</a></li>
-        <li><a class="site-masthead__nav-link" href="try-it-now.html">Try It Now</a></li>
-        <li><a class="site-masthead__nav-link" href="quickstart.html">Quick Start</a></li>
-        <li><a class="site-masthead__nav-link" href="architecture.html">Architecture</a></li>
-        <li><a class="site-masthead__nav-link" href="ready-flows.html">Ready Flows</a></li>
-        <li class="nav-dropdown">
-          <a class="site-masthead__nav-link" href="#" onclick="event.preventDefault(); this.parentElement.classList.toggle('is-open');">Tools ▾</a>
-          <ul class="nav-dropdown-menu">
-            <li><a href="worker-selector.html">Worker Image Selector</a></li>
-            <li><a href="yaml-generator.html">CR YAML Generator</a></li>
-            <li><a href="examples-catalog.html">Examples Catalog</a></li>
-            <li><a href="security.html">Security Report</a></li>
-            <li><a href="operations.html">Operations</a></li>
-            <li><a href="troubleshooting.html">Troubleshooting</a></li>
-          </ul>
-        </li>
-        <li class="nav-dropdown">
-          <a class="site-masthead__nav-link" href="#" onclick="event.preventDefault(); this.parentElement.classList.toggle('is-open');">About ▾</a>
-          <ul class="nav-dropdown-menu">
-            <li><a href="comparison.html">Comparison</a></li>
-            <li><a href="migrating-from-camel-k.html">Migrate</a></li>
-            <li><a href="faq.html">FAQ</a></li>
-            <li><a href="changelog.html">Changelog</a></li>
-            <li><a href="contributing.html">Contribute</a></li>
-          </ul>
-        </li>
-      </ul>
-    </nav>
-  </header>
+  <div id="site-masthead"></div>
+
 
 <header class="page-header">
     <div class="container">
@@ -69,7 +30,7 @@
     </div>
   </header>
 
-  <main class="site-main site-main--compact">
+  <main id="main" class="site-main site-main--compact">
     <div class="container">
 
       <!-- Section 1: Pre-flight Checklist -->
@@ -93,6 +54,20 @@
           <li>
             <strong>Kaoto accessible</strong>
             <pre><code>oc get route kaoto -n openshift-integration -o jsonpath='{.spec.host}'</code></pre>
+          </li>
+          <li>
+            <strong>Kaoto designer is the host bridge</strong> — the stock <code>kaoto-app</code> image has no
+            <code>postMessage</code> bridge, so the designer tab opens empty
+            <pre><code>oc get deploy kaoto -n openshift-integration -o jsonpath='{.spec.template.spec.containers[0].image}'
+# expect quay.io/maximilianopizarro/kaoto-bridge:&lt;tag&gt;</code></pre>
+          </li>
+          <li>
+            <strong>Console proxy on HTTPS 8443</strong> — port 8080 here produces 502s on logs and lifecycle actions
+            <pre><code>oc get consoleplugin integration-console-plugin -o jsonpath='{.spec.proxy[0].endpoint.service.port}'</code></pre>
+          </li>
+          <li>
+            <strong>GitOps settings present and non-blank</strong>
+            <pre><code>oc get configmap integration-platform-git -n openshift-integration -o jsonpath='{.data}'</code></pre>
           </li>
           <li>
             <strong>ArgoCD namespace accessible</strong>
@@ -395,6 +370,82 @@ oc get rolebinding -n openshift-integration | grep pipeline</code></pre>
         </p>
       </section>
 
+      <section class="doc-section" id="git-settings">
+        <h2>GitOps Settings at Runtime</h2>
+        <p>
+          From v0.9.0 the operator reads its Git provider configuration from two cluster resources
+          instead of hard-coded Deployment environment variables. Both are mounted with
+          <code>envFrom</code> and marked <code>optional: true</code>, so Helm seeds them at install
+          time and operators can change them afterwards without a chart upgrade.
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Resource</th>
+              <th>Holds</th>
+              <th>Keys</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ConfigMap <code>integration-platform-git</code></td>
+              <td>Non-secret settings</td>
+              <td><code>GIT_PROVIDER</code>, <code>GIT_URL</code>, <code>GIT_ORG</code>, <code>GITEA_URL</code>, <code>GITEA_ORG</code>, <code>GITHUB_URL</code>, <code>GITLAB_URL</code></td>
+            </tr>
+            <tr>
+              <td>Secret <code>integration-git-basic-auth</code></td>
+              <td>Credentials</td>
+              <td><code>username</code>, <code>password</code>, <code>GIT_USERNAME</code>, <code>GIT_PASSWORD</code>, <code>GITEA_*</code>, <code>GITHUB_TOKEN</code>, <code>GITLAB_TOKEN</code></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>From the console</h3>
+        <p>
+          Open <strong>Integration Platform &rarr; Platform Status</strong> and edit the GitOps
+          settings card. The form writes both resources through the operator API; the stored password
+          is never sent back to the browser — only a <code>passwordConfigured</code> flag.
+        </p>
+
+        <h3>From the API</h3>
+        <pre><code>ROUTE=$(oc get route openshift-integration-operator -n openshift-integration -o jsonpath='{.spec.host}')
+
+# Read current settings
+curl -sk "https://$ROUTE/api/platform/git-settings"
+
+# Switch provider and rotate the token
+curl -sk -X PUT "https://$ROUTE/api/platform/git-settings" \
+  -H 'Content-Type: application/json' \
+  --data '{"provider":"github","url":"https://api.github.com","org":"acme","username":"ci-bot","password":"&lt;token&gt;"}'
+
+# Connectivity probe against the configured host
+curl -sk -X POST "https://$ROUTE/api/platform/git-settings/test" -H 'Content-Type: application/json' --data '{}'</code></pre>
+
+        <div class="note">
+          <strong>Never store blank values.</strong> An empty string in the ConfigMap overrides the
+          Quarkus default through <code>envFrom</code> and the operator fails to start with
+          <code>Failed to load config for gitea.url</code>. The Helm chart and the API both substitute
+          non-blank placeholders to prevent this.
+        </div>
+
+        <h3>Applying the change</h3>
+        <p>
+          A successful <code>PUT</code> annotates the operator Deployment with
+          <code>platform.io/git-settings-updated</code> so the pod restarts and Quarkus re-reads the
+          environment. If your cluster policy blocks that write, roll out manually:
+        </p>
+        <pre><code>oc rollout restart deploy/openshift-integration-operator -n openshift-integration
+oc rollout status  deploy/openshift-integration-operator -n openshift-integration</code></pre>
+
+        <div class="note">
+          <strong>Helm interaction.</strong> The chart also renders both resources. A subsequent
+          <code>helm upgrade</code> re-applies the chart values and overwrites settings changed through
+          the console, so keep <code>values.yaml</code> in sync — or manage credentials with External
+          Secrets, described below.
+        </div>
+      </section>
+
       <section class="doc-section" id="vault-eso">
         <h2>Vault &amp; External Secrets Operator</h2>
         <p>
@@ -441,8 +492,8 @@ vault kv put secret/integration-platform/gitlab token='glpat_REPLACE_ME'</code><
   --set secrets.provider=external-secrets \
   --set secrets.externalSecrets.enabled=true \
   --set secrets.externalSecrets.secretStoreRef=cluster-secret-store \
-  --set operator.image.tag=v0.8.1 \
-  --set consolePlugin.image.tag=v0.8.1 \
+  --set operator.image.tag=v0.9.0 \
+  --set consolePlugin.image.tag=v0.9.0 \
   --set git.url=https://gitea.example.com</code></pre>
 
         <h3>Step 5 — Verify</h3>
@@ -626,7 +677,7 @@ oc describe pipelinerun &lt;name&gt; -n openshift-integration</code></pre>
           <h4>7. Ephemeral resources not deleted with IntegrationFlow</h4>
           <p><strong>Cause:</strong> Missing <code>ownerReferences</code> on ephemeral resources (built-in cleanup in current releases).</p>
           <p><strong>Fix:</strong> Upgrade to the latest release from Quay via OLM bundle:</p>
-          <pre><code data-version-inject>operator-sdk run bundle quay.io/maximilianopizarro/openshift-integration-operator-bundle:v0.8.1 \
+          <pre><code data-version-inject>operator-sdk run bundle quay.io/maximilianopizarro/openshift-integration-operator-bundle:v0.9.0 \
   --namespace openshift-integration --install-mode AllNamespaces --timeout 10m</code></pre>
           <p><strong>Verify:</strong> After delete, <code>oc get deploy -l platform.io/ephemeral=true</code> returns no resources.</p>
         </div>
@@ -666,27 +717,7 @@ oc describe pipelinerun &lt;name&gt; -n openshift-integration</code></pre>
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p>Built by <a href="https://github.com/maximilianoPizarro"><strong>maximilianoPizarro</strong></a></p>
-      <nav class="site-footer__links" aria-label="Footer">
-        <a href="index.html">Home</a>
-        <a href="try-it-now.html">Try It Now</a>
-        <a href="quickstart.html">Guide</a>
-        <a href="architecture.html">Architecture</a>
-        <a href="ready-flows.html">Ready Flows</a>
-        <a href="examples-catalog.html">Examples Catalog</a>
-            <li><a href="security.html">Security Report</a></li>
-        <a href="worker-selector.html">Tools</a>
-        <a href="faq.html">FAQ</a>
-        <a href="contributing.html">Contribute</a>
-        <a href="https://github.com/maximilianoPizarro/openshift-integration-operator" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://operatorhub.io/operator/openshift-integration-operator" target="_blank" rel="noopener noreferrer">OperatorHub</a>
-        <a href="https://artifacthub.io/packages/helm/openshift-integration-operator/openshift-integration-operator" target="_blank" rel="noopener noreferrer">Artifact Hub</a>
-        <a href="https://artifacthub.io/packages/helm/openshift-integration-operator/openshift-integration-operator?tab=security-report" target="_blank" rel="noopener noreferrer">Security report</a>
-      </nav>
-      <p>Licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.</p>
-    </div>
-  </footer>
+  <div id="site-footer"></div>
+
 </body>
 </html>

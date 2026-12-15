@@ -23,47 +23,8 @@
   </style>
 </head>
 <body class="site-page site-page--doc">
-  <header class="site-masthead" role="banner">
-    <div class="site-masthead__brand">
-      <button type="button" class="site-masthead__toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">
-        <span class="site-masthead__toggle-icon" aria-hidden="true"></span>
-      </button>
-      <a class="site-masthead__logo" href="index.html">
-        <img src="assets/logo.png" alt="" width="28" height="28">
-        <span>OpenShift Integration Operator</span>
-      </a>
-    </div>
-    <nav class="site-masthead__nav" id="site-nav" aria-label="Primary">
-      <ul class="site-masthead__nav-list">
-        <li><a class="site-masthead__nav-link" href="index.html">Home</a></li>
-        <li><a class="site-masthead__nav-link" href="try-it-now.html">Try It Now</a></li>
-        <li><a class="site-masthead__nav-link" href="quickstart.html">Quick Start</a></li>
-        <li><a class="site-masthead__nav-link" href="architecture.html">Architecture</a></li>
-        <li><a class="site-masthead__nav-link" href="ready-flows.html">Ready Flows</a></li>
-        <li class="nav-dropdown">
-          <a class="site-masthead__nav-link" href="#" onclick="event.preventDefault(); this.parentElement.classList.toggle('is-open');">Tools ▾</a>
-          <ul class="nav-dropdown-menu">
-            <li><a href="worker-selector.html">Worker Image Selector</a></li>
-            <li><a href="yaml-generator.html">CR YAML Generator</a></li>
-            <li><a href="examples-catalog.html">Examples Catalog</a></li>
-            <li><a href="security.html">Security Report</a></li>
-            <li><a href="operations.html">Operations</a></li>
-            <li><a href="troubleshooting.html">Troubleshooting</a></li>
-          </ul>
-        </li>
-        <li class="nav-dropdown">
-          <a class="site-masthead__nav-link" href="#" onclick="event.preventDefault(); this.parentElement.classList.toggle('is-open');">About ▾</a>
-          <ul class="nav-dropdown-menu">
-            <li><a href="comparison.html">Comparison</a></li>
-            <li><a href="migrating-from-camel-k.html">Migrate</a></li>
-            <li><a href="faq.html">FAQ</a></li>
-            <li><a href="changelog.html">Changelog</a></li>
-            <li><a href="contributing.html">Contribute</a></li>
-          </ul>
-        </li>
-      </ul>
-    </nav>
-  </header>
+  <div id="site-masthead"></div>
+
 
   <header class="page-header">
     <div class="container">
@@ -78,9 +39,24 @@
     </div>
   </header>
 
-  <main class="site-main site-main--compact">
+  <main id="main" class="site-main site-main--compact">
     <div class="container">
       
+      <div class="faq-item">
+        <h3>Which OpenShift versions are supported?</h3>
+        <p>OpenShift 4.14 through 5.0. From v0.9.0 the dynamic console plugin is built against Console SDK <code>4.22</code> (React 18, <code>react-router</code> 7, PatternFly ~6.4), which is what OpenShift 5.0 requires. Earlier releases built against SDK 4.21 / React 17 and fail to load on 5.0 — see <a href="troubleshooting.html">Troubleshooting</a>.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Why does the Kaoto tab open empty?</h3>
+        <p>The designer must be the <strong>Kaoto host bridge</strong> image (<code>quay.io/maximilianopizarro/kaoto-bridge</code>), not upstream <code>kaoto-app</code>. Only the bridge implements the <code>postMessage</code> protocol that loads <code>spec.kaotoDesign</code> into the canvas and writes edits back to the custom resource. Check with <code>oc get deploy kaoto -o jsonpath='{.spec.template.spec.containers[0].image}'</code>.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Do I need a Helm upgrade to change the Git provider?</h3>
+        <p>No. Since v0.9.0 the provider, URL, organisation, and credentials live in ConfigMap <code>integration-platform-git</code> and Secret <code>integration-git-basic-auth</code>, editable from the Platform Status page or <code>PUT /api/platform/git-settings</code>. Note that a later <code>helm upgrade</code> re-applies chart values over those changes — see <a href="operations.html#git-settings">GitOps Settings at Runtime</a>.</p>
+      </div>
+
       <div class="faq-item">
         <h3>Does it work without OpenShift GitOps?</h3>
         <p>Yes. You can use <strong>Ephemeral Mode</strong> without any GitOps tools. For production (GitOps Mode), you need Tekton and Argo CD (OpenShift GitOps), but you can theoretically use other tools if you manage the generated repositories manually.</p>
@@ -104,27 +80,7 @@
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p>Built by <a href="https://github.com/maximilianoPizarro"><strong>maximilianoPizarro</strong></a></p>
-      <nav class="site-footer__links" aria-label="Footer">
-        <a href="index.html">Home</a>
-        <a href="try-it-now.html">Try It Now</a>
-        <a href="quickstart.html">Guide</a>
-        <a href="architecture.html">Architecture</a>
-        <a href="ready-flows.html">Ready Flows</a>
-        <a href="examples-catalog.html">Examples Catalog</a>
-            <li><a href="security.html">Security Report</a></li>
-        <a href="worker-selector.html">Tools</a>
-        <a href="faq.html">FAQ</a>
-        <a href="contributing.html">Contribute</a>
-        <a href="https://github.com/maximilianoPizarro/openshift-integration-operator" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://operatorhub.io/operator/openshift-integration-operator" target="_blank" rel="noopener noreferrer">OperatorHub</a>
-        <a href="https://artifacthub.io/packages/helm/openshift-integration-operator/openshift-integration-operator" target="_blank" rel="noopener noreferrer">Artifact Hub</a>
-        <a href="https://artifacthub.io/packages/helm/openshift-integration-operator/openshift-integration-operator?tab=security-report" target="_blank" rel="noopener noreferrer">Security report</a>
-      </nav>
-      <p>Licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.</p>
-    </div>
-  </footer>
+  <div id="site-footer"></div>
+
 </body>
 </html>
