@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { SuggestionRegistryProvider } from '@kaoto/forms';
 import { RouteVisualization } from '@kaoto/kaoto';
 
 const MSG_LOAD = 'kaoto-load-design';
@@ -65,15 +66,17 @@ export function App() {
 
   return (
     <div className="kaoto-bridge-root" data-theme-setting="dark">
-      <RouteVisualization
-        catalogUrl={catalogUrl()}
-        /* Must match catalog definition name (or leave unmatched to use findCatalog Main fallback) */
-        runtimeCatalogName="Camel Main 4.23.0"
-        testingCatalogName="citrus"
-        code={code || FALLBACK_ROUTE}
-        codeChange={onCodeChange}
-        className="kaoto-bridge-viz"
-      />
+      {/* Required by CanvasForm SuggestionRegistrar — RouteVisualization omits KaotoBridge wrappers */}
+      <SuggestionRegistryProvider>
+        <RouteVisualization
+          catalogUrl={catalogUrl()}
+          runtimeCatalogName="Camel Main 4.23.0"
+          testingCatalogName="citrus"
+          code={code || FALLBACK_ROUTE}
+          codeChange={onCodeChange}
+          className="kaoto-bridge-viz"
+        />
+      </SuggestionRegistryProvider>
     </div>
   );
 }
