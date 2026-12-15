@@ -32,7 +32,7 @@ import { resolveMinimalTemplateProperties, type TemplatePropertyConfig } from '.
 import ConfirmDeleteModal from './modals/ConfirmDeleteModal';
 import ConfirmLifecycleModal from './modals/ConfirmLifecycleModal';
 import TemplateCatalogModal, { TemplateSelection, type SuggestedConfigMap } from './modals/TemplateCatalogModal';
-import { API_BASE as K8S_FLOW_API, PROXY_BASE } from '../constants';
+import { API_BASE as K8S_FLOW_API, PLATFORM_NAMESPACE, PROXY_BASE } from '../constants';
 import { buildPodLinks } from '../utils/podLinks';
 import { useFlowNamespace } from '../hooks/useFlowNamespace';
 import { designerRoute, flowApiPath, integrationFlowUrl, integrationFlowsUrl } from '../utils/k8sUrls';
@@ -199,6 +199,8 @@ const IntegrationFlowPage: React.FC = () => {
   const [error, setError] = React.useState<string | null>(null);
   const [showCreate, setShowCreate] = React.useState(false);
   const [newName, setNewName] = React.useState('');
+  /** Target namespace for create — defaults to the project you are standing in. */
+  const [createNamespace, setCreateNamespace] = React.useState('');
   const [newEngine, setNewEngine] = React.useState<string>('CAMEL_ROUTE');
   const [creating, setCreating] = React.useState(false);
   const [deleteTarget, setDeleteTarget] = React.useState<{ namespace: string; name: string } | null>(null);
@@ -345,6 +347,12 @@ const IntegrationFlowPage: React.FC = () => {
     }
     
     setEphemeralMode(true);
+    setCreateNamespace(flowNamespace || PLATFORM_NAMESPACE);
+    setShowCreate(true);
+  };
+
+  const openCreateForm = () => {
+    setCreateNamespace(flowNamespace || PLATFORM_NAMESPACE);
     setShowCreate(true);
   };
 
@@ -366,9 +374,10 @@ const IntegrationFlowPage: React.FC = () => {
 
   const handleCreate = async () => {
     const flowName = newName.trim().toLowerCase().replace(/[^a-z0-9-]/g, '-').replace(/^-|-$/g, '');
+    const targetNs = createNamespace.trim() || flowNamespace || PLATFORM_NAMESPACE;
     if (!flowName) return;
-    if (!flowNamespace) {
-      alert('Select an OpenShift project before creating a flow.');
+    if (!targetNs) {
+      alert('Enter a target namespace before creating a flow.');
       return;
     }
     setCreating(true);
@@ -390,11 +399,11 @@ const IntegrationFlowPage: React.FC = () => {
         const secretObj = {
           apiVersion: 'v1',
           kind: 'Secret',
-          metadata: { name: finalSecretName, namespace: flowNamespace },
+          metadata: { name: finalSecretName, namespace: targetNs },
           type: 'Opaque',
           data: encodedData,
         };
-        const secResp = await k8sFetch(`${K8S_CORE}/namespaces/${flowNamespace}/secrets`, {
+        const secResp = await k8sFetch(`${K8S_CORE}/namespaces/${targetNs}/secrets`, {
           method: 'POST',
           body: JSON.stringify(secretObj),
         });
@@ -421,10 +430,10 @@ const IntegrationFlowPage: React.FC = () => {
           const cmObj = {
             apiVersion: 'v1',
             kind: 'ConfigMap',
-            metadata: { name: finalConfigMapName, namespace: flowNamespace },
+            metadata: { name: finalConfigMapName, namespace: targetNs },
             data: configMapData,
           };
-          const cmResp = await k8sFetch(`${K8S_CORE}/namespaces/${flowNamespace}/configmaps`, {
+          const cmResp = await k8sFetch(`${K8S_CORE}/namespaces/${targetNs}/configmaps`, {
             method: 'POST',
             body: JSON.stringify(cmObj),
           });
@@ -456,10 +465,10 @@ const IntegrationFlowPage: React.FC = () => {
       const newFlow = {
         apiVersion: 'platform.io/v1alpha1',
         kind: 'IntegrationFlow',
-        metadata: { name: flowName, namespace: flowNamespace },
+        metadata: { name: flowName, namespace: targetNs },
         spec,
       };
-      const resp = await k8sFetch(integrationFlowsUrl(flowNamespace), {
+      const resp = await k8sFetch(integrationFlowsUrl(targetNs), {
         method: 'POST',
         body: JSON.stringify(newFlow),
       });
@@ -469,6 +478,7 @@ const IntegrationFlowPage: React.FC = () => {
       }
       setShowCreate(false);
       setNewName('');
+      setCreateNamespace('');
       clearTemplate();
       await fetchFlows();
     } catch (e: any) {
@@ -552,9 +562,10 @@ const IntegrationFlowPage: React.FC = () => {
             onClick={() => {
               if (showCreate) {
                 setShowCreate(false);
+                setCreateNamespace('');
                 clearTemplate();
               } else {
-                setShowCreate(true);
+                openCreateForm();
               }
             }}
           >
@@ -647,6 +658,13 @@ const IntegrationFlowPage: React.FC = () => {
               aria-label="Flow name"
               style={{ width: '220px' }}
             />
+            <TextInput
+              value={createNamespace}
+              onChange={(_event, value) => setCreateNamespace(value)}
+              placeholder="namespace"
+              aria-label="Target namespace"
+              style={{ width: '200px' }}
+            />
             <FormSelect
               value={newEngine}
               onChange={(_event, value) => setNewEngine(value)}
@@ -657,12 +675,20 @@ const IntegrationFlowPage: React.FC = () => {
                 <FormSelectOption key={t.value} value={t.value} label={t.label} />
               ))}
             </FormSelect>
-            <Button variant="primary" onClick={handleCreate} isDisabled={creating}>
+            <Button
+              variant="primary"
+              onClick={handleCreate}
+              isDisabled={creating || !createNamespace.trim()}
+            >
               {creating ? 'Creating...' : 'Create'}
             </Button>
             <Button variant="secondary" onClick={() => setShowTemplateModal(true)}>
               Use Template...
             </Button>
+          </div>
+          <div style={{ marginTop: '6px', fontSize: '11px', color: 'var(--pf-global--Color--200, #6a6e73)' }}>
+            Namespace defaults to the project you have selected
+            {flowNamespace ? ` (${flowNamespace})` : ` (fallback: ${PLATFORM_NAMESPACE})`}.
           </div>
           {templateDesign && (
             <div style={{ marginTop: '12px' }}>
@@ -697,7 +723,7 @@ const IntegrationFlowPage: React.FC = () => {
               onTtlChange={setTtlSeconds}
             />
             <EphemeralPropertiesEditor
-              flowNamespace={flowNamespace}
+              flowNamespace={createNamespace.trim() || flowNamespace || PLATFORM_NAMESPACE}
               enabled={ephemeralMode}
               properties={ephemeralProperties}
               onPropertiesChange={setEphemeralProperties}
