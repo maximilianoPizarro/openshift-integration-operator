@@ -1370,6 +1370,33 @@ pre:hover .copy-btn {
 .sec-pill--high { background: #ffe8cc; color: #8a4200; }
 .sec-pill--medium { background: #fff3cd; color: #795600; }
 .sec-pill--low { background: #e9f5e9; color: #1e4f1e; }
+/* Trivy also emits UNKNOWN; without this the pill rendered unstyled. */
+.sec-pill--unknown { background: var(--brand-n-100, #f0f0f0); color: var(--brand-n-700, #4d4d4d); }
+
+/* Release-to-release comparison */
+.sec-diff-source {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  color: var(--brand-n-600, #6a6e73);
+}
+
+.sec-cve-cell {
+  line-height: 1.9;
+  min-width: 13rem;
+  border-left: 3px solid transparent;
+}
+
+/* Green for removed risk, red for added, amber for carried over. */
+.sec-cve-cell--fixed { border-left-color: #3e8635; }
+.sec-cve-cell--introduced { border-left-color: #c9190b; }
+.sec-cve-cell--remaining { border-left-color: #f0ab00; }
+
+.sec-more {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--brand-n-600, #6a6e73);
+  white-space: nowrap;
+}
 
 .table-scroll {
   overflow-x: auto;

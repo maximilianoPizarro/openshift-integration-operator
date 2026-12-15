@@ -75,38 +75,61 @@
     return '<td class="sec-sev sec-sev--' + severity.toLowerCase() + '" data-severity="' + severity + '">' + count + '</td>';
   }
 
+  /**
+   * Artifact Hub answers 200 with an empty body when a package has no security
+   * report yet, and with a literal `null` when a scan ran and found nothing.
+   * Response.json() throws on both, so parse from text and treat either as
+   * "no data" rather than as a failure.
+   */
   function fetchJson(url) {
-    return fetch(url).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
+    return fetch(url)
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      })
+      .then(function (text) {
+        var trimmed = (text || '').trim();
+        if (!trimmed) return null;
+        return JSON.parse(trimmed);
+      });
+  }
+
+  /**
+   * Called without a version, this endpoint returns the latest release along
+   * with package_id and available_versions, so one request covers everything
+   * the page needs.
+   *
+   * This used to read the chart version out of the sibling index.yaml via
+   * fetchJson, but that file is YAML — parsing it as JSON failed on its first
+   * token and took the whole page down with
+   * "Unexpected token 'a', \"apiVersion\"... is not valid JSON".
+   */
+  function loadPackage(version) {
+    return fetchJson(version ? AH_PACKAGE_API + '/' + version : AH_PACKAGE_API).then(function (pkg) {
+      if (!pkg || !pkg.package_id || !pkg.version) {
+        throw new Error('Package not found on Artifact Hub');
+      }
+      return pkg;
     });
   }
 
-  function resolveLatestVersion() {
-    return fetchJson('index.yaml').then(function (index) {
-      var entries = index.entries && index.entries['openshift-integration-operator'];
-      if (!entries || !entries.length) throw new Error('No chart versions in index.yaml');
-      return entries[0].version;
-    });
-  }
-
-  function loadReport(version) {
-    return fetchJson(AH_PACKAGE_API + '/' + version).then(function (pkg) {
-      var packageId = pkg.package_id;
-      if (!packageId) throw new Error('Package not found on Artifact Hub');
-      return fetchJson(
-        'https://artifacthub.io/api/v1/packages/' + packageId + '/' + version + '/security-report'
-      ).then(function (report) {
+  function loadReport(pkg) {
+    return fetchJson(
+      'https://artifacthub.io/api/v1/packages/' + pkg.package_id + '/' + pkg.version + '/security-report'
+    )
+      // A missing report is a normal state, not a page failure: the table below
+      // still renders every expected image as awaiting its scan.
+      .catch(function () { return null; })
+      .then(function (report) {
         return {
-          version: version,
-          packageId: packageId,
+          version: pkg.version,
+          packageId: pkg.package_id,
           summary: pkg.security_report_summary || null,
           scannedAt: pkg.security_report_created_at || null,
           report: report || {},
           listedImages: pkg.containers_images || [],
         };
       });
-    });
   }
 
   function findReportForImage(reportByImage, repo, tag) {
@@ -233,6 +256,237 @@
     tablesEl.innerHTML = html;
   }
 
+  /* ------------------------------------------------------------------ *
+   * Release-to-release comparison
+   * ------------------------------------------------------------------ */
+
+  /** Flatten a Trivy report into [{id, severity, pkg, installed, fixed}]. */
+  function flattenTrivy(trivyReport) {
+    var out = [];
+    if (!trivyReport || !trivyReport.Results) return out;
+    trivyReport.Results.forEach(function (result) {
+      (result.Vulnerabilities || []).forEach(function (v) {
+        if (!v.VulnerabilityID) return;
+        out.push({
+          id: v.VulnerabilityID,
+          severity: String(v.Severity || 'UNKNOWN').toUpperCase(),
+          pkg: v.PkgName || '',
+          installed: v.InstalledVersion || '',
+          fixed: v.FixedVersion || '',
+        });
+      });
+    });
+    return out;
+  }
+
+  /**
+   * Normalise a version's scan into { imageName: [vuln, ...] }.
+   *
+   * Two sources, in order of preference:
+   *  1. security-scans/<version>.json, produced by the security-scan workflow
+   *     and committed under docs/. Artifact Hub only keeps a report for recent
+   *     versions and does not currently publish one for this chart at all, so
+   *     without our own scans there is nothing to compare.
+   *  2. The Artifact Hub security report, keyed by full image reference.
+   */
+  function loadScan(version) {
+    return fetchJson('security-scans/' + version + '.json')
+      .then(function (local) {
+        if (local && local.images) {
+          return { version: version, source: 'repository scan', images: local.images, scannedAt: local.scannedAt || null };
+        }
+        throw new Error('no local scan');
+      })
+      .catch(function () {
+        return loadPackage(version)
+          .then(loadReport)
+          .then(function (data) {
+            var tag = 'v' + version;
+            var images = {};
+            IMAGE_CATALOG.forEach(function (section) {
+              section.images.forEach(function (img) {
+                var trivy = findReportForImage(data.report || {}, img.repo, tag);
+                if (trivy) images[img.name] = flattenTrivy(trivy);
+              });
+            });
+            return { version: version, source: 'Artifact Hub', images: images, scannedAt: data.scannedAt };
+          });
+      });
+  }
+
+  /**
+   * Key on CVE *and* package, not the CVE alone: the same CVE can affect two
+   * packages in one image, and fixing it in one of them does not resolve it.
+   * Keying on the id alone would report it as fixed while it is still open.
+   */
+  function indexById(list) {
+    var map = {};
+    (list || []).forEach(function (v) { map[v.id + '|' + (v.pkg || '')] = v; });
+    return map;
+  }
+
+  /** Collapse to one entry per CVE for display, keeping the worst severity. */
+  function dedupeForDisplay(list) {
+    var seen = {};
+    list.forEach(function (v) {
+      var prev = seen[v.id];
+      if (!prev || SEVERITY_ORDER.indexOf(v.severity) < SEVERITY_ORDER.indexOf(prev.severity)) {
+        seen[v.id] = v;
+      }
+    });
+    return Object.keys(seen).map(function (k) { return seen[k]; });
+  }
+
+  var SEVERITY_ORDER = ['CRITICAL', 'HIGH', 'MEDIUM', 'LOW', 'UNKNOWN'];
+
+  function diffScans(base, target) {
+    var names = {};
+    Object.keys(base.images || {}).forEach(function (n) { names[n] = true; });
+    Object.keys(target.images || {}).forEach(function (n) { names[n] = true; });
+
+    var perImage = [];
+    var totals = { fixed: emptyCounts(), introduced: emptyCounts(), remaining: emptyCounts() };
+
+    Object.keys(names).sort().forEach(function (name) {
+      var b = indexById(base.images[name]);
+      var t = indexById(target.images[name]);
+      var fixed = [], introduced = [], remaining = [];
+
+      Object.keys(b).forEach(function (id) {
+        if (t[id]) remaining.push(b[id]);
+        else fixed.push(b[id]);
+      });
+      Object.keys(t).forEach(function (id) {
+        if (!b[id]) introduced.push(t[id]);
+      });
+
+      [['fixed', fixed], ['introduced', introduced], ['remaining', remaining]].forEach(function (pair) {
+        pair[1].forEach(function (v) {
+          var s = totals[pair[0]][v.severity] !== undefined ? v.severity : 'UNKNOWN';
+          totals[pair[0]][s]++;
+        });
+      });
+
+      // Only images that actually have something to report.
+      if (fixed.length || introduced.length || remaining.length) {
+        perImage.push({ name: name, fixed: fixed, introduced: introduced, remaining: remaining });
+      }
+    });
+
+    return { perImage: perImage, totals: totals };
+  }
+
+  function sevRank(v) {
+    var i = SEVERITY_ORDER.indexOf(v.severity);
+    return i < 0 ? SEVERITY_ORDER.length : i;
+  }
+
+  function renderCveList(rawList, kind) {
+    var list = dedupeForDisplay(rawList);
+    if (!list.length) return '<td class="sec-sev sec-sev--empty">—</td>';
+    var sorted = list.slice().sort(function (a, b) { return sevRank(a) - sevRank(b); });
+    var shown = sorted.slice(0, 6).map(function (v) {
+      return '<span class="sec-pill sec-pill--' + v.severity.toLowerCase() + '" title="' +
+        v.pkg + ' ' + v.installed + (v.fixed ? ' → ' + v.fixed : '') + '">' + v.id + '</span>';
+    }).join(' ');
+    var more = sorted.length > 6 ? ' <span class="sec-more">+' + (sorted.length - 6) + ' more</span>' : '';
+    return '<td class="sec-cve-cell sec-cve-cell--' + kind + '">' + shown + more + '</td>';
+  }
+
+  function renderDiff(base, target) {
+    var summaryEl = document.getElementById('sec-diff-summary');
+    var tablesEl = document.getElementById('sec-diff-tables');
+    var statusEl = document.getElementById('sec-diff-status');
+
+    var result = diffScans(base, target);
+
+    if (!result.perImage.length) {
+      if (summaryEl) summaryEl.innerHTML = '';
+      if (tablesEl) tablesEl.innerHTML = '';
+      if (statusEl) {
+        statusEl.hidden = false;
+        statusEl.className = 'pf-v5-c-alert pf-m-info sec-alert';
+        statusEl.innerHTML =
+          '<div class="pf-v5-c-alert__title">No scan data to compare for ' + base.version +
+          ' → ' + target.version + '. Neither version has a published vulnerability report yet, so there is ' +
+          'nothing to diff. The <code>security-scan</code> workflow writes one per release under ' +
+          '<code>docs/security-scans/</code>.</div>';
+      }
+      return;
+    }
+
+    if (statusEl) statusEl.hidden = true;
+
+    if (summaryEl) {
+      summaryEl.innerHTML =
+        renderSummaryBar('Fixed in ' + target.version, result.totals.fixed) +
+        renderSummaryBar('Introduced in ' + target.version, result.totals.introduced) +
+        renderSummaryBar('Still open', result.totals.remaining);
+    }
+
+    if (!tablesEl) return;
+
+    var html =
+      '<p class="sec-diff-source">Base <strong>' + base.version + '</strong> (' + base.source + ') · ' +
+      'Target <strong>' + target.version + '</strong> (' + target.source + ')</p>' +
+      '<div class="table-scroll"><table class="sec-table"><thead><tr>' +
+        '<th>Image</th><th>Fixed</th><th>Introduced</th><th>Still open</th>' +
+      '</tr></thead><tbody>';
+
+    result.perImage.forEach(function (row) {
+      html +=
+        '<tr>' +
+          '<td><code class="sec-image-ref">' + row.name + '</code></td>' +
+          renderCveList(row.fixed, 'fixed') +
+          renderCveList(row.introduced, 'introduced') +
+          renderCveList(row.remaining, 'remaining') +
+        '</tr>';
+    });
+
+    tablesEl.innerHTML = html + '</tbody></table></div>';
+  }
+
+  function initDiff(versions, latest) {
+    var baseSel = document.getElementById('sec-diff-base');
+    var targetSel = document.getElementById('sec-diff-target');
+    var runBtn = document.getElementById('sec-diff-run');
+    var statusEl = document.getElementById('sec-diff-status');
+    if (!baseSel || !targetSel || !runBtn) return;
+
+    var opts = versions.map(function (v) {
+      return '<option value="' + v + '">' + v + '</option>';
+    }).join('');
+    baseSel.innerHTML = opts;
+    targetSel.innerHTML = opts;
+    // Default to "previous release → latest", the comparison people want.
+    targetSel.value = latest;
+    baseSel.value = versions.length > 1 ? versions[versions.indexOf(latest) + 1] || versions[1] : latest;
+
+    function run() {
+      if (statusEl) {
+        statusEl.hidden = false;
+        statusEl.className = 'sec-loading';
+        statusEl.textContent = 'Comparing ' + baseSel.value + ' → ' + targetSel.value + '…';
+      }
+      document.getElementById('sec-diff-summary').innerHTML = '';
+      document.getElementById('sec-diff-tables').innerHTML = '';
+
+      Promise.all([loadScan(baseSel.value), loadScan(targetSel.value)])
+        .then(function (pair) { renderDiff(pair[0], pair[1]); })
+        .catch(function (err) {
+          if (statusEl) {
+            statusEl.hidden = false;
+            statusEl.className = 'pf-v5-c-alert pf-m-warning sec-alert';
+            statusEl.innerHTML = '<div class="pf-v5-c-alert__title">Could not compare versions (' +
+              err.message + ').</div>';
+          }
+        });
+    }
+
+    runBtn.addEventListener('click', run);
+    run();
+  }
+
   function showError(message) {
     var statusEl = document.getElementById('sec-status');
     if (statusEl) {
@@ -258,14 +512,10 @@
       document.getElementById('sec-summary').innerHTML = '';
       document.getElementById('sec-tables').innerHTML = '';
 
-      var versionPromise = selectedVersion
-        ? Promise.resolve(selectedVersion)
-        : resolveLatestVersion();
-
-      versionPromise
-        .then(function (version) {
-          if (versionSelect && !selectedVersion) versionSelect.value = version;
-          return loadReport(version);
+      loadPackage(selectedVersion || null)
+        .then(function (pkg) {
+          if (versionSelect && !selectedVersion) versionSelect.value = pkg.version;
+          return loadReport(pkg);
         })
         .then(renderPage)
         .catch(function (err) {
@@ -277,23 +527,32 @@
         });
     }
 
-    resolveLatestVersion()
-      .then(function (latest) {
-        if (!versionSelect) return refresh(latest);
-        return fetchJson(AH_PACKAGE_API + '/' + latest).then(function (pkg) {
-          var versions = (pkg.available_versions || []).map(function (v) { return v.version; });
-          if (versions.indexOf(latest) < 0) versions.unshift(latest);
-          versionSelect.innerHTML = versions.slice(0, 8).map(function (v) {
+    loadPackage(null)
+      .then(function (pkg) {
+        var versions = (pkg.available_versions || []).map(function (v) { return v.version; });
+        if (versions.indexOf(pkg.version) < 0) versions.unshift(pkg.version);
+        versions = versions.slice(0, 8);
+
+        if (versionSelect) {
+          versionSelect.innerHTML = versions.map(function (v) {
             return '<option value="' + v + '">' + v + '</option>';
           }).join('');
-          versionSelect.value = latest;
+          versionSelect.value = pkg.version;
           versionSelect.addEventListener('change', function () {
             refresh(versionSelect.value);
           });
-          refresh(latest);
-        });
+        }
+
+        initDiff(versions, pkg.version);
+        return loadReport(pkg).then(renderPage);
       })
-      .catch(function () { refresh(); });
+      .catch(function (err) {
+        showError(
+          'Could not load the security report (' + err.message + '). ' +
+          'New chart versions can take up to an hour to appear on Artifact Hub. ' +
+          'View the <a href="' + AH_PACKAGE_WEB + '?tab=security-report">Artifact Hub security tab</a> directly.'
+        );
+      });
 
     if (refreshBtn) {
       refreshBtn.addEventListener('click', function () {

@@ -1,0 +1,105 @@
+name: Security scan
+
+# Produces docs/security-scans/<version>.json, which the security page diffs to
+# show which CVEs a release fixed.
+#
+# Artifact Hub is the page's other source, but it only retains reports for
+# recent versions and currently publishes none for this chart, so these files
+# are what actually makes the release-to-release comparison work.
+#
+# Run it for a past release too, so there is a baseline to compare against:
+#   gh workflow run security-scan.yml -f version=0.8.0
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Chart version to scan, without the leading v (e.g. 0.9.0)'
+        required: true
+        type: string
+      commit:
+        description: 'Commit the result to main'
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: security-scan-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Resolve version
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            VERSION="${{ github.event.inputs.version }}"
+          else
+            TAG="${GITHUB_REF#refs/tags/}"
+            VERSION="${TAG#v}"
+          fi
+          echo "SCAN_VERSION=${VERSION}" >> "$GITHUB_ENV"
+          echo "Scanning chart version ${VERSION}"
+
+      - name: Install Trivy
+        run: |
+          TRIVY_VERSION="0.58.1"
+          curl -fsSL "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz" -o /tmp/trivy.tgz
+          tar -xzf /tmp/trivy.tgz -C /tmp trivy
+          sudo mv /tmp/trivy /usr/local/bin/trivy
+          trivy --version
+
+      - name: Warm the Trivy vulnerability database
+        # Download it once up front rather than racing it on the first image.
+        run: trivy image --download-db-only
+
+      - name: Generate scan report
+        run: bash scripts/generate-security-scan.sh "${SCAN_VERSION}"
+
+      - name: Show summary
+        run: |
+          FILE="docs/security-scans/${SCAN_VERSION}.json"
+          echo "### Security scan ${SCAN_VERSION}" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          jq -r '
+            "images scanned: \(.images | length)",
+            "total findings: \([.images[][]] | length)",
+            ([.images[][] | .severity] | group_by(.) | map("\(.[0]): \(length)") | join("  "))
+          ' "$FILE" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload report as an artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-scan-${{ env.SCAN_VERSION }}
+          path: docs/security-scans/${{ env.SCAN_VERSION }}.json
+
+      - name: Commit the report
+        if: github.event_name == 'push' || github.event.inputs.commit == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add "docs/security-scans/${SCAN_VERSION}.json"
+          git diff --staged --quiet && { echo "No change"; exit 0; }
+          git commit -m "chore: security scan for ${SCAN_VERSION} [skip ci]"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main
+            git push origin HEAD:main && exit 0
+            echo "Push rejected (attempt ${attempt}/5), retrying..."
+            sleep $((attempt * 3))
+          done
+          echo "Failed to push after 5 attempts"
+          exit 1
