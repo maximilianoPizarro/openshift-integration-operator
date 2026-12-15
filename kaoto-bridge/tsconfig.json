@@ -8,7 +8,11 @@
     "strict": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "isolatedModules": true
+    "isolatedModules": true,
+    "baseUrl": ".",
+    "paths": {
+      "@kaoto/kaoto/lib/*": ["node_modules/@kaoto/kaoto/lib/*"]
+    }
   },
   "include": ["src"]
 }

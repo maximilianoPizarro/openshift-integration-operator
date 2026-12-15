@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { SuggestionRegistryProvider } from '@kaoto/forms';
-import { RouteVisualization } from '@kaoto/kaoto';
+import { InteractiveRouteVisualization } from './InteractiveRouteVisualization';
 
 const MSG_LOAD = 'kaoto-load-design';
 const MSG_REQUEST_SAVE = 'kaoto-request-save';
@@ -68,7 +68,7 @@ export function App() {
     <div className="kaoto-bridge-root" data-theme-setting="dark">
       {/* Required by CanvasForm SuggestionRegistrar — RouteVisualization omits KaotoBridge wrappers */}
       <SuggestionRegistryProvider>
-        <RouteVisualization
+        <InteractiveRouteVisualization
           catalogUrl={catalogUrl()}
           runtimeCatalogName="Camel Main 4.23.0"
           testingCatalogName="citrus"
