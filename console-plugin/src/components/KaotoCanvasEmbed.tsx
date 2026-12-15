@@ -1,48 +1,169 @@
 import * as React from 'react';
+import { Button } from '@patternfly/react-core';
 
-interface KaotoCanvasEmbedProps {
+export interface KaotoCanvasEmbedProps {
   flowName: string;
-  kaotoUrl?: string;
+  design: string;
+  kaotoUrl: string;
+  onDesignChange: (design: string) => void;
+  zoom?: number;
+  height?: string | number;
 }
 
+const MSG_LOAD = 'kaoto-load-design';
+const MSG_REQUEST_SAVE = 'kaoto-request-save';
+const MSG_UPDATE = 'kaoto-design-update';
+const MSG_READY = 'kaoto-bridge-ready';
+
 /**
- * Embeds the Kaoto visual designer via iframe.
- * The Kaoto instance is deployed separately via kaoto-operator.
- * Communication with the parent frame uses postMessage API
- * for passing route/workflow definitions back and forth.
+ * Embeds the Kaoto bridge (or full Kaoto app) via iframe and syncs YAML with postMessage.
+ * Bridge protocol: kaoto-bridge-ready, kaoto-load-design, kaoto-request-save, kaoto-design-update.
  */
 const KaotoCanvasEmbed: React.FC<KaotoCanvasEmbedProps> = ({
   flowName,
-  kaotoUrl = '/kaoto',
+  design,
+  kaotoUrl,
+  onDesignChange,
+  zoom = 1,
+  height = '100%',
 }) => {
   const iframeRef = React.useRef<HTMLIFrameElement>(null);
+  const [bridgeReady, setBridgeReady] = React.useState(false);
+  const [lastApplied, setLastApplied] = React.useState('');
+  const [status, setStatus] = React.useState<string | null>(null);
+  const designRef = React.useRef(design);
+  designRef.current = design;
+
+  const postToBridge = React.useCallback((data: Record<string, unknown>) => {
+    const win = iframeRef.current?.contentWindow;
+    if (!win) return;
+    win.postMessage(data, '*');
+  }, []);
+
+  const pushDesign = React.useCallback(() => {
+    const yaml = designRef.current || '';
+    postToBridge({ type: MSG_LOAD, design: yaml, flowName });
+    setLastApplied(yaml);
+    setStatus(yaml ? 'Route loaded into Kaoto' : 'Sent empty design (Kaoto shows default timer)');
+  }, [flowName, postToBridge]);
 
   React.useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
-      if (event.data?.type === 'kaoto-design-update') {
-        console.log('Received design update from Kaoto:', event.data.design);
-        // TODO: PATCH the IntegrationFlow CR with the updated kaotoDesign
+      const data = event.data;
+      if (!data || typeof data !== 'object') return;
+      if (data.type === MSG_READY) {
+        setBridgeReady(true);
+        setStatus('Kaoto bridge ready');
+        // Load current CR design as soon as the bridge is up
+        postToBridge({ type: MSG_LOAD, design: designRef.current || '', flowName });
+        setLastApplied(designRef.current || '');
+        return;
+      }
+      if (data.type === MSG_UPDATE && typeof data.design === 'string') {
+        if (data.live) {
+          onDesignChange(data.design);
+          return;
+        }
+        onDesignChange(data.design);
+        setStatus('Design applied from Kaoto');
       }
     };
-
     window.addEventListener('message', handleMessage);
     return () => window.removeEventListener('message', handleMessage);
-  }, [flowName]);
+  }, [flowName, onDesignChange, postToBridge]);
 
-  const fullUrl = `${kaotoUrl}?flow=${encodeURIComponent(flowName)}`;
+  // When parent design changes externally (e.g. YAML tab / template) and differs from last push
+  React.useEffect(() => {
+    if (!bridgeReady) return;
+    if (design === lastApplied) return;
+    // Debounce: only auto-push if bridge idle and design came from outside live edits
+    const t = window.setTimeout(() => {
+      if (design !== lastApplied) {
+        postToBridge({ type: MSG_LOAD, design: design || '', flowName });
+        setLastApplied(design || '');
+      }
+    }, 400);
+    return () => window.clearTimeout(t);
+  }, [design, lastApplied, bridgeReady, flowName, postToBridge]);
+
+  const requestSave = () => {
+    postToBridge({ type: MSG_REQUEST_SAVE, flowName, requestId: String(Date.now()) });
+    setStatus('Requested latest design from Kaoto…');
+  };
+
+  const iframeSrc = React.useMemo(() => {
+    try {
+      const url = new URL(kaotoUrl, window.location.origin);
+      url.searchParams.set('flow', flowName);
+      return url.toString();
+    } catch {
+      const sep = kaotoUrl.includes('?') ? '&' : '?';
+      return `${kaotoUrl}${sep}flow=${encodeURIComponent(flowName)}`;
+    }
+  }, [kaotoUrl, flowName]);
 
   return (
-    <iframe
-      ref={iframeRef}
-      src={fullUrl}
-      title={`Kaoto Designer - ${flowName}`}
-      style={{
-        width: '100%',
-        height: '100%',
-        border: 'none',
-      }}
-      sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-    />
+    <div style={{ display: 'flex', flexDirection: 'column', height, minHeight: 0, flex: 1 }}>
+      <div
+        style={{
+          padding: '6px 10px',
+          display: 'flex',
+          gap: '8px',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          borderBottom: '1px solid var(--integration-border)',
+          backgroundColor: 'var(--integration-bg-dark)',
+        }}
+      >
+        <span style={{ fontSize: '12px', color: 'var(--pf-global--Color--200, #6a6e73)' }}>
+          Kaoto Designer — <strong>{flowName}</strong>
+          {bridgeReady ? ' · bridge connected' : ' · connecting…'}
+        </span>
+        <Button variant="secondary" onClick={pushDesign} style={{ fontSize: '11px' }}>
+          Reload route into Kaoto
+        </Button>
+        <Button variant="primary" onClick={requestSave} style={{ fontSize: '11px' }}>
+          Apply from Kaoto
+        </Button>
+        <Button
+          variant="link"
+          component="a"
+          href={kaotoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ fontSize: '12px', marginLeft: 'auto' }}
+        >
+          Open in new tab ↗
+        </Button>
+      </div>
+      {status && (
+        <div style={{ fontSize: '11px', padding: '4px 10px', color: 'var(--pf-global--Color--200, #6a6e73)' }}>
+          {status}
+        </div>
+      )}
+      <iframe
+        ref={iframeRef}
+        src={iframeSrc}
+        title={`Kaoto Designer - ${flowName}`}
+        style={{
+          flex: 1,
+          border: 'none',
+          minWidth: 0,
+          minHeight: 0,
+          transform: `scale(${zoom})`,
+          transformOrigin: 'top left',
+          width: `${100 / zoom}%`,
+          height: `${100 / zoom}%`,
+        }}
+        sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"
+        onLoad={() => {
+          // Fallback for non-bridge Kaoto: still try a load after iframe paints
+          window.setTimeout(() => {
+            postToBridge({ type: MSG_LOAD, design: designRef.current || '', flowName });
+          }, 800);
+        }}
+      />
+    </div>
   );
 };
 

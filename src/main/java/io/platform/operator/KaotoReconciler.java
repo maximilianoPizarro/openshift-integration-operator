@@ -86,12 +86,12 @@ public class KaotoReconciler {
                                 .withImage(image())
                                 .addNewPort().withContainerPort(8080).withProtocol("TCP").endPort()
                                 .withNewReadinessProbe()
-                                    .withNewHttpGet().withPath("/").withPort(new IntOrString(8080)).endHttpGet()
+                                    .withNewHttpGet().withPath("/health").withPort(new IntOrString(8080)).endHttpGet()
                                     .withInitialDelaySeconds(5)
                                     .withPeriodSeconds(10)
                                 .endReadinessProbe()
                                 .withNewLivenessProbe()
-                                    .withNewHttpGet().withPath("/").withPort(new IntOrString(8080)).endHttpGet()
+                                    .withNewHttpGet().withPath("/health").withPort(new IntOrString(8080)).endHttpGet()
                                     .withInitialDelaySeconds(10)
                                     .withPeriodSeconds(30)
                                 .endLivenessProbe()
@@ -199,7 +199,9 @@ public class KaotoReconciler {
     private static String image() {
         return ConfigProvider.getConfig()
                 .getOptionalValue("kaoto.image", String.class)
-                .orElse("quay.io/kaotoio/kaoto-app:main");
+                // Host-bridge image: embeds RouteVisualization + postMessage protocol for CR sync.
+                // Override with quay.io/kaotoio/kaoto-app:main for the full standalone Kaoto UI.
+                .orElse("quay.io/maximilianopizarro/kaoto-bridge:latest");
     }
 
     private static int replicas() {

@@ -358,9 +358,16 @@ const PlatformStatusPage: React.FC = () => {
       </div>
 
       {!loading && gitOpsCount === 0 && (
-        <Alert variant="info" isInline title="GitOps services hidden" style={{ marginBottom: '16px' }}>
+        <Alert variant="info" isInline title="GitOps services hidden" style={{ marginBottom: '16px' }}
+          actionLinks={
+            <Button variant="link" isInline component="a" href="/integration-gitops-settings">
+              Configure GitOps Settings
+            </Button>
+          }
+        >
           Gitea, ArgoCD and Tekton checks are shown only when at least one Integration Flow uses GitOps mode.
-          Quick Try (ephemeral) flows do not require them.
+          Quick Try (ephemeral) flows do not require them. Set provider URL and credentials under GitOps Settings
+          when you are ready to promote flows.
         </Alert>
       )}
 

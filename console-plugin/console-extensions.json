@@ -34,6 +34,15 @@
     }
   },
   {
+    "type": "console.navigation/href",
+    "properties": {
+      "id": "gitops-settings",
+      "name": "GitOps Settings",
+      "href": "/integration-gitops-settings",
+      "section": "integration-platform"
+    }
+  },
+  {
     "type": "console.page/route",
     "properties": {
       "exact": true,
@@ -80,6 +89,16 @@
       "path": "/integration-status",
       "component": {
         "$codeRef": "platformStatusPage.default"
+      }
+    }
+  },
+  {
+    "type": "console.page/route",
+    "properties": {
+      "exact": true,
+      "path": "/integration-gitops-settings",
+      "component": {
+        "$codeRef": "gitOpsSettingsPage.default"
       }
     }
   }

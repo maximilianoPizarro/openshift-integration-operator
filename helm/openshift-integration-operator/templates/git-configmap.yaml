@@ -1,0 +1,21 @@
+{{- $provider := .Values.git.provider | default "auto" }}
+{{- $url := .Values.git.url | default .Values.gitea.url | default "" }}
+{{- $org := .Values.git.org | default .Values.gitea.org | default "" }}
+{{- $githubUrl := .Values.github.url | default "https://api.github.com" }}
+{{- $gitlabUrl := .Values.gitlab.url | default "https://gitlab.com" }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: integration-platform-git
+  namespace: {{ .Values.namespace }}
+  labels:
+    {{- include "operator.labels" . | nindent 4 }}
+    platform.io/component: gitops
+data:
+  GIT_PROVIDER: {{ $provider | quote }}
+  GIT_URL: {{ $url | quote }}
+  GIT_ORG: {{ $org | quote }}
+  GITEA_URL: {{ $url | quote }}
+  GITEA_ORG: {{ $org | quote }}
+  GITHUB_URL: {{ $githubUrl | quote }}
+  GITLAB_URL: {{ $gitlabUrl | quote }}

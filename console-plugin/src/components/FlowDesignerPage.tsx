@@ -33,6 +33,7 @@ import ExtendTtlModal from './ephemeral/ExtendTtlModal';
 import PromoteToGitOpsModal from './ephemeral/PromoteToGitOpsModal';
 import FlowLogsTab from './FlowLogsTab';
 import ConfirmLifecycleModal from './modals/ConfirmLifecycleModal';
+import KaotoCanvasEmbed from './KaotoCanvasEmbed';
 import { API_BASE, PLATFORM_NAMESPACE, PROXY_BASE } from '../constants';
 import { buildPodLinks } from '../utils/podLinks';
 import { flowApiPath, integrationFlowUrl, consoleFlowUrl } from '../utils/k8sUrls';
@@ -615,30 +616,16 @@ const FlowDesignerPage: React.FC = () => {
             {!isSonataFlow && (
               <Tab eventKey="kaoto" title={<TabTitleText>Kaoto Designer</TabTitleText>}>
                 <div style={{ display: 'flex', flexDirection: 'column', height: tabFillHeight }} data-integration-tab-fill>
-                  <div style={{ padding: '6px 10px', display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap', borderBottom: '1px solid var(--integration-border)', backgroundColor: 'var(--integration-bg-dark)' }}>
-                    <span style={{ fontSize: '12px', color: 'var(--pf-global--Color--200, #6a6e73)' }}>
-                      Kaoto Designer &mdash; <strong>{flowName}</strong>
-                    </span>
-                    <Button variant="secondary" onClick={copyDesignToClipboard} style={{ fontSize: '11px', marginLeft: '8px' }}>
-                      {copiedDesign ? '\u2713 Copied!' : '\u2398 Copy YAML to Clipboard'}
-                    </Button>
-                    <span style={{ fontSize: '11px', color: 'var(--pf-global--Color--200, #6a6e73)', fontStyle: 'italic' }}>
-                      Paste into Kaoto Source tab to sync
-                    </span>
-                    {compactLayout && (
-                      <span style={{ fontSize: '11px', color: 'var(--pf-global--Color--200, #6a6e73)' }}>
-                        Compact layout active
-                      </span>
-                    )}
-                    <Button variant="link" component="a" href={kaotoUrl} target="_blank" rel="noopener noreferrer" style={{ fontSize: '12px', marginLeft: 'auto' }}>
-                      Open in new tab &#x2197;
-                    </Button>
-                  </div>
                   {renderZoomToolbar()}
                   <div className="integration-kaoto-canvas" style={{ flex: 1, display: 'flex', minHeight: 0, minWidth: 0 }}>
-                    <iframe src={kaotoUrl}
-                      style={{ flex: 1, border: 'none', minWidth: 0, transform: `scale(${zoom})`, transformOrigin: 'top left', width: `${100 / zoom}%`, height: `${100 / zoom}%` }}
-                      title="Kaoto Designer" sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-modals" />
+                    <KaotoCanvasEmbed
+                      flowName={flowName}
+                      design={design}
+                      kaotoUrl={kaotoUrl}
+                      onDesignChange={setDesign}
+                      zoom={zoom}
+                      height="100%"
+                    />
                     {showKaotoPreview && (
                     <div className="integration-kaoto-preview" style={{ width: '280px', borderLeft: '1px solid var(--integration-border)', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--integration-bg-dark)' }}>
                       <div style={{ padding: '6px 10px', borderBottom: '1px solid var(--integration-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>

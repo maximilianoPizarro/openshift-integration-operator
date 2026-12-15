@@ -16,7 +16,8 @@
       "integrationFlowPage": "./src/components/IntegrationFlowPage",
       "flowDesignerPage": "./src/components/FlowDesignerPage",
       "platformStatusPage": "./src/components/PlatformStatusPage",
-      "flowOverviewPage": "./src/components/FlowOverviewPage"
+      "flowOverviewPage": "./src/components/FlowOverviewPage",
+      "gitOpsSettingsPage": "./src/components/GitOpsSettingsPage"
     },
     "dependencies": {
       "@console/pluginAPI": ">=4.22.0-0"

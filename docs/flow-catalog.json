@@ -1,7 +1,7 @@
 [
   {
     "id": "ai",
-    "icon": "🤖",
+    "icon": "\ud83e\udd16",
     "title": "AI / LLM Reasoning",
     "flows": [
       {
@@ -128,7 +128,7 @@
   },
   {
     "id": "saga",
-    "icon": "🔄",
+    "icon": "\ud83d\udd04",
     "title": "Saga Pattern",
     "flows": [
       {
@@ -215,7 +215,7 @@
   },
   {
     "id": "circuit-breaker",
-    "icon": "⚡",
+    "icon": "\u26a1",
     "title": "Circuit Breaker",
     "flows": [
       {
@@ -302,7 +302,7 @@
   },
   {
     "id": "cbr",
-    "icon": "🔀",
+    "icon": "\ud83d\udd00",
     "title": "Content-Based Router / Decision",
     "flows": [
       {
@@ -429,7 +429,7 @@
   },
   {
     "id": "event",
-    "icon": "📨",
+    "icon": "\ud83d\udce8",
     "title": "Event-Driven",
     "flows": [
       {
@@ -556,7 +556,7 @@
   },
   {
     "id": "gateway",
-    "icon": "🚪",
+    "icon": "\ud83d\udeaa",
     "title": "API Gateway",
     "flows": [
       {
@@ -643,7 +643,7 @@
   },
   {
     "id": "etl",
-    "icon": "🔄",
+    "icon": "\ud83d\udd04",
     "title": "Data Pipeline / ETL",
     "flows": [
       {
@@ -770,7 +770,7 @@
   },
   {
     "id": "iot",
-    "icon": "📡",
+    "icon": "\ud83d\udce1",
     "title": "IoT / Streaming",
     "flows": [
       {
@@ -857,7 +857,7 @@
   },
   {
     "id": "orchestration",
-    "icon": "🎯",
+    "icon": "\ud83c\udfaf",
     "title": "Multi-step Orchestration",
     "flows": [
       {
@@ -944,7 +944,7 @@
   },
   {
     "id": "hybrid",
-    "icon": "☁️",
+    "icon": "\u2601\ufe0f",
     "title": "Hybrid Cloud & Multi-Cloud SaaS",
     "flows": [
       {
@@ -1199,7 +1199,7 @@
   },
   {
     "id": "realworld",
-    "icon": "🌐",
+    "icon": "\ud83c\udf10",
     "title": "Real-World Integrations",
     "flows": [
       {
@@ -1240,7 +1240,7 @@
         "components": "timer, http, jackson, kafka, log",
         "description": "Fetch SpaceX launches with comprehensive error handling, retries, and dead-letter routing",
         "pattern": "Error Handling on API Failures",
-        "kaotoDesign": "- route:\n    id: spacex-error-handling\n    from:\n      uri: \"timer:spacexPoller\"\n      parameters:\n        period: \"120000\"\n      steps:\n        - doTry:\n            steps:\n              - setHeader:\n                  name: CamelHttpMethod\n                  constant: GET\n              - to:\n                  uri: \"https://api.spacexdata.com/v5/launches/latest\"\n              - unmarshal:\n                  json:\n                    library: jackson\n              - setProperty:\n                  name: launchName\n                  jsonpath: \"$.name\"\n              - setProperty:\n                  name: launchSuccess\n                  jsonpath: \"$.success\"\n              - log:\n                  message: \"Latest SpaceX launch: ${exchangeProperty.launchName}, success=${exchangeProperty.launchSuccess}\"\n              - marshal:\n                  json:\n                    library: jackson\n              - to:\n                  uri: \"kafka:spacex-launches\"\n                  parameters:\n                    brokers: \"my-cluster-kafka-bootstrap:9092\"\n            doCatch:\n              - exception:\n                  - \"org.apache.camel.http.base.HttpOperationFailedException\"\n                steps:\n                  - log:\n                      message: \"HTTP error calling SpaceX API: ${exception.statusCode} - ${exception.message}\"\n                      loggingLevel: WARN\n                  - setBody:\n                      simple: '{\"error\":\"http_failure\",\"status\":${exception.statusCode},\"timestamp\":\"${date:now:yyyy-MM-dd HH:mm:ss}\"}'\n                  - to:\n                      uri: \"kafka:spacex-dlq\"\n                      parameters:\n                        brokers: \"my-cluster-kafka-bootstrap:9092\"\n              - exception:\n                  - \"java.net.ConnectException\"\n                steps:\n                  - log:\n                      message: \"Connection failed to SpaceX API — will retry next cycle\"\n                      loggingLevel: ERROR\n            doFinally:\n              steps:\n                - log:\n                    message: \"SpaceX poll cycle complete\""
+        "kaotoDesign": "- route:\n    id: spacex-error-handling\n    from:\n      uri: \"timer:spacexPoller\"\n      parameters:\n        period: \"120000\"\n      steps:\n        - doTry:\n            steps:\n              - setHeader:\n                  name: CamelHttpMethod\n                  constant: GET\n              - to:\n                  uri: \"https://api.spacexdata.com/v5/launches/latest\"\n              - unmarshal:\n                  json:\n                    library: jackson\n              - setProperty:\n                  name: launchName\n                  jsonpath: \"$.name\"\n              - setProperty:\n                  name: launchSuccess\n                  jsonpath: \"$.success\"\n              - log:\n                  message: \"Latest SpaceX launch: ${exchangeProperty.launchName}, success=${exchangeProperty.launchSuccess}\"\n              - marshal:\n                  json:\n                    library: jackson\n              - to:\n                  uri: \"kafka:spacex-launches\"\n                  parameters:\n                    brokers: \"my-cluster-kafka-bootstrap:9092\"\n            doCatch:\n              - exception:\n                  - \"org.apache.camel.http.base.HttpOperationFailedException\"\n                steps:\n                  - log:\n                      message: \"HTTP error calling SpaceX API: ${exception.statusCode} - ${exception.message}\"\n                      loggingLevel: WARN\n                  - setBody:\n                      simple: '{\"error\":\"http_failure\",\"status\":${exception.statusCode},\"timestamp\":\"${date:now:yyyy-MM-dd HH:mm:ss}\"}'\n                  - to:\n                      uri: \"kafka:spacex-dlq\"\n                      parameters:\n                        brokers: \"my-cluster-kafka-bootstrap:9092\"\n              - exception:\n                  - \"java.net.ConnectException\"\n                steps:\n                  - log:\n                      message: \"Connection failed to SpaceX API \u2014 will retry next cycle\"\n                      loggingLevel: ERROR\n            doFinally:\n              steps:\n                - log:\n                    message: \"SpaceX poll cycle complete\""
       },
       {
         "name": "catfact-rate-limited",
@@ -1264,7 +1264,7 @@
         "components": "platform-http, http, jackson, caffeine-cache, log",
         "description": "Country info lookup with Caffeine cache to avoid redundant API calls",
         "pattern": "API Response Caching",
-        "kaotoDesign": "- route:\n    id: countries-cached-lookup\n    from:\n      uri: \"platform-http:/api/country/{code}\"\n      parameters:\n        httpMethodRestrict: GET\n      steps:\n        - setProperty:\n            name: countryCode\n            simple: \"${header.code}\"\n        - setHeader:\n            name: CamelCacheAction\n            constant: GET\n        - setHeader:\n            name: CamelCacheKey\n            simple: \"country-${exchangeProperty.countryCode}\"\n        - to:\n            uri: \"caffeine-cache:countryCache\"\n            parameters:\n              maximumSize: 500\n              expireAfterWriteTime: 3600\n        - choice:\n            when:\n              - simple: \"${header.CamelCacheActionHasResult} == true\"\n                steps:\n                  - log:\n                      message: \"Cache HIT for ${exchangeProperty.countryCode}\"\n            otherwise:\n              steps:\n                - log:\n                    message: \"Cache MISS for ${exchangeProperty.countryCode} — calling API\"\n                - setHeader:\n                    name: CamelHttpMethod\n                    constant: GET\n                - doTry:\n                    steps:\n                      - toD:\n                          uri: \"https://restcountries.com/v3.1/alpha/${exchangeProperty.countryCode}\"\n                      - unmarshal:\n                          json:\n                            library: jackson\n                      - setHeader:\n                          name: CamelCacheAction\n                          constant: PUT\n                      - setHeader:\n                          name: CamelCacheKey\n                          simple: \"country-${exchangeProperty.countryCode}\"\n                      - to:\n                          uri: \"caffeine-cache:countryCache\"\n                    doCatch:\n                      - exception:\n                          - \"java.lang.Exception\"\n                        steps:\n                          - setHeader:\n                              name: CamelHttpResponseCode\n                              constant: 502\n                          - setBody:\n                              simple: '{\"error\":\"Country lookup failed\",\"detail\":\"${exception.message}\"}'"
+        "kaotoDesign": "- route:\n    id: countries-cached-lookup\n    from:\n      uri: \"platform-http:/api/country/{code}\"\n      parameters:\n        httpMethodRestrict: GET\n      steps:\n        - setProperty:\n            name: countryCode\n            simple: \"${header.code}\"\n        - setHeader:\n            name: CamelCacheAction\n            constant: GET\n        - setHeader:\n            name: CamelCacheKey\n            simple: \"country-${exchangeProperty.countryCode}\"\n        - to:\n            uri: \"caffeine-cache:countryCache\"\n            parameters:\n              maximumSize: 500\n              expireAfterWriteTime: 3600\n        - choice:\n            when:\n              - simple: \"${header.CamelCacheActionHasResult} == true\"\n                steps:\n                  - log:\n                      message: \"Cache HIT for ${exchangeProperty.countryCode}\"\n            otherwise:\n              steps:\n                - log:\n                    message: \"Cache MISS for ${exchangeProperty.countryCode} \u2014 calling API\"\n                - setHeader:\n                    name: CamelHttpMethod\n                    constant: GET\n                - doTry:\n                    steps:\n                      - toD:\n                          uri: \"https://restcountries.com/v3.1/alpha/${exchangeProperty.countryCode}\"\n                      - unmarshal:\n                          json:\n                            library: jackson\n                      - setHeader:\n                          name: CamelCacheAction\n                          constant: PUT\n                      - setHeader:\n                          name: CamelCacheKey\n                          simple: \"country-${exchangeProperty.countryCode}\"\n                      - to:\n                          uri: \"caffeine-cache:countryCache\"\n                    doCatch:\n                      - exception:\n                          - \"java.lang.Exception\"\n                        steps:\n                          - setHeader:\n                              name: CamelHttpResponseCode\n                              constant: 502\n                          - setBody:\n                              simple: '{\"error\":\"Country lookup failed\",\"detail\":\"${exception.message}\"}'"
       },
       {
         "name": "joke-catfact-compare",
@@ -1280,7 +1280,7 @@
         "components": "timer, http, jackson, log, kafka",
         "description": "Monitor Exchange rate from CoinDesk API, alert when threshold is crossed",
         "pattern": "Real-Time Price Monitoring",
-        "kaotoDesign": "- route:\n    id: bitcoin-price-alert\n    from:\n      uri: \"timer:btcMonitor\"\n      parameters:\n        period: \"30000\"\n      steps:\n        - setHeader:\n            name: CamelHttpMethod\n            constant: GET\n        - doTry:\n            steps:\n              - to:\n                  uri: \"https://open.er-api.com/v6/latest/USD\"\n              - unmarshal:\n                  json:\n                    library: jackson\n              - setProperty:\n                  name: btcPriceUSD\n                  jsonpath: \"$.rates.EUR\"\n              - setProperty:\n                  name: lastUpdated\n                  jsonpath: \"$.time.updated\"\n              - log:\n                  message: \"BTC Price: $${exchangeProperty.btcPriceUSD} as of ${exchangeProperty.lastUpdated}\"\n              - choice:\n                  when:\n                    - simple: \"${exchangeProperty.btcPriceUSD} > 100000\"\n                      steps:\n                        - setBody:\n                            simple: '{\"alert\":\"HIGH\",\"price\":${exchangeProperty.btcPriceUSD},\"threshold\":100000,\"time\":\"${exchangeProperty.lastUpdated}\"}'\n                        - to:\n                            uri: \"kafka:btc-alerts\"\n                            parameters:\n                              brokers: \"my-cluster-kafka-bootstrap:9092\"\n                        - log:\n                            message: \"ALERT: BTC above $100k — $${exchangeProperty.btcPriceUSD}\"\n                            loggingLevel: WARN\n                    - simple: \"${exchangeProperty.btcPriceUSD} < 50000\"\n                      steps:\n                        - setBody:\n                            simple: '{\"alert\":\"LOW\",\"price\":${exchangeProperty.btcPriceUSD},\"threshold\":50000,\"time\":\"${exchangeProperty.lastUpdated}\"}'\n                        - to:\n                            uri: \"kafka:btc-alerts\"\n                            parameters:\n                              brokers: \"my-cluster-kafka-bootstrap:9092\"\n                        - log:\n                            message: \"ALERT: BTC below $50k — $${exchangeProperty.btcPriceUSD}\"\n                            loggingLevel: WARN\n                  otherwise:\n                    steps:\n                      - log:\n                          message: \"EUR/GBP rate normal: $${exchangeProperty.btcPriceUSD}\"\n            doCatch:\n              - exception:\n                  - \"java.lang.Exception\"\n                steps:\n                  - log:\n                      message: \"EUR/GBP rate check failed: ${exception.message}\"\n                      loggingLevel: ERROR"
+        "kaotoDesign": "- route:\n    id: bitcoin-price-alert\n    from:\n      uri: \"timer:btcMonitor\"\n      parameters:\n        period: \"30000\"\n      steps:\n        - setHeader:\n            name: CamelHttpMethod\n            constant: GET\n        - doTry:\n            steps:\n              - to:\n                  uri: \"https://open.er-api.com/v6/latest/USD\"\n              - unmarshal:\n                  json:\n                    library: jackson\n              - setProperty:\n                  name: btcPriceUSD\n                  jsonpath: \"$.rates.EUR\"\n              - setProperty:\n                  name: lastUpdated\n                  jsonpath: \"$.time.updated\"\n              - log:\n                  message: \"BTC Price: $${exchangeProperty.btcPriceUSD} as of ${exchangeProperty.lastUpdated}\"\n              - choice:\n                  when:\n                    - simple: \"${exchangeProperty.btcPriceUSD} > 100000\"\n                      steps:\n                        - setBody:\n                            simple: '{\"alert\":\"HIGH\",\"price\":${exchangeProperty.btcPriceUSD},\"threshold\":100000,\"time\":\"${exchangeProperty.lastUpdated}\"}'\n                        - to:\n                            uri: \"kafka:btc-alerts\"\n                            parameters:\n                              brokers: \"my-cluster-kafka-bootstrap:9092\"\n                        - log:\n                            message: \"ALERT: BTC above $100k \u2014 $${exchangeProperty.btcPriceUSD}\"\n                            loggingLevel: WARN\n                    - simple: \"${exchangeProperty.btcPriceUSD} < 50000\"\n                      steps:\n                        - setBody:\n                            simple: '{\"alert\":\"LOW\",\"price\":${exchangeProperty.btcPriceUSD},\"threshold\":50000,\"time\":\"${exchangeProperty.lastUpdated}\"}'\n                        - to:\n                            uri: \"kafka:btc-alerts\"\n                            parameters:\n                              brokers: \"my-cluster-kafka-bootstrap:9092\"\n                        - log:\n                            message: \"ALERT: BTC below $50k \u2014 $${exchangeProperty.btcPriceUSD}\"\n                            loggingLevel: WARN\n                  otherwise:\n                    steps:\n                      - log:\n                          message: \"EUR/GBP rate normal: $${exchangeProperty.btcPriceUSD}\"\n            doCatch:\n              - exception:\n                  - \"java.lang.Exception\"\n                steps:\n                  - log:\n                      message: \"EUR/GBP rate check failed: ${exception.message}\"\n                      loggingLevel: ERROR"
       },
       {
         "name": "news-aggregator-cbr",
@@ -1360,13 +1360,13 @@
         "components": "timer, http, jackson, kafka, log",
         "description": "Poll weather for multiple cities via OpenWeatherMap, compare temperatures, publish extremes",
         "pattern": "Scheduled Collection + CBR",
-        "kaotoDesign": "- route:\n    id: weather-multiregion-poll\n    from:\n      uri: \"timer:weatherMultiPoll\"\n      parameters:\n        period: \"600000\"\n      steps:\n        - setBody:\n            constant: '[\"London\",\"Tokyo\",\"New York\",\"Sydney\",\"Mumbai\"]'\n        - unmarshal:\n            json:\n              library: jackson\n        - setProperty:\n            name: hottestTemp\n            constant: \"-999\"\n        - setProperty:\n            name: coldestTemp\n            constant: \"999\"\n        - split:\n            expression:\n              jsonpath: \"$[*]\"\n            steps:\n              - setProperty:\n                  name: cityName\n                  simple: \"${body}\"\n              - setHeader:\n                  name: CamelHttpMethod\n                  constant: GET\n              - doTry:\n                  steps:\n                    - toD:\n                        uri: \"https://api.openweathermap.org/data/2.5/weather?q=${exchangeProperty.cityName}&appid=YOUR_API_KEY&units=metric\"\n                    - unmarshal:\n                        json:\n                          library: jackson\n                    - setProperty:\n                        name: currentTemp\n                        jsonpath: \"$.main.temp\"\n                    - setProperty:\n                        name: conditions\n                        jsonpath: \"$.weather[0].description\"\n                    - log:\n                        message: \"${exchangeProperty.cityName}: ${exchangeProperty.currentTemp}°C — ${exchangeProperty.conditions}\"\n                    - marshal:\n                        json:\n                          library: jackson\n                    - to:\n                        uri: \"kafka:weather-readings\"\n                        parameters:\n                          brokers: \"my-cluster-kafka-bootstrap:9092\"\n                  doCatch:\n                    - exception:\n                        - \"java.lang.Exception\"\n                      steps:\n                        - log:\n                            message: \"Weather fetch failed for ${exchangeProperty.cityName}: ${exception.message}\"\n                            loggingLevel: WARN\n        - log:\n            message: \"Multi-region weather poll complete\""
+        "kaotoDesign": "- route:\n    id: weather-multiregion-poll\n    from:\n      uri: \"timer:weatherMultiPoll\"\n      parameters:\n        period: \"600000\"\n      steps:\n        - setBody:\n            constant: '[\"London\",\"Tokyo\",\"New York\",\"Sydney\",\"Mumbai\"]'\n        - unmarshal:\n            json:\n              library: jackson\n        - setProperty:\n            name: hottestTemp\n            constant: \"-999\"\n        - setProperty:\n            name: coldestTemp\n            constant: \"999\"\n        - split:\n            expression:\n              jsonpath: \"$[*]\"\n            steps:\n              - setProperty:\n                  name: cityName\n                  simple: \"${body}\"\n              - setHeader:\n                  name: CamelHttpMethod\n                  constant: GET\n              - doTry:\n                  steps:\n                    - toD:\n                        uri: \"https://api.openweathermap.org/data/2.5/weather?q=${exchangeProperty.cityName}&appid=YOUR_API_KEY&units=metric\"\n                    - unmarshal:\n                        json:\n                          library: jackson\n                    - setProperty:\n                        name: currentTemp\n                        jsonpath: \"$.main.temp\"\n                    - setProperty:\n                        name: conditions\n                        jsonpath: \"$.weather[0].description\"\n                    - log:\n                        message: \"${exchangeProperty.cityName}: ${exchangeProperty.currentTemp}\u00b0C \u2014 ${exchangeProperty.conditions}\"\n                    - marshal:\n                        json:\n                          library: jackson\n                    - to:\n                        uri: \"kafka:weather-readings\"\n                        parameters:\n                          brokers: \"my-cluster-kafka-bootstrap:9092\"\n                  doCatch:\n                    - exception:\n                        - \"java.lang.Exception\"\n                      steps:\n                        - log:\n                            message: \"Weather fetch failed for ${exchangeProperty.cityName}: ${exception.message}\"\n                            loggingLevel: WARN\n        - log:\n            message: \"Multi-region weather poll complete\""
       }
     ]
   },
   {
     "id": "enterprise",
-    "icon": "🏢",
+    "icon": "\ud83c\udfe2",
     "title": "Enterprise Automation",
     "flows": [
       {
@@ -1407,7 +1407,7 @@
         "components": "kafka, langchain4j-chat, slack, log",
         "description": "Consume feedback from Kafka, AI sentiment analysis, categorize and alert on negative",
         "pattern": "Customer Feedback Analysis",
-        "kaotoDesign": "- route:\n    id: feedback-sentiment-alert\n    from:\n      uri: \"kafka:customer-feedback\"\n      parameters:\n        brokers: \"my-cluster-kafka-bootstrap:9092\"\n        groupId: \"feedback-sentiment\"\n        autoOffsetReset: earliest\n      steps:\n        - unmarshal:\n            json:\n              library: jackson\n        - setProperty:\n            name: customerId\n            jsonpath: \"$.customer_id\"\n        - setProperty:\n            name: feedbackText\n            jsonpath: \"$.text\"\n        - setProperty:\n            name: channel\n            jsonpath: \"$.channel\"\n        - doTry:\n            steps:\n              - setBody:\n                  simple: \"Analyze the sentiment of this customer feedback. Respond with JSON: {\"sentiment\": \"POSITIVE|NEGATIVE|NEUTRAL\", \"confidence\": 0.0-1.0, \"topics\": [\"topic1\"]}\\n\\nFeedback: ${exchangeProperty.feedbackText}\"\n              - to:\n                  uri: \"langchain4j-chat:sentiment-analyzer\"\n                  parameters:\n                    chatModel: \"#openaiModel\"\n              - unmarshal:\n                  json:\n                    library: jackson\n              - setProperty:\n                  name: sentiment\n                  jsonpath: \"$.sentiment\"\n              - setProperty:\n                  name: confidence\n                  jsonpath: \"$.confidence\"\n              - choice:\n                  when:\n                    - simple: \"${exchangeProperty.sentiment} == 'NEGATIVE' && ${exchangeProperty.confidence} > 0.7\"\n                      steps:\n                        - setBody:\n                            simple: \"⚠️ *Negative Feedback Alert*\\nCustomer: ${exchangeProperty.customerId}\\nChannel: ${exchangeProperty.channel}\\nFeedback: ${exchangeProperty.feedbackText}\\nConfidence: ${exchangeProperty.confidence}\"\n                        - to:\n                            uri: \"slack:#cx-alerts\"\n                            parameters:\n                              webhookUrl: \"https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK\"\n                        - log:\n                            message: \"NEGATIVE feedback alert sent for customer ${exchangeProperty.customerId}\"\n                            loggingLevel: WARN\n                  otherwise:\n                    steps:\n                      - log:\n                          message: \"Feedback from ${exchangeProperty.customerId}: ${exchangeProperty.sentiment} (confidence: ${exchangeProperty.confidence})\"\n            doCatch:\n              - exception:\n                  - \"java.lang.Exception\"\n                steps:\n                  - log:\n                      message: \"Sentiment analysis failed: ${exception.message}\"\n                      loggingLevel: ERROR"
+        "kaotoDesign": "- route:\n    id: feedback-sentiment-alert\n    from:\n      uri: \"kafka:customer-feedback\"\n      parameters:\n        brokers: \"my-cluster-kafka-bootstrap:9092\"\n        groupId: \"feedback-sentiment\"\n        autoOffsetReset: earliest\n      steps:\n        - unmarshal:\n            json:\n              library: jackson\n        - setProperty:\n            name: customerId\n            jsonpath: \"$.customer_id\"\n        - setProperty:\n            name: feedbackText\n            jsonpath: \"$.text\"\n        - setProperty:\n            name: channel\n            jsonpath: \"$.channel\"\n        - doTry:\n            steps:\n              - setBody:\n                  simple: \"Analyze the sentiment of this customer feedback. Respond with JSON: {\"sentiment\": \"POSITIVE|NEGATIVE|NEUTRAL\", \"confidence\": 0.0-1.0, \"topics\": [\"topic1\"]}\\n\\nFeedback: ${exchangeProperty.feedbackText}\"\n              - to:\n                  uri: \"langchain4j-chat:sentiment-analyzer\"\n                  parameters:\n                    chatModel: \"#openaiModel\"\n              - unmarshal:\n                  json:\n                    library: jackson\n              - setProperty:\n                  name: sentiment\n                  jsonpath: \"$.sentiment\"\n              - setProperty:\n                  name: confidence\n                  jsonpath: \"$.confidence\"\n              - choice:\n                  when:\n                    - simple: \"${exchangeProperty.sentiment} == 'NEGATIVE' && ${exchangeProperty.confidence} > 0.7\"\n                      steps:\n                        - setBody:\n                            simple: \"\u26a0\ufe0f *Negative Feedback Alert*\\nCustomer: ${exchangeProperty.customerId}\\nChannel: ${exchangeProperty.channel}\\nFeedback: ${exchangeProperty.feedbackText}\\nConfidence: ${exchangeProperty.confidence}\"\n                        - to:\n                            uri: \"slack:#cx-alerts\"\n                            parameters:\n                              webhookUrl: \"https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK\"\n                        - log:\n                            message: \"NEGATIVE feedback alert sent for customer ${exchangeProperty.customerId}\"\n                            loggingLevel: WARN\n                  otherwise:\n                    steps:\n                      - log:\n                          message: \"Feedback from ${exchangeProperty.customerId}: ${exchangeProperty.sentiment} (confidence: ${exchangeProperty.confidence})\"\n            doCatch:\n              - exception:\n                  - \"java.lang.Exception\"\n                steps:\n                  - log:\n                      message: \"Sentiment analysis failed: ${exception.message}\"\n                      loggingLevel: ERROR"
       },
       {
         "name": "social-crosspost",
@@ -1423,7 +1423,7 @@
         "components": "platform-http, http, jackson, kafka, slack, log",
         "description": "Receive Stripe webhook, update CRM topic, send Slack notification on payment",
         "pattern": "Payment Event Processing",
-        "kaotoDesign": "- route:\n    id: stripe-payment-notify\n    from:\n      uri: \"platform-http:/webhook/stripe\"\n      parameters:\n        httpMethodRestrict: POST\n      steps:\n        - unmarshal:\n            json:\n              library: jackson\n        - setProperty:\n            name: eventType\n            jsonpath: \"$.type\"\n        - setProperty:\n            name: amount\n            jsonpath: \"$.data.object.amount\"\n        - setProperty:\n            name: currency\n            jsonpath: \"$.data.object.currency\"\n        - setProperty:\n            name: customerEmail\n            jsonpath: \"$.data.object.receipt_email\"\n        - log:\n            message: \"Stripe event: ${exchangeProperty.eventType} — ${exchangeProperty.amount} ${exchangeProperty.currency}\"\n        - choice:\n            when:\n              - simple: \"${exchangeProperty.eventType} == 'payment_intent.succeeded'\"\n                steps:\n                  - doTry:\n                      steps:\n                        - setBody:\n                            simple: '{\"event\":\"payment_success\",\"email\":\"${exchangeProperty.customerEmail}\",\"amount\":${exchangeProperty.amount},\"currency\":\"${exchangeProperty.currency}\",\"timestamp\":\"${date:now:yyyy-MM-dd HH:mm:ss}\"}'\n                        - to:\n                            uri: \"kafka:crm-payments\"\n                            parameters:\n                              brokers: \"my-cluster-kafka-bootstrap:9092\"\n                        - setBody:\n                            simple: \"💰 *Payment Received*\\nCustomer: ${exchangeProperty.customerEmail}\\nAmount: ${exchangeProperty.amount} ${exchangeProperty.currency}\\nTime: ${date:now:yyyy-MM-dd HH:mm:ss}\"\n                        - to:\n                            uri: \"slack:#payments\"\n                            parameters:\n                              webhookUrl: \"https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK\"\n                      doCatch:\n                        - exception:\n                            - \"java.lang.Exception\"\n                          steps:\n                            - log:\n                                message: \"Payment notification failed: ${exception.message}\"\n                                loggingLevel: ERROR\n              - simple: \"${exchangeProperty.eventType} == 'payment_intent.payment_failed'\"\n                steps:\n                  - setBody:\n                      simple: '{\"event\":\"payment_failed\",\"email\":\"${exchangeProperty.customerEmail}\",\"amount\":${exchangeProperty.amount}}'\n                  - to:\n                      uri: \"kafka:crm-payment-failures\"\n                      parameters:\n                        brokers: \"my-cluster-kafka-bootstrap:9092\"\n                  - log:\n                      message: \"Payment FAILED for ${exchangeProperty.customerEmail}\"\n                      loggingLevel: WARN\n        - setBody:\n            simple: '{\"received\":true}'",
+        "kaotoDesign": "- route:\n    id: stripe-payment-notify\n    from:\n      uri: \"platform-http:/webhook/stripe\"\n      parameters:\n        httpMethodRestrict: POST\n      steps:\n        - unmarshal:\n            json:\n              library: jackson\n        - setProperty:\n            name: eventType\n            jsonpath: \"$.type\"\n        - setProperty:\n            name: amount\n            jsonpath: \"$.data.object.amount\"\n        - setProperty:\n            name: currency\n            jsonpath: \"$.data.object.currency\"\n        - setProperty:\n            name: customerEmail\n            jsonpath: \"$.data.object.receipt_email\"\n        - log:\n            message: \"Stripe event: ${exchangeProperty.eventType} \u2014 ${exchangeProperty.amount} ${exchangeProperty.currency}\"\n        - choice:\n            when:\n              - simple: \"${exchangeProperty.eventType} == 'payment_intent.succeeded'\"\n                steps:\n                  - doTry:\n                      steps:\n                        - setBody:\n                            simple: '{\"event\":\"payment_success\",\"email\":\"${exchangeProperty.customerEmail}\",\"amount\":${exchangeProperty.amount},\"currency\":\"${exchangeProperty.currency}\",\"timestamp\":\"${date:now:yyyy-MM-dd HH:mm:ss}\"}'\n                        - to:\n                            uri: \"kafka:crm-payments\"\n                            parameters:\n                              brokers: \"my-cluster-kafka-bootstrap:9092\"\n                        - setBody:\n                            simple: \"\ud83d\udcb0 *Payment Received*\\nCustomer: ${exchangeProperty.customerEmail}\\nAmount: ${exchangeProperty.amount} ${exchangeProperty.currency}\\nTime: ${date:now:yyyy-MM-dd HH:mm:ss}\"\n                        - to:\n                            uri: \"slack:#payments\"\n                            parameters:\n                              webhookUrl: \"https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK\"\n                      doCatch:\n                        - exception:\n                            - \"java.lang.Exception\"\n                          steps:\n                            - log:\n                                message: \"Payment notification failed: ${exception.message}\"\n                                loggingLevel: ERROR\n              - simple: \"${exchangeProperty.eventType} == 'payment_intent.payment_failed'\"\n                steps:\n                  - setBody:\n                      simple: '{\"event\":\"payment_failed\",\"email\":\"${exchangeProperty.customerEmail}\",\"amount\":${exchangeProperty.amount}}'\n                  - to:\n                      uri: \"kafka:crm-payment-failures\"\n                      parameters:\n                        brokers: \"my-cluster-kafka-bootstrap:9092\"\n                  - log:\n                      message: \"Payment FAILED for ${exchangeProperty.customerEmail}\"\n                      loggingLevel: WARN\n        - setBody:\n            simple: '{\"received\":true}'",
         "authType": "api_key",
         "requiredSecrets": [
           "STRIPE_WEBHOOK_SECRET",
@@ -1433,7 +1433,7 @@
           "stripe.webhook.secret": "${STRIPE_WEBHOOK_SECRET}",
           "camel.component.slack.webhook-url": "${SLACK_WEBHOOK_URL}"
         },
-        "credentialHints": "Stripe Dashboard → Webhooks signing secret; Slack Incoming Webhook for payment alerts"
+        "credentialHints": "Stripe Dashboard \u2192 Webhooks signing secret; Slack Incoming Webhook for payment alerts"
       },
       {
         "name": "github-issue-triage-ai",
@@ -1441,7 +1441,7 @@
         "components": "platform-http, langchain4j-chat, http, jackson, log",
         "description": "Receive GitHub issue webhook, AI-label and prioritize, assign via API, notify Slack",
         "pattern": "GitHub Issue Triage",
-        "kaotoDesign": "- route:\n    id: github-issue-triage-ai\n    from:\n      uri: \"platform-http:/webhook/github-issues\"\n      parameters:\n        httpMethodRestrict: POST\n      steps:\n        - unmarshal:\n            json:\n              library: jackson\n        - setProperty:\n            name: action\n            jsonpath: \"$.action\"\n        - choice:\n            when:\n              - simple: \"${exchangeProperty.action} == 'opened'\"\n                steps:\n                  - setProperty:\n                      name: issueTitle\n                      jsonpath: \"$.issue.title\"\n                  - setProperty:\n                      name: issueBody\n                      jsonpath: \"$.issue.body\"\n                  - setProperty:\n                      name: issueNumber\n                      jsonpath: \"$.issue.number\"\n                  - setProperty:\n                      name: repoFullName\n                      jsonpath: \"$.repository.full_name\"\n                  - doTry:\n                      steps:\n                        - setBody:\n                            simple: \"Analyze this GitHub issue and respond with JSON: {\"labels\": [\"bug\"|\"feature\"|\"docs\"|\"question\"], \"priority\": \"P0\"|\"P1\"|\"P2\"|\"P3\", \"assignee_team\": \"backend\"|\"frontend\"|\"devops\"|\"docs\"}\\n\\nTitle: ${exchangeProperty.issueTitle}\\nBody: ${exchangeProperty.issueBody}\"\n                        - to:\n                            uri: \"langchain4j-chat:issue-triager\"\n                            parameters:\n                              chatModel: \"#openaiModel\"\n                        - unmarshal:\n                            json:\n                              library: jackson\n                        - setProperty:\n                            name: triageResult\n                            simple: \"${body}\"\n                        - setProperty:\n                            name: priority\n                            jsonpath: \"$.priority\"\n                        - setBody:\n                            simple: \"🔖 *New Issue Triaged*\\n*Repo:* ${exchangeProperty.repoFullName}\\n*Issue:* #${exchangeProperty.issueNumber} — ${exchangeProperty.issueTitle}\\n*Priority:* ${exchangeProperty.priority}\\n*Triage:* ${exchangeProperty.triageResult}\"\n                        - to:\n                            uri: \"slack:#dev-issues\"\n                            parameters:\n                              webhookUrl: \"https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK\"\n                        - log:\n                            message: \"Triaged issue #${exchangeProperty.issueNumber}: priority=${exchangeProperty.priority}\"\n                      doCatch:\n                        - exception:\n                            - \"java.lang.Exception\"\n                          steps:\n                            - log:\n                                message: \"Issue triage failed for #${exchangeProperty.issueNumber}: ${exception.message}\"\n                                loggingLevel: ERROR\n        - setBody:\n            simple: '{\"status\":\"processed\"}'"
+        "kaotoDesign": "- route:\n    id: github-issue-triage-ai\n    from:\n      uri: \"platform-http:/webhook/github-issues\"\n      parameters:\n        httpMethodRestrict: POST\n      steps:\n        - unmarshal:\n            json:\n              library: jackson\n        - setProperty:\n            name: action\n            jsonpath: \"$.action\"\n        - choice:\n            when:\n              - simple: \"${exchangeProperty.action} == 'opened'\"\n                steps:\n                  - setProperty:\n                      name: issueTitle\n                      jsonpath: \"$.issue.title\"\n                  - setProperty:\n                      name: issueBody\n                      jsonpath: \"$.issue.body\"\n                  - setProperty:\n                      name: issueNumber\n                      jsonpath: \"$.issue.number\"\n                  - setProperty:\n                      name: repoFullName\n                      jsonpath: \"$.repository.full_name\"\n                  - doTry:\n                      steps:\n                        - setBody:\n                            simple: \"Analyze this GitHub issue and respond with JSON: {\"labels\": [\"bug\"|\"feature\"|\"docs\"|\"question\"], \"priority\": \"P0\"|\"P1\"|\"P2\"|\"P3\", \"assignee_team\": \"backend\"|\"frontend\"|\"devops\"|\"docs\"}\\n\\nTitle: ${exchangeProperty.issueTitle}\\nBody: ${exchangeProperty.issueBody}\"\n                        - to:\n                            uri: \"langchain4j-chat:issue-triager\"\n                            parameters:\n                              chatModel: \"#openaiModel\"\n                        - unmarshal:\n                            json:\n                              library: jackson\n                        - setProperty:\n                            name: triageResult\n                            simple: \"${body}\"\n                        - setProperty:\n                            name: priority\n                            jsonpath: \"$.priority\"\n                        - setBody:\n                            simple: \"\ud83d\udd16 *New Issue Triaged*\\n*Repo:* ${exchangeProperty.repoFullName}\\n*Issue:* #${exchangeProperty.issueNumber} \u2014 ${exchangeProperty.issueTitle}\\n*Priority:* ${exchangeProperty.priority}\\n*Triage:* ${exchangeProperty.triageResult}\"\n                        - to:\n                            uri: \"slack:#dev-issues\"\n                            parameters:\n                              webhookUrl: \"https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK\"\n                        - log:\n                            message: \"Triaged issue #${exchangeProperty.issueNumber}: priority=${exchangeProperty.priority}\"\n                      doCatch:\n                        - exception:\n                            - \"java.lang.Exception\"\n                          steps:\n                            - log:\n                                message: \"Issue triage failed for #${exchangeProperty.issueNumber}: ${exception.message}\"\n                                loggingLevel: ERROR\n        - setBody:\n            simple: '{\"status\":\"processed\"}'"
       },
       {
         "name": "content-repurposing",
@@ -1457,7 +1457,7 @@
         "components": "cron, http, jackson, slack, log",
         "description": "Daily scheduled KPI collection from multiple endpoints, aggregate and post to Slack",
         "pattern": "Daily KPI Briefing",
-        "kaotoDesign": "- route:\n    id: daily-kpi-briefing\n    from:\n      uri: \"cron:kpiBriefing\"\n      parameters:\n        schedule: \"0 8 * * MON-FRI\"\n      steps:\n        - log:\n            message: \"Starting daily KPI briefing\"\n        - setProperty:\n            name: reportDate\n            simple: \"${date:now:yyyy-MM-dd}\"\n        - doTry:\n            steps:\n              - setHeader:\n                  name: CamelHttpMethod\n                  constant: GET\n              - to:\n                  uri: \"http://metrics-api.internal:8080/api/v1/kpi/revenue?period=daily\"\n              - unmarshal:\n                  json:\n                    library: jackson\n              - setProperty:\n                  name: revenue\n                  jsonpath: \"$.total\"\n            doCatch:\n              - exception:\n                  - \"java.lang.Exception\"\n                steps:\n                  - setProperty:\n                      name: revenue\n                      constant: \"N/A\"\n        - doTry:\n            steps:\n              - setHeader:\n                  name: CamelHttpMethod\n                  constant: GET\n              - to:\n                  uri: \"http://metrics-api.internal:8080/api/v1/kpi/active-users?period=daily\"\n              - unmarshal:\n                  json:\n                    library: jackson\n              - setProperty:\n                  name: activeUsers\n                  jsonpath: \"$.count\"\n            doCatch:\n              - exception:\n                  - \"java.lang.Exception\"\n                steps:\n                  - setProperty:\n                      name: activeUsers\n                      constant: \"N/A\"\n        - doTry:\n            steps:\n              - setHeader:\n                  name: CamelHttpMethod\n                  constant: GET\n              - to:\n                  uri: \"http://metrics-api.internal:8080/api/v1/kpi/signups?period=daily\"\n              - unmarshal:\n                  json:\n                    library: jackson\n              - setProperty:\n                  name: newSignups\n                  jsonpath: \"$.count\"\n            doCatch:\n              - exception:\n                  - \"java.lang.Exception\"\n                steps:\n                  - setProperty:\n                      name: newSignups\n                      constant: \"N/A\"\n        - setBody:\n            simple: \"📊 *Daily KPI Briefing — ${exchangeProperty.reportDate}*\\n\\n• Revenue: $${exchangeProperty.revenue}\\n• Active Users: ${exchangeProperty.activeUsers}\\n• New Signups: ${exchangeProperty.newSignups}\\n\\n_Generated automatically at ${date:now:HH:mm}_\"\n        - to:\n            uri: \"slack:#kpi-daily\"\n            parameters:\n              webhookUrl: \"https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK\"\n        - log:\n            message: \"Daily KPI briefing sent for ${exchangeProperty.reportDate}\""
+        "kaotoDesign": "- route:\n    id: daily-kpi-briefing\n    from:\n      uri: \"cron:kpiBriefing\"\n      parameters:\n        schedule: \"0 8 * * MON-FRI\"\n      steps:\n        - log:\n            message: \"Starting daily KPI briefing\"\n        - setProperty:\n            name: reportDate\n            simple: \"${date:now:yyyy-MM-dd}\"\n        - doTry:\n            steps:\n              - setHeader:\n                  name: CamelHttpMethod\n                  constant: GET\n              - to:\n                  uri: \"http://metrics-api.internal:8080/api/v1/kpi/revenue?period=daily\"\n              - unmarshal:\n                  json:\n                    library: jackson\n              - setProperty:\n                  name: revenue\n                  jsonpath: \"$.total\"\n            doCatch:\n              - exception:\n                  - \"java.lang.Exception\"\n                steps:\n                  - setProperty:\n                      name: revenue\n                      constant: \"N/A\"\n        - doTry:\n            steps:\n              - setHeader:\n                  name: CamelHttpMethod\n                  constant: GET\n              - to:\n                  uri: \"http://metrics-api.internal:8080/api/v1/kpi/active-users?period=daily\"\n              - unmarshal:\n                  json:\n                    library: jackson\n              - setProperty:\n                  name: activeUsers\n                  jsonpath: \"$.count\"\n            doCatch:\n              - exception:\n                  - \"java.lang.Exception\"\n                steps:\n                  - setProperty:\n                      name: activeUsers\n                      constant: \"N/A\"\n        - doTry:\n            steps:\n              - setHeader:\n                  name: CamelHttpMethod\n                  constant: GET\n              - to:\n                  uri: \"http://metrics-api.internal:8080/api/v1/kpi/signups?period=daily\"\n              - unmarshal:\n                  json:\n                    library: jackson\n              - setProperty:\n                  name: newSignups\n                  jsonpath: \"$.count\"\n            doCatch:\n              - exception:\n                  - \"java.lang.Exception\"\n                steps:\n                  - setProperty:\n                      name: newSignups\n                      constant: \"N/A\"\n        - setBody:\n            simple: \"\ud83d\udcca *Daily KPI Briefing \u2014 ${exchangeProperty.reportDate}*\\n\\n\u2022 Revenue: $${exchangeProperty.revenue}\\n\u2022 Active Users: ${exchangeProperty.activeUsers}\\n\u2022 New Signups: ${exchangeProperty.newSignups}\\n\\n_Generated automatically at ${date:now:HH:mm}_\"\n        - to:\n            uri: \"slack:#kpi-daily\"\n            parameters:\n              webhookUrl: \"https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK\"\n        - log:\n            message: \"Daily KPI briefing sent for ${exchangeProperty.reportDate}\""
       },
       {
         "name": "churn-prediction-alert",
@@ -1465,7 +1465,7 @@
         "components": "cron, http, jackson, kafka, slack, log",
         "description": "Pull user activity data, compute churn risk score, alert if high risk detected",
         "pattern": "Churn Prediction",
-        "kaotoDesign": "- route:\n    id: churn-prediction-alert\n    from:\n      uri: \"cron:churnScanner\"\n      parameters:\n        schedule: \"0 6 * * *\"\n      steps:\n        - log:\n            message: \"Starting churn prediction scan\"\n        - doTry:\n            steps:\n              - setHeader:\n                  name: CamelHttpMethod\n                  constant: GET\n              - to:\n                  uri: \"http://user-api.internal:8080/api/v1/users?inactive_days_gt=14\"\n              - unmarshal:\n                  json:\n                    library: jackson\n              - split:\n                  expression:\n                    jsonpath: \"$[*]\"\n                  steps:\n                    - setProperty:\n                        name: userId\n                        jsonpath: \"$.id\"\n                    - setProperty:\n                        name: lastActive\n                        jsonpath: \"$.last_active\"\n                    - setProperty:\n                        name: planType\n                        jsonpath: \"$.plan\"\n                    - setProperty:\n                        name: inactiveDays\n                        jsonpath: \"$.inactive_days\"\n                    - choice:\n                        when:\n                          - simple: \"${exchangeProperty.inactiveDays} > 30 && ${exchangeProperty.planType} == 'premium'\"\n                            steps:\n                              - setBody:\n                                  simple: '{\"user_id\":\"${exchangeProperty.userId}\",\"risk\":\"CRITICAL\",\"inactive_days\":${exchangeProperty.inactiveDays},\"plan\":\"${exchangeProperty.planType}\"}'\n                              - to:\n                                  uri: \"kafka:churn-critical\"\n                                  parameters:\n                                    brokers: \"my-cluster-kafka-bootstrap:9092\"\n                              - setBody:\n                                  simple: \"🚨 *Churn Risk: CRITICAL*\\nUser: ${exchangeProperty.userId}\\nPlan: ${exchangeProperty.planType}\\nInactive: ${exchangeProperty.inactiveDays} days\"\n                              - to:\n                                  uri: \"slack:#customer-success\"\n                                  parameters:\n                                    webhookUrl: \"https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK\"\n                          - simple: \"${exchangeProperty.inactiveDays} > 14\"\n                            steps:\n                              - setBody:\n                                  simple: '{\"user_id\":\"${exchangeProperty.userId}\",\"risk\":\"HIGH\",\"inactive_days\":${exchangeProperty.inactiveDays},\"plan\":\"${exchangeProperty.planType}\"}'\n                              - to:\n                                  uri: \"kafka:churn-high\"\n                                  parameters:\n                                    brokers: \"my-cluster-kafka-bootstrap:9092\"\n                    - log:\n                        message: \"Scored user ${exchangeProperty.userId}: inactive ${exchangeProperty.inactiveDays}d\"\n            doCatch:\n              - exception:\n                  - \"java.lang.Exception\"\n                steps:\n                  - log:\n                      message: \"Churn prediction failed: ${exception.message}\"\n                      loggingLevel: ERROR"
+        "kaotoDesign": "- route:\n    id: churn-prediction-alert\n    from:\n      uri: \"cron:churnScanner\"\n      parameters:\n        schedule: \"0 6 * * *\"\n      steps:\n        - log:\n            message: \"Starting churn prediction scan\"\n        - doTry:\n            steps:\n              - setHeader:\n                  name: CamelHttpMethod\n                  constant: GET\n              - to:\n                  uri: \"http://user-api.internal:8080/api/v1/users?inactive_days_gt=14\"\n              - unmarshal:\n                  json:\n                    library: jackson\n              - split:\n                  expression:\n                    jsonpath: \"$[*]\"\n                  steps:\n                    - setProperty:\n                        name: userId\n                        jsonpath: \"$.id\"\n                    - setProperty:\n                        name: lastActive\n                        jsonpath: \"$.last_active\"\n                    - setProperty:\n                        name: planType\n                        jsonpath: \"$.plan\"\n                    - setProperty:\n                        name: inactiveDays\n                        jsonpath: \"$.inactive_days\"\n                    - choice:\n                        when:\n                          - simple: \"${exchangeProperty.inactiveDays} > 30 && ${exchangeProperty.planType} == 'premium'\"\n                            steps:\n                              - setBody:\n                                  simple: '{\"user_id\":\"${exchangeProperty.userId}\",\"risk\":\"CRITICAL\",\"inactive_days\":${exchangeProperty.inactiveDays},\"plan\":\"${exchangeProperty.planType}\"}'\n                              - to:\n                                  uri: \"kafka:churn-critical\"\n                                  parameters:\n                                    brokers: \"my-cluster-kafka-bootstrap:9092\"\n                              - setBody:\n                                  simple: \"\ud83d\udea8 *Churn Risk: CRITICAL*\\nUser: ${exchangeProperty.userId}\\nPlan: ${exchangeProperty.planType}\\nInactive: ${exchangeProperty.inactiveDays} days\"\n                              - to:\n                                  uri: \"slack:#customer-success\"\n                                  parameters:\n                                    webhookUrl: \"https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK\"\n                          - simple: \"${exchangeProperty.inactiveDays} > 14\"\n                            steps:\n                              - setBody:\n                                  simple: '{\"user_id\":\"${exchangeProperty.userId}\",\"risk\":\"HIGH\",\"inactive_days\":${exchangeProperty.inactiveDays},\"plan\":\"${exchangeProperty.planType}\"}'\n                              - to:\n                                  uri: \"kafka:churn-high\"\n                                  parameters:\n                                    brokers: \"my-cluster-kafka-bootstrap:9092\"\n                    - log:\n                        message: \"Scored user ${exchangeProperty.userId}: inactive ${exchangeProperty.inactiveDays}d\"\n            doCatch:\n              - exception:\n                  - \"java.lang.Exception\"\n                steps:\n                  - log:\n                      message: \"Churn prediction failed: ${exception.message}\"\n                      loggingLevel: ERROR"
       },
       {
         "name": "expense-categorizer",
@@ -1473,7 +1473,7 @@
         "components": "platform-http, langchain4j-chat, jackson, kafka, log",
         "description": "Receive expense receipt data, AI-classify category, log to accounting topic",
         "pattern": "Expense Categorization",
-        "kaotoDesign": "- route:\n    id: expense-categorizer\n    from:\n      uri: \"platform-http:/webhook/expense\"\n      parameters:\n        httpMethodRestrict: POST\n      steps:\n        - unmarshal:\n            json:\n              library: jackson\n        - setProperty:\n            name: merchant\n            jsonpath: \"$.merchant\"\n        - setProperty:\n            name: amount\n            jsonpath: \"$.amount\"\n        - setProperty:\n            name: description\n            jsonpath: \"$.description\"\n        - setProperty:\n            name: employeeId\n            jsonpath: \"$.employee_id\"\n        - doTry:\n            steps:\n              - setBody:\n                  simple: \"Categorize this expense into ONE of: TRAVEL, MEALS, SOFTWARE, OFFICE_SUPPLIES, EQUIPMENT, PROFESSIONAL_SERVICES, OTHER.\\n\\nMerchant: ${exchangeProperty.merchant}\\nAmount: ${exchangeProperty.amount}\\nDescription: ${exchangeProperty.description}\\n\\nRespond with JSON: {\"category\": \"...\", \"confidence\": 0.0-1.0, \"tax_deductible\": true/false}\"\n              - to:\n                  uri: \"langchain4j-chat:expense-classifier\"\n                  parameters:\n                    chatModel: \"#openaiModel\"\n              - unmarshal:\n                  json:\n                    library: jackson\n              - setProperty:\n                  name: category\n                  jsonpath: \"$.category\"\n              - setProperty:\n                  name: taxDeductible\n                  jsonpath: \"$.tax_deductible\"\n              - setBody:\n                  simple: '{\"employee\":\"${exchangeProperty.employeeId}\",\"merchant\":\"${exchangeProperty.merchant}\",\"amount\":${exchangeProperty.amount},\"category\":\"${exchangeProperty.category}\",\"tax_deductible\":${exchangeProperty.taxDeductible},\"classified_at\":\"${date:now:yyyy-MM-dd HH:mm:ss}\"}'\n              - to:\n                  uri: \"kafka:expenses-classified\"\n                  parameters:\n                    brokers: \"my-cluster-kafka-bootstrap:9092\"\n              - log:\n                  message: \"Expense categorized: ${exchangeProperty.merchant} → ${exchangeProperty.category}\"\n            doCatch:\n              - exception:\n                  - \"java.lang.Exception\"\n                steps:\n                  - log:\n                      message: \"Expense classification failed: ${exception.message}\"\n                      loggingLevel: ERROR\n                  - setHeader:\n                      name: CamelHttpResponseCode\n                      constant: 500\n                  - setBody:\n                      simple: '{\"error\":\"Classification failed\",\"detail\":\"${exception.message}\"}'"
+        "kaotoDesign": "- route:\n    id: expense-categorizer\n    from:\n      uri: \"platform-http:/webhook/expense\"\n      parameters:\n        httpMethodRestrict: POST\n      steps:\n        - unmarshal:\n            json:\n              library: jackson\n        - setProperty:\n            name: merchant\n            jsonpath: \"$.merchant\"\n        - setProperty:\n            name: amount\n            jsonpath: \"$.amount\"\n        - setProperty:\n            name: description\n            jsonpath: \"$.description\"\n        - setProperty:\n            name: employeeId\n            jsonpath: \"$.employee_id\"\n        - doTry:\n            steps:\n              - setBody:\n                  simple: \"Categorize this expense into ONE of: TRAVEL, MEALS, SOFTWARE, OFFICE_SUPPLIES, EQUIPMENT, PROFESSIONAL_SERVICES, OTHER.\\n\\nMerchant: ${exchangeProperty.merchant}\\nAmount: ${exchangeProperty.amount}\\nDescription: ${exchangeProperty.description}\\n\\nRespond with JSON: {\"category\": \"...\", \"confidence\": 0.0-1.0, \"tax_deductible\": true/false}\"\n              - to:\n                  uri: \"langchain4j-chat:expense-classifier\"\n                  parameters:\n                    chatModel: \"#openaiModel\"\n              - unmarshal:\n                  json:\n                    library: jackson\n              - setProperty:\n                  name: category\n                  jsonpath: \"$.category\"\n              - setProperty:\n                  name: taxDeductible\n                  jsonpath: \"$.tax_deductible\"\n              - setBody:\n                  simple: '{\"employee\":\"${exchangeProperty.employeeId}\",\"merchant\":\"${exchangeProperty.merchant}\",\"amount\":${exchangeProperty.amount},\"category\":\"${exchangeProperty.category}\",\"tax_deductible\":${exchangeProperty.taxDeductible},\"classified_at\":\"${date:now:yyyy-MM-dd HH:mm:ss}\"}'\n              - to:\n                  uri: \"kafka:expenses-classified\"\n                  parameters:\n                    brokers: \"my-cluster-kafka-bootstrap:9092\"\n              - log:\n                  message: \"Expense categorized: ${exchangeProperty.merchant} \u2192 ${exchangeProperty.category}\"\n            doCatch:\n              - exception:\n                  - \"java.lang.Exception\"\n                steps:\n                  - log:\n                      message: \"Expense classification failed: ${exception.message}\"\n                      loggingLevel: ERROR\n                  - setHeader:\n                      name: CamelHttpResponseCode\n                      constant: 500\n                  - setBody:\n                      simple: '{\"error\":\"Classification failed\",\"detail\":\"${exception.message}\"}'"
       },
       {
         "name": "onboarding-sequence",
@@ -1489,7 +1489,7 @@
         "components": "timer, http, jackson, langchain4j-chat, slack, kafka, log",
         "description": "Poll review API, AI-analyze sentiment, alert on negative reviews via Slack",
         "pattern": "Review Monitoring",
-        "kaotoDesign": "- route:\n    id: review-sentiment-monitor\n    from:\n      uri: \"timer:reviewPoller\"\n      parameters:\n        period: \"600000\"\n      steps:\n        - setHeader:\n            name: CamelHttpMethod\n            constant: GET\n        - doTry:\n            steps:\n              - to:\n                  uri: \"http://reviews-api.internal:8080/api/v1/reviews?status=new&limit=20\"\n              - unmarshal:\n                  json:\n                    library: jackson\n              - split:\n                  expression:\n                    jsonpath: \"$[*]\"\n                  steps:\n                    - setProperty:\n                        name: reviewId\n                        jsonpath: \"$.id\"\n                    - setProperty:\n                        name: reviewText\n                        jsonpath: \"$.text\"\n                    - setProperty:\n                        name: reviewRating\n                        jsonpath: \"$.rating\"\n                    - setProperty:\n                        name: reviewAuthor\n                        jsonpath: \"$.author\"\n                    - setBody:\n                        simple: \"Rate the sentiment of this review as POSITIVE, NEGATIVE, or MIXED. Respond with one word only.\\n\\nReview: ${exchangeProperty.reviewText}\"\n                    - to:\n                        uri: \"langchain4j-chat:sentiment\"\n                        parameters:\n                          chatModel: \"#openaiModel\"\n                    - setProperty:\n                        name: sentiment\n                        simple: \"${body.trim()}\"\n                    - choice:\n                        when:\n                          - simple: \"${exchangeProperty.sentiment} == 'NEGATIVE'\"\n                            steps:\n                              - setBody:\n                                  simple: \"⭐ *Negative Review Alert*\\nRating: ${exchangeProperty.reviewRating}/5\\nAuthor: ${exchangeProperty.reviewAuthor}\\nReview: ${exchangeProperty.reviewText}\"\n                              - to:\n                                  uri: \"slack:#reviews-alert\"\n                                  parameters:\n                                    webhookUrl: \"https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK\"\n                    - setBody:\n                        simple: '{\"review_id\":\"${exchangeProperty.reviewId}\",\"sentiment\":\"${exchangeProperty.sentiment}\",\"rating\":${exchangeProperty.reviewRating}}'\n                    - marshal:\n                        json:\n                          library: jackson\n                    - to:\n                        uri: \"kafka:reviews-analyzed\"\n                        parameters:\n                          brokers: \"my-cluster-kafka-bootstrap:9092\"\n            doCatch:\n              - exception:\n                  - \"java.lang.Exception\"\n                steps:\n                  - log:\n                      message: \"Review monitoring failed: ${exception.message}\"\n                      loggingLevel: ERROR"
+        "kaotoDesign": "- route:\n    id: review-sentiment-monitor\n    from:\n      uri: \"timer:reviewPoller\"\n      parameters:\n        period: \"600000\"\n      steps:\n        - setHeader:\n            name: CamelHttpMethod\n            constant: GET\n        - doTry:\n            steps:\n              - to:\n                  uri: \"http://reviews-api.internal:8080/api/v1/reviews?status=new&limit=20\"\n              - unmarshal:\n                  json:\n                    library: jackson\n              - split:\n                  expression:\n                    jsonpath: \"$[*]\"\n                  steps:\n                    - setProperty:\n                        name: reviewId\n                        jsonpath: \"$.id\"\n                    - setProperty:\n                        name: reviewText\n                        jsonpath: \"$.text\"\n                    - setProperty:\n                        name: reviewRating\n                        jsonpath: \"$.rating\"\n                    - setProperty:\n                        name: reviewAuthor\n                        jsonpath: \"$.author\"\n                    - setBody:\n                        simple: \"Rate the sentiment of this review as POSITIVE, NEGATIVE, or MIXED. Respond with one word only.\\n\\nReview: ${exchangeProperty.reviewText}\"\n                    - to:\n                        uri: \"langchain4j-chat:sentiment\"\n                        parameters:\n                          chatModel: \"#openaiModel\"\n                    - setProperty:\n                        name: sentiment\n                        simple: \"${body.trim()}\"\n                    - choice:\n                        when:\n                          - simple: \"${exchangeProperty.sentiment} == 'NEGATIVE'\"\n                            steps:\n                              - setBody:\n                                  simple: \"\u2b50 *Negative Review Alert*\\nRating: ${exchangeProperty.reviewRating}/5\\nAuthor: ${exchangeProperty.reviewAuthor}\\nReview: ${exchangeProperty.reviewText}\"\n                              - to:\n                                  uri: \"slack:#reviews-alert\"\n                                  parameters:\n                                    webhookUrl: \"https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK\"\n                    - setBody:\n                        simple: '{\"review_id\":\"${exchangeProperty.reviewId}\",\"sentiment\":\"${exchangeProperty.sentiment}\",\"rating\":${exchangeProperty.reviewRating}}'\n                    - marshal:\n                        json:\n                          library: jackson\n                    - to:\n                        uri: \"kafka:reviews-analyzed\"\n                        parameters:\n                          brokers: \"my-cluster-kafka-bootstrap:9092\"\n            doCatch:\n              - exception:\n                  - \"java.lang.Exception\"\n                steps:\n                  - log:\n                      message: \"Review monitoring failed: ${exception.message}\"\n                      loggingLevel: ERROR"
       },
       {
         "name": "bank-reconciliation",
@@ -1529,7 +1529,7 @@
         "components": "platform-http, kafka, slack, http, jackson, log",
         "description": "Approval request workflow: receive request, notify approver, wait for decision, proceed",
         "pattern": "Approval Workflow",
-        "kaotoDesign": "- route:\n    id: approval-workflow\n    from:\n      uri: \"platform-http:/webhook/approval-request\"\n      parameters:\n        httpMethodRestrict: POST\n      steps:\n        - unmarshal:\n            json:\n              library: jackson\n        - setProperty:\n            name: requestId\n            simple: \"${exchangeProperty.requestId}-${date:now:yyyyMMddHHmmss}\"\n        - setProperty:\n            name: requestType\n            jsonpath: \"$.type\"\n        - setProperty:\n            name: requestor\n            jsonpath: \"$.requestor\"\n        - setProperty:\n            name: approver\n            jsonpath: \"$.approver\"\n        - setProperty:\n            name: details\n            jsonpath: \"$.details\"\n        - setProperty:\n            name: amount\n            jsonpath: \"$.amount\"\n        - log:\n            message: \"Approval request ${exchangeProperty.requestId}: ${exchangeProperty.requestType} from ${exchangeProperty.requestor}\"\n        - doTry:\n            steps:\n              - setBody:\n                  simple: '{\"request_id\":\"${exchangeProperty.requestId}\",\"type\":\"${exchangeProperty.requestType}\",\"requestor\":\"${exchangeProperty.requestor}\",\"approver\":\"${exchangeProperty.approver}\",\"amount\":${exchangeProperty.amount},\"details\":\"${exchangeProperty.details}\",\"status\":\"PENDING\",\"created_at\":\"${date:now:yyyy-MM-dd HH:mm:ss}\"}'\n              - to:\n                  uri: \"kafka:approval-requests\"\n                  parameters:\n                    brokers: \"my-cluster-kafka-bootstrap:9092\"\n              - setBody:\n                  simple: \"📋 *Approval Required*\\n\\n*Request:* ${exchangeProperty.requestId}\\n*Type:* ${exchangeProperty.requestType}\\n*From:* ${exchangeProperty.requestor}\\n*Amount:* $${exchangeProperty.amount}\\n*Details:* ${exchangeProperty.details}\\n\\nApprove at: https://app.example.com/approvals/${exchangeProperty.requestId}\"\n              - to:\n                  uri: \"slack:#approvals\"\n                  parameters:\n                    webhookUrl: \"https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK\"\n              - log:\n                  message: \"Approval notification sent to ${exchangeProperty.approver}\"\n            doCatch:\n              - exception:\n                  - \"java.lang.Exception\"\n                steps:\n                  - log:\n                      message: \"Approval workflow initiation failed: ${exception.message}\"\n                      loggingLevel: ERROR\n        - setBody:\n            simple: '{\"request_id\":\"${exchangeProperty.requestId}\",\"status\":\"PENDING\"}'"
+        "kaotoDesign": "- route:\n    id: approval-workflow\n    from:\n      uri: \"platform-http:/webhook/approval-request\"\n      parameters:\n        httpMethodRestrict: POST\n      steps:\n        - unmarshal:\n            json:\n              library: jackson\n        - setProperty:\n            name: requestId\n            simple: \"${exchangeProperty.requestId}-${date:now:yyyyMMddHHmmss}\"\n        - setProperty:\n            name: requestType\n            jsonpath: \"$.type\"\n        - setProperty:\n            name: requestor\n            jsonpath: \"$.requestor\"\n        - setProperty:\n            name: approver\n            jsonpath: \"$.approver\"\n        - setProperty:\n            name: details\n            jsonpath: \"$.details\"\n        - setProperty:\n            name: amount\n            jsonpath: \"$.amount\"\n        - log:\n            message: \"Approval request ${exchangeProperty.requestId}: ${exchangeProperty.requestType} from ${exchangeProperty.requestor}\"\n        - doTry:\n            steps:\n              - setBody:\n                  simple: '{\"request_id\":\"${exchangeProperty.requestId}\",\"type\":\"${exchangeProperty.requestType}\",\"requestor\":\"${exchangeProperty.requestor}\",\"approver\":\"${exchangeProperty.approver}\",\"amount\":${exchangeProperty.amount},\"details\":\"${exchangeProperty.details}\",\"status\":\"PENDING\",\"created_at\":\"${date:now:yyyy-MM-dd HH:mm:ss}\"}'\n              - to:\n                  uri: \"kafka:approval-requests\"\n                  parameters:\n                    brokers: \"my-cluster-kafka-bootstrap:9092\"\n              - setBody:\n                  simple: \"\ud83d\udccb *Approval Required*\\n\\n*Request:* ${exchangeProperty.requestId}\\n*Type:* ${exchangeProperty.requestType}\\n*From:* ${exchangeProperty.requestor}\\n*Amount:* $${exchangeProperty.amount}\\n*Details:* ${exchangeProperty.details}\\n\\nApprove at: https://app.example.com/approvals/${exchangeProperty.requestId}\"\n              - to:\n                  uri: \"slack:#approvals\"\n                  parameters:\n                    webhookUrl: \"https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK\"\n              - log:\n                  message: \"Approval notification sent to ${exchangeProperty.approver}\"\n            doCatch:\n              - exception:\n                  - \"java.lang.Exception\"\n                steps:\n                  - log:\n                      message: \"Approval workflow initiation failed: ${exception.message}\"\n                      loggingLevel: ERROR\n        - setBody:\n            simple: '{\"request_id\":\"${exchangeProperty.requestId}\",\"status\":\"PENDING\"}'"
       },
       {
         "name": "report-generation",
@@ -1537,20 +1537,20 @@
         "components": "cron, http, jackson, freemarker, smtp, file, log",
         "description": "Scheduled report: query multiple data sources, format with template, email and archive",
         "pattern": "Report Generation",
-        "kaotoDesign": "- route:\n    id: report-generation\n    from:\n      uri: \"cron:weeklyReport\"\n      parameters:\n        schedule: \"0 7 * * MON\"\n      steps:\n        - log:\n            message: \"Generating weekly report\"\n        - setProperty:\n            name: reportWeek\n            simple: \"${date:now:yyyy-'W'ww}\"\n        - doTry:\n            steps:\n              - setHeader:\n                  name: CamelHttpMethod\n                  constant: GET\n              - to:\n                  uri: \"http://analytics-api.internal:8080/api/v1/metrics/weekly\"\n              - unmarshal:\n                  json:\n                    library: jackson\n              - setProperty:\n                  name: metricsData\n                  simple: \"${body}\"\n              - setHeader:\n                  name: CamelHttpMethod\n                  constant: GET\n              - to:\n                  uri: \"http://sales-api.internal:8080/api/v1/pipeline/summary\"\n              - unmarshal:\n                  json:\n                    library: jackson\n              - setProperty:\n                  name: salesData\n                  simple: \"${body}\"\n              - setHeader:\n                  name: CamelHttpMethod\n                  constant: GET\n              - to:\n                  uri: \"http://support-api.internal:8080/api/v1/tickets/summary\"\n              - unmarshal:\n                  json:\n                    library: jackson\n              - setProperty:\n                  name: supportData\n                  simple: \"${body}\"\n              - setBody:\n                  simple: '{\"week\":\"${exchangeProperty.reportWeek}\",\"metrics\":${exchangeProperty.metricsData},\"sales\":${exchangeProperty.salesData},\"support\":${exchangeProperty.supportData},\"generated_at\":\"${date:now:yyyy-MM-dd HH:mm:ss}\"}'\n              - to:\n                  uri: \"freemarker:templates/weekly-report.ftl\"\n              - setProperty:\n                  name: reportHtml\n                  simple: \"${body}\"\n              - to:\n                  uri: \"file:output/reports\"\n                  parameters:\n                    fileName: \"weekly-report-${exchangeProperty.reportWeek}.html\"\n              - setBody:\n                  simple: \"${exchangeProperty.reportHtml}\"\n              - setHeader:\n                  name: Subject\n                  simple: \"Weekly Report — ${exchangeProperty.reportWeek}\"\n              - setHeader:\n                  name: To\n                  constant: \"team@example.com\"\n              - setHeader:\n                  name: Content-Type\n                  constant: \"text/html\"\n              - to:\n                  uri: \"smtp:mail.example.com\"\n                  parameters:\n                    username: \"reports@example.com\"\n                    password: \"{{smtp.password}}\"\n              - log:\n                  message: \"Weekly report generated and distributed: ${exchangeProperty.reportWeek}\"\n            doCatch:\n              - exception:\n                  - \"java.lang.Exception\"\n                steps:\n                  - log:\n                      message: \"Report generation failed: ${exception.message}\"\n                      loggingLevel: ERROR"
+        "kaotoDesign": "- route:\n    id: report-generation\n    from:\n      uri: \"cron:weeklyReport\"\n      parameters:\n        schedule: \"0 7 * * MON\"\n      steps:\n        - log:\n            message: \"Generating weekly report\"\n        - setProperty:\n            name: reportWeek\n            simple: \"${date:now:yyyy-'W'ww}\"\n        - doTry:\n            steps:\n              - setHeader:\n                  name: CamelHttpMethod\n                  constant: GET\n              - to:\n                  uri: \"http://analytics-api.internal:8080/api/v1/metrics/weekly\"\n              - unmarshal:\n                  json:\n                    library: jackson\n              - setProperty:\n                  name: metricsData\n                  simple: \"${body}\"\n              - setHeader:\n                  name: CamelHttpMethod\n                  constant: GET\n              - to:\n                  uri: \"http://sales-api.internal:8080/api/v1/pipeline/summary\"\n              - unmarshal:\n                  json:\n                    library: jackson\n              - setProperty:\n                  name: salesData\n                  simple: \"${body}\"\n              - setHeader:\n                  name: CamelHttpMethod\n                  constant: GET\n              - to:\n                  uri: \"http://support-api.internal:8080/api/v1/tickets/summary\"\n              - unmarshal:\n                  json:\n                    library: jackson\n              - setProperty:\n                  name: supportData\n                  simple: \"${body}\"\n              - setBody:\n                  simple: '{\"week\":\"${exchangeProperty.reportWeek}\",\"metrics\":${exchangeProperty.metricsData},\"sales\":${exchangeProperty.salesData},\"support\":${exchangeProperty.supportData},\"generated_at\":\"${date:now:yyyy-MM-dd HH:mm:ss}\"}'\n              - to:\n                  uri: \"freemarker:templates/weekly-report.ftl\"\n              - setProperty:\n                  name: reportHtml\n                  simple: \"${body}\"\n              - to:\n                  uri: \"file:output/reports\"\n                  parameters:\n                    fileName: \"weekly-report-${exchangeProperty.reportWeek}.html\"\n              - setBody:\n                  simple: \"${exchangeProperty.reportHtml}\"\n              - setHeader:\n                  name: Subject\n                  simple: \"Weekly Report \u2014 ${exchangeProperty.reportWeek}\"\n              - setHeader:\n                  name: To\n                  constant: \"team@example.com\"\n              - setHeader:\n                  name: Content-Type\n                  constant: \"text/html\"\n              - to:\n                  uri: \"smtp:mail.example.com\"\n                  parameters:\n                    username: \"reports@example.com\"\n                    password: \"{{smtp.password}}\"\n              - log:\n                  message: \"Weekly report generated and distributed: ${exchangeProperty.reportWeek}\"\n            doCatch:\n              - exception:\n                  - \"java.lang.Exception\"\n                steps:\n                  - log:\n                      message: \"Report generation failed: ${exception.message}\"\n                      loggingLevel: ERROR"
       }
     ]
   },
   {
     "id": "publicapi",
-    "icon": "🌍",
+    "icon": "\ud83c\udf0d",
     "title": "Public API Quickstart (No Auth)",
     "flows": [
       {
         "name": "publicapi-bitcoin-price-poll",
         "type": "CAMEL_ROUTE",
         "components": "timer, http, unmarshal, log",
-        "description": "Polls CoinDesk every 30s and logs the current Exchange rate in USD — results in worker pod logs (Flow Logs tab), not HTTP response.",
+        "description": "Polls CoinDesk every 30s and logs the current Exchange rate in USD \u2014 results in worker pod logs (Flow Logs tab), not HTTP response.",
         "pattern": "Simple Poll + Log",
         "kaotoDesign": "- route:\n    id: publicapi-bitcoin-price-poll\n    from:\n      uri: \"timer:bitcoin\"\n      parameters:\n        period: \"30000\"\n      steps:\n        - to:\n            uri: \"https://open.er-api.com/v6/latest/USD\"\n        - unmarshal:\n            json: {}\n        - setProperty:\n            name: btcPrice\n            jsonpath:\n              expression: \"$.rates.EUR\"\n        - setProperty:\n            name: btcCurrency\n            jsonpath:\n              expression: \"$.base_code\"\n        - log:\n            message: \"Exchange rate: ${exchangeProperty.btcPrice} ${exchangeProperty.btcCurrency}\""
       },
@@ -1558,15 +1558,15 @@
         "name": "publicapi-spacex-latest-launch",
         "type": "CAMEL_ROUTE",
         "components": "timer, http, unmarshal, log",
-        "description": "Fetches the latest SpaceX launch and logs mission name, date, and success status — results in worker pod logs (Flow Logs tab), not HTTP response.",
+        "description": "Fetches the latest SpaceX launch and logs mission name, date, and success status \u2014 results in worker pod logs (Flow Logs tab), not HTTP response.",
         "pattern": "Simple Poll + Log",
-        "kaotoDesign": "- route:\n    id: publicapi-spacex-latest-launch\n    from:\n      uri: \"timer:spacex\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"https://api.spacexdata.com/v5/launches/latest\"\n        - unmarshal:\n            json: {}\n        - setProperty:\n            name: missionName\n            jsonpath:\n              expression: \"$.name\"\n        - setProperty:\n            name: launchDate\n            jsonpath:\n              expression: \"$.date_utc\"\n        - setProperty:\n            name: launchSuccess\n            jsonpath:\n              expression: \"$.success\"\n        - log:\n            message: \"SpaceX latest: ${exchangeProperty.missionName} on ${exchangeProperty.launchDate} — success: ${exchangeProperty.launchSuccess}\""
+        "kaotoDesign": "- route:\n    id: publicapi-spacex-latest-launch\n    from:\n      uri: \"timer:spacex\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"https://api.spacexdata.com/v5/launches/latest\"\n        - unmarshal:\n            json: {}\n        - setProperty:\n            name: missionName\n            jsonpath:\n              expression: \"$.name\"\n        - setProperty:\n            name: launchDate\n            jsonpath:\n              expression: \"$.date_utc\"\n        - setProperty:\n            name: launchSuccess\n            jsonpath:\n              expression: \"$.success\"\n        - log:\n            message: \"SpaceX latest: ${exchangeProperty.missionName} on ${exchangeProperty.launchDate} \u2014 success: ${exchangeProperty.launchSuccess}\""
       },
       {
         "name": "publicapi-cat-fact",
         "type": "CAMEL_ROUTE",
         "components": "timer, http, unmarshal, log",
-        "description": "Fetches a random cat fact every 20s and logs it — results in worker pod logs (Flow Logs tab), not HTTP response.",
+        "description": "Fetches a random cat fact every 20s and logs it \u2014 results in worker pod logs (Flow Logs tab), not HTTP response.",
         "pattern": "Simple Poll + Log",
         "kaotoDesign": "- route:\n    id: publicapi-cat-fact\n    from:\n      uri: \"timer:catfact\"\n      parameters:\n        period: \"20000\"\n      steps:\n        - to:\n            uri: \"https://catfact.ninja/fact\"\n        - unmarshal:\n            json: {}\n        - setProperty:\n            name: fact\n            jsonpath:\n              expression: \"$.fact\"\n        - log:\n            message: \"Cat Fact: ${exchangeProperty.fact}\""
       },
@@ -1574,15 +1574,15 @@
         "name": "publicapi-random-joke",
         "type": "CAMEL_ROUTE",
         "components": "timer, http, unmarshal, log",
-        "description": "Fetches a random joke and logs the setup and punchline — results in worker pod logs (Flow Logs tab), not HTTP response.",
+        "description": "Fetches a random joke and logs the setup and punchline \u2014 results in worker pod logs (Flow Logs tab), not HTTP response.",
         "pattern": "Simple Poll + Log",
-        "kaotoDesign": "- route:\n    id: publicapi-random-joke\n    from:\n      uri: \"timer:joke\"\n      parameters:\n        period: \"25000\"\n      steps:\n        - to:\n            uri: \"https://official-joke-api.appspot.com/random_joke\"\n        - unmarshal:\n            json: {}\n        - setProperty:\n            name: jokeSetup\n            jsonpath:\n              expression: \"$.setup\"\n        - setProperty:\n            name: jokePunchline\n            jsonpath:\n              expression: \"$.punchline\"\n        - log:\n            message: \"Joke — ${exchangeProperty.jokeSetup} ... ${exchangeProperty.jokePunchline}\""
+        "kaotoDesign": "- route:\n    id: publicapi-random-joke\n    from:\n      uri: \"timer:joke\"\n      parameters:\n        period: \"25000\"\n      steps:\n        - to:\n            uri: \"https://official-joke-api.appspot.com/random_joke\"\n        - unmarshal:\n            json: {}\n        - setProperty:\n            name: jokeSetup\n            jsonpath:\n              expression: \"$.setup\"\n        - setProperty:\n            name: jokePunchline\n            jsonpath:\n              expression: \"$.punchline\"\n        - log:\n            message: \"Joke \u2014 ${exchangeProperty.jokeSetup} ... ${exchangeProperty.jokePunchline}\""
       },
       {
         "name": "publicapi-americas-countries-split",
         "type": "CAMEL_ROUTE",
         "components": "timer, http, unmarshal, split, log",
-        "description": "Fetches all countries in the Americas and splits the array to log each country name and capital — results in worker pod logs (Flow Logs tab), not HTTP response.",
+        "description": "Fetches all countries in the Americas and splits the array to log each country name and capital \u2014 results in worker pod logs (Flow Logs tab), not HTTP response.",
         "pattern": "Poll + Split Array",
         "kaotoDesign": "- route:\n    id: publicapi-americas-countries-split\n    from:\n      uri: \"timer:countries\"\n      parameters:\n        period: \"120000\"\n      steps:\n        - to:\n            uri: \"https://restcountries.com/v3.1/region/americas\"\n        - unmarshal:\n            json: {}\n        - split:\n            jsonpath: \"$[*]\"\n            steps:\n              - setProperty:\n                  name: countryName\n                  jsonpath:\n                    expression: \"$.name.common\"\n              - setProperty:\n                  name: capital\n                  jsonpath:\n                    expression: \"$.capital[0]\"\n              - log:\n                  message: \"Country: ${exchangeProperty.countryName}, Capital: ${exchangeProperty.capital}\""
       },
@@ -1590,7 +1590,7 @@
         "name": "publicapi-jsonplaceholder-users-split",
         "type": "CAMEL_ROUTE",
         "components": "timer, http, unmarshal, split, log",
-        "description": "Fetches all JSONPlaceholder users and splits the array to log each user's name and email — results in worker pod logs (Flow Logs tab), not HTTP response.",
+        "description": "Fetches all JSONPlaceholder users and splits the array to log each user's name and email \u2014 results in worker pod logs (Flow Logs tab), not HTTP response.",
         "pattern": "Poll + Split Array",
         "kaotoDesign": "- route:\n    id: publicapi-jsonplaceholder-users-split\n    from:\n      uri: \"timer:users\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"https://jsonplaceholder.typicode.com/users\"\n        - unmarshal:\n            json: {}\n        - split:\n            jsonpath: \"$[*]\"\n            steps:\n              - setProperty:\n                  name: userName\n                  jsonpath:\n                    expression: \"$.name\"\n              - setProperty:\n                  name: userEmail\n                  jsonpath:\n                    expression: \"$.email\"\n              - log:\n                  message: \"User: ${exchangeProperty.userName} <${exchangeProperty.userEmail}>\""
       },
@@ -1606,7 +1606,7 @@
         "name": "publicapi-pokemon-type-router",
         "type": "CAMEL_ROUTE",
         "components": "timer, http, unmarshal, choice, log",
-        "description": "Fetches Pokemon data and routes by type — fire, water, or other",
+        "description": "Fetches Pokemon data and routes by type \u2014 fire, water, or other",
         "pattern": "Content-Based Routing",
         "kaotoDesign": "- route:\n    id: publicapi-pokemon-type-router\n    from:\n      uri: \"timer:pokemon\"\n      parameters:\n        period: \"45000\"\n      steps:\n        - to:\n            uri: \"https://pokeapi.co/api/v2/pokemon/1\"\n        - unmarshal:\n            json: {}\n        - setProperty:\n            name: pokemonName\n            jsonpath:\n              expression: \"$.name\"\n        - setProperty:\n            name: pokemonType\n            jsonpath:\n              expression: \"$.types[0].type.name\"\n        - setProperty:\n            name: pokemonWeight\n            jsonpath:\n              expression: \"$.weight\"\n        - choice:\n            when:\n              - simple: \"${exchangeProperty.pokemonType} == 'fire'\"\n                steps:\n                  - log:\n                      message: \"FIRE type: ${exchangeProperty.pokemonName} (weight: ${exchangeProperty.pokemonWeight})\"\n              - simple: \"${exchangeProperty.pokemonType} == 'water'\"\n                steps:\n                  - log:\n                      message: \"WATER type: ${exchangeProperty.pokemonName} (weight: ${exchangeProperty.pokemonWeight})\"\n            otherwise:\n              steps:\n                - log:\n                    message: \"OTHER type (${exchangeProperty.pokemonType}): ${exchangeProperty.pokemonName} (weight: ${exchangeProperty.pokemonWeight})\""
       },
@@ -1616,7 +1616,7 @@
         "components": "timer, http, unmarshal, log",
         "description": "Calls CoinDesk and IP geolocation APIs, then logs a combined summary of Exchange rate and current location",
         "pattern": "Multi-API Composition",
-        "kaotoDesign": "- route:\n    id: publicapi-bitcoin-vs-ipgeo-compose\n    from:\n      uri: \"timer:compose\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"https://open.er-api.com/v6/latest/USD\"\n        - unmarshal:\n            json: {}\n        - setProperty:\n            name: btcRate\n            jsonpath:\n              expression: \"$.rates.EUR\"\n        - to:\n            uri: \"https://ipapi.co/json/\"\n        - unmarshal:\n            json: {}\n        - setProperty:\n            name: ipCity\n            jsonpath:\n              expression: \"$.city\"\n        - setProperty:\n            name: ipCountry\n            jsonpath:\n              expression: \"$.country_name\"\n        - log:\n            message: \"From ${exchangeProperty.ipCity}, ${exchangeProperty.ipCountry} — BTC is ${exchangeProperty.btcRate} USD\""
+        "kaotoDesign": "- route:\n    id: publicapi-bitcoin-vs-ipgeo-compose\n    from:\n      uri: \"timer:compose\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"https://open.er-api.com/v6/latest/USD\"\n        - unmarshal:\n            json: {}\n        - setProperty:\n            name: btcRate\n            jsonpath:\n              expression: \"$.rates.EUR\"\n        - to:\n            uri: \"https://ipapi.co/json/\"\n        - unmarshal:\n            json: {}\n        - setProperty:\n            name: ipCity\n            jsonpath:\n              expression: \"$.city\"\n        - setProperty:\n            name: ipCountry\n            jsonpath:\n              expression: \"$.country_name\"\n        - log:\n            message: \"From ${exchangeProperty.ipCity}, ${exchangeProperty.ipCountry} \u2014 BTC is ${exchangeProperty.btcRate} USD\""
       },
       {
         "name": "publicapi-joke-catfact-mashup",
@@ -1624,13 +1624,13 @@
         "components": "timer, http, unmarshal, log",
         "description": "Calls both Joke API and Cat Facts API and logs a combined fun-fact message",
         "pattern": "Multi-API Composition",
-        "kaotoDesign": "- route:\n    id: publicapi-joke-catfact-mashup\n    from:\n      uri: \"timer:mashup\"\n      parameters:\n        period: \"30000\"\n      steps:\n        - to:\n            uri: \"https://official-joke-api.appspot.com/random_joke\"\n        - unmarshal:\n            json: {}\n        - setProperty:\n            name: jokeSetup\n            jsonpath:\n              expression: \"$.setup\"\n        - setProperty:\n            name: jokePunchline\n            jsonpath:\n              expression: \"$.punchline\"\n        - to:\n            uri: \"https://catfact.ninja/fact\"\n        - unmarshal:\n            json: {}\n        - setProperty:\n            name: catFact\n            jsonpath:\n              expression: \"$.fact\"\n        - log:\n            message: \"Fun break — Joke: ${exchangeProperty.jokeSetup} → ${exchangeProperty.jokePunchline} | Cat Fact: ${exchangeProperty.catFact}\""
+        "kaotoDesign": "- route:\n    id: publicapi-joke-catfact-mashup\n    from:\n      uri: \"timer:mashup\"\n      parameters:\n        period: \"30000\"\n      steps:\n        - to:\n            uri: \"https://official-joke-api.appspot.com/random_joke\"\n        - unmarshal:\n            json: {}\n        - setProperty:\n            name: jokeSetup\n            jsonpath:\n              expression: \"$.setup\"\n        - setProperty:\n            name: jokePunchline\n            jsonpath:\n              expression: \"$.punchline\"\n        - to:\n            uri: \"https://catfact.ninja/fact\"\n        - unmarshal:\n            json: {}\n        - setProperty:\n            name: catFact\n            jsonpath:\n              expression: \"$.fact\"\n        - log:\n            message: \"Fun break \u2014 Joke: ${exchangeProperty.jokeSetup} \u2192 ${exchangeProperty.jokePunchline} | Cat Fact: ${exchangeProperty.catFact}\""
       },
       {
         "name": "publicapi-dog-image-with-trycatch",
         "type": "CAMEL_ROUTE",
         "components": "timer, http, unmarshal, doTry, log",
-        "description": "Fetches a random dog image URL with error handling — logs a fallback message on failure",
+        "description": "Fetches a random dog image URL with error handling \u2014 logs a fallback message on failure",
         "pattern": "Error Handling (doTry/doCatch)",
         "kaotoDesign": "- route:\n    id: publicapi-dog-image-with-trycatch\n    from:\n      uri: \"timer:dog\"\n      parameters:\n        period: \"30000\"\n      steps:\n        - doTry:\n            steps:\n              - to:\n                  uri: \"https://dog.ceo/api/breeds/image/random\"\n              - unmarshal:\n                  json: {}\n              - setProperty:\n                  name: dogImage\n                  jsonpath:\n                    expression: \"$.message\"\n              - log:\n                  message: \"Random dog image: ${exchangeProperty.dogImage}\"\n            doCatch:\n              - exception:\n                  - \"java.lang.Exception\"\n                steps:\n                  - log:\n                      message: \"Failed to fetch dog image: ${exception.message}\"\n                      loggingLevel: WARN"
       },
@@ -1656,7 +1656,7 @@
         "components": "timer, http, unmarshal, log",
         "description": "Checks Exchange rate every 10 minutes with throttled polling cadence",
         "pattern": "Throttled Polling",
-        "kaotoDesign": "- route:\n    id: publicapi-hourly-bitcoin-check\n    from:\n      uri: \"timer:btccheck\"\n      parameters:\n        period: \"600000\"\n      steps:\n        - to:\n            uri: \"https://open.er-api.com/v6/latest/USD\"\n        - unmarshal:\n            json: {}\n        - setProperty:\n            name: usdRate\n            jsonpath:\n              expression: \"$.rates.EUR\"\n        - setProperty:\n            name: eurRate\n            jsonpath:\n              expression: \"$.rates.EUR\"\n        - setProperty:\n            name: gbpRate\n            jsonpath:\n              expression: \"$.rates.GBP\"\n        - log:\n            message: \"BTC check — USD: ${exchangeProperty.usdRate} | EUR: ${exchangeProperty.eurRate} | GBP: ${exchangeProperty.gbpRate}\""
+        "kaotoDesign": "- route:\n    id: publicapi-hourly-bitcoin-check\n    from:\n      uri: \"timer:btccheck\"\n      parameters:\n        period: \"600000\"\n      steps:\n        - to:\n            uri: \"https://open.er-api.com/v6/latest/USD\"\n        - unmarshal:\n            json: {}\n        - setProperty:\n            name: usdRate\n            jsonpath:\n              expression: \"$.rates.EUR\"\n        - setProperty:\n            name: eurRate\n            jsonpath:\n              expression: \"$.rates.EUR\"\n        - setProperty:\n            name: gbpRate\n            jsonpath:\n              expression: \"$.rates.GBP\"\n        - log:\n            message: \"BTC check \u2014 USD: ${exchangeProperty.usdRate} | EUR: ${exchangeProperty.eurRate} | GBP: ${exchangeProperty.gbpRate}\""
       },
       {
         "name": "publicapi-agify-name-enrichment",
@@ -1664,7 +1664,7 @@
         "components": "timer, http, unmarshal, log",
         "description": "Predicts the age for a name via Agify, then enriches with nationality prediction from Nationalize",
         "pattern": "Data Enrichment",
-        "kaotoDesign": "- route:\n    id: publicapi-agify-name-enrichment\n    from:\n      uri: \"timer:agify\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"https://api.agify.io?name=michael\"\n        - unmarshal:\n            json: {}\n        - setProperty:\n            name: predictedAge\n            jsonpath:\n              expression: \"$.age\"\n        - setProperty:\n            name: queryName\n            jsonpath:\n              expression: \"$.name\"\n        - to:\n            uri: \"https://api.nationalize.io?name=michael\"\n        - unmarshal:\n            json: {}\n        - setProperty:\n            name: topCountry\n            jsonpath:\n              expression: \"$.country[0].country_id\"\n        - setProperty:\n            name: topProbability\n            jsonpath:\n              expression: \"$.country[0].probability\"\n        - log:\n            message: \"Name: ${exchangeProperty.queryName} — predicted age: ${exchangeProperty.predictedAge}, top nationality: ${exchangeProperty.topCountry} (prob: ${exchangeProperty.topProbability})\""
+        "kaotoDesign": "- route:\n    id: publicapi-agify-name-enrichment\n    from:\n      uri: \"timer:agify\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"https://api.agify.io?name=michael\"\n        - unmarshal:\n            json: {}\n        - setProperty:\n            name: predictedAge\n            jsonpath:\n              expression: \"$.age\"\n        - setProperty:\n            name: queryName\n            jsonpath:\n              expression: \"$.name\"\n        - to:\n            uri: \"https://api.nationalize.io?name=michael\"\n        - unmarshal:\n            json: {}\n        - setProperty:\n            name: topCountry\n            jsonpath:\n              expression: \"$.country[0].country_id\"\n        - setProperty:\n            name: topProbability\n            jsonpath:\n              expression: \"$.country[0].probability\"\n        - log:\n            message: \"Name: ${exchangeProperty.queryName} \u2014 predicted age: ${exchangeProperty.predictedAge}, top nationality: ${exchangeProperty.topCountry} (prob: ${exchangeProperty.topProbability})\""
       },
       {
         "name": "publicapi-pokemon-enriched-profile",
@@ -1672,7 +1672,7 @@
         "components": "timer, http, unmarshal, log",
         "description": "Fetches Pokemon data and enriches it with base stats, abilities, and sprite URL",
         "pattern": "Data Enrichment",
-        "kaotoDesign": "- route:\n    id: publicapi-pokemon-enriched-profile\n    from:\n      uri: \"timer:pokemon-enrich\"\n      parameters:\n        period: \"45000\"\n      steps:\n        - to:\n            uri: \"https://pokeapi.co/api/v2/pokemon/1\"\n        - unmarshal:\n            json: {}\n        - setProperty:\n            name: pokeName\n            jsonpath:\n              expression: \"$.name\"\n        - setProperty:\n            name: pokeHeight\n            jsonpath:\n              expression: \"$.height\"\n        - setProperty:\n            name: pokeWeight\n            jsonpath:\n              expression: \"$.weight\"\n        - setProperty:\n            name: pokeAbility\n            jsonpath:\n              expression: \"$.abilities[0].ability.name\"\n        - setProperty:\n            name: pokeSprite\n            jsonpath:\n              expression: \"$.sprites.front_default\"\n        - log:\n            message: \"Pokemon profile — ${exchangeProperty.pokeName}: height=${exchangeProperty.pokeHeight}, weight=${exchangeProperty.pokeWeight}, ability=${exchangeProperty.pokeAbility}, sprite=${exchangeProperty.pokeSprite}\""
+        "kaotoDesign": "- route:\n    id: publicapi-pokemon-enriched-profile\n    from:\n      uri: \"timer:pokemon-enrich\"\n      parameters:\n        period: \"45000\"\n      steps:\n        - to:\n            uri: \"https://pokeapi.co/api/v2/pokemon/1\"\n        - unmarshal:\n            json: {}\n        - setProperty:\n            name: pokeName\n            jsonpath:\n              expression: \"$.name\"\n        - setProperty:\n            name: pokeHeight\n            jsonpath:\n              expression: \"$.height\"\n        - setProperty:\n            name: pokeWeight\n            jsonpath:\n              expression: \"$.weight\"\n        - setProperty:\n            name: pokeAbility\n            jsonpath:\n              expression: \"$.abilities[0].ability.name\"\n        - setProperty:\n            name: pokeSprite\n            jsonpath:\n              expression: \"$.sprites.front_default\"\n        - log:\n            message: \"Pokemon profile \u2014 ${exchangeProperty.pokeName}: height=${exchangeProperty.pokeHeight}, weight=${exchangeProperty.pokeWeight}, ability=${exchangeProperty.pokeAbility}, sprite=${exchangeProperty.pokeSprite}\""
       },
       {
         "name": "publicapi-post-comments-aggregate",
@@ -1680,7 +1680,7 @@
         "components": "timer, http, unmarshal, split, log",
         "description": "Fetches comments for a JSONPlaceholder post and aggregates them into a summary count",
         "pattern": "Aggregation",
-        "kaotoDesign": "- route:\n    id: publicapi-post-comments-aggregate\n    from:\n      uri: \"timer:comments-agg\"\n      parameters:\n        period: \"90000\"\n      steps:\n        - to:\n            uri: \"https://jsonplaceholder.typicode.com/posts/1/comments\"\n        - unmarshal:\n            json: {}\n        - setProperty:\n            name: totalComments\n            jsonpath:\n              expression: \"$.length()\"\n        - split:\n            jsonpath: \"$[*]\"\n            steps:\n              - setProperty:\n                  name: commenterName\n                  jsonpath:\n                    expression: \"$.name\"\n              - setProperty:\n                  name: commenterEmail\n                  jsonpath:\n                    expression: \"$.email\"\n              - log:\n                  message: \"Comment by ${exchangeProperty.commenterName} (${exchangeProperty.commenterEmail})\"\n        - log:\n            message: \"Aggregation complete — total comments on post 1: ${exchangeProperty.totalComments}\""
+        "kaotoDesign": "- route:\n    id: publicapi-post-comments-aggregate\n    from:\n      uri: \"timer:comments-agg\"\n      parameters:\n        period: \"90000\"\n      steps:\n        - to:\n            uri: \"https://jsonplaceholder.typicode.com/posts/1/comments\"\n        - unmarshal:\n            json: {}\n        - setProperty:\n            name: totalComments\n            jsonpath:\n              expression: \"$.length()\"\n        - split:\n            jsonpath: \"$[*]\"\n            steps:\n              - setProperty:\n                  name: commenterName\n                  jsonpath:\n                    expression: \"$.name\"\n              - setProperty:\n                  name: commenterEmail\n                  jsonpath:\n                    expression: \"$.email\"\n              - log:\n                  message: \"Comment by ${exchangeProperty.commenterName} (${exchangeProperty.commenterEmail})\"\n        - log:\n            message: \"Aggregation complete \u2014 total comments on post 1: ${exchangeProperty.totalComments}\""
       },
       {
         "name": "publicapi-multi-currency-aggregate",
@@ -1688,7 +1688,7 @@
         "components": "timer, http, unmarshal, log",
         "description": "Aggregates Exchange rates across USD, EUR, and GBP from CoinDesk into a single summary log",
         "pattern": "Aggregation",
-        "kaotoDesign": "- route:\n    id: publicapi-multi-currency-aggregate\n    from:\n      uri: \"timer:multi-currency\"\n      parameters:\n        period: \"120000\"\n      steps:\n        - to:\n            uri: \"https://open.er-api.com/v6/latest/USD\"\n        - unmarshal:\n            json: {}\n        - setProperty:\n            name: usd\n            jsonpath:\n              expression: \"$.rates.EUR\"\n        - setProperty:\n            name: eur\n            jsonpath:\n              expression: \"$.rates.EUR\"\n        - setProperty:\n            name: gbp\n            jsonpath:\n              expression: \"$.rates.GBP\"\n        - setProperty:\n            name: updatedTime\n            jsonpath:\n              expression: \"$.time.updated\"\n        - log:\n            message: \"BTC aggregate — USD: ${exchangeProperty.usd}, EUR: ${exchangeProperty.eur}, GBP: ${exchangeProperty.gbp} (as of ${exchangeProperty.updatedTime})\""
+        "kaotoDesign": "- route:\n    id: publicapi-multi-currency-aggregate\n    from:\n      uri: \"timer:multi-currency\"\n      parameters:\n        period: \"120000\"\n      steps:\n        - to:\n            uri: \"https://open.er-api.com/v6/latest/USD\"\n        - unmarshal:\n            json: {}\n        - setProperty:\n            name: usd\n            jsonpath:\n              expression: \"$.rates.EUR\"\n        - setProperty:\n            name: eur\n            jsonpath:\n              expression: \"$.rates.EUR\"\n        - setProperty:\n            name: gbp\n            jsonpath:\n              expression: \"$.rates.GBP\"\n        - setProperty:\n            name: updatedTime\n            jsonpath:\n              expression: \"$.time.updated\"\n        - log:\n            message: \"BTC aggregate \u2014 USD: ${exchangeProperty.usd}, EUR: ${exchangeProperty.eur}, GBP: ${exchangeProperty.gbp} (as of ${exchangeProperty.updatedTime})\""
       },
       {
         "name": "publicapi-ip-geo-filter",
@@ -1726,7 +1726,7 @@
         "name": "publicapi-http-cat-fact",
         "type": "CAMEL_ROUTE",
         "components": "platform-http, http, jackson, jsonpath",
-        "description": "HTTP GET /api/cat-fact — calls catfact.ninja and returns JSON (test via curl on worker route)",
+        "description": "HTTP GET /api/cat-fact \u2014 calls catfact.ninja and returns JSON (test via curl on worker route)",
         "pattern": "HTTP Invoke + JSON Response",
         "kaotoDesign": "- route:\n    id: publicapi-http-cat-fact\n    from:\n      uri: \"platform-http:/api/cat-fact\"\n      parameters:\n        httpMethodRestrict: GET\n      steps:\n        - setHeader:\n            name: CamelHttpMethod\n            constant: GET\n        - to:\n            uri: \"https://catfact.ninja/fact\"\n        - unmarshal:\n            json: {}\n        - marshal:\n            json: {}\n        - setHeader:\n            name: Content-Type\n            constant: \"application/json\""
       },
@@ -1734,7 +1734,7 @@
         "name": "publicapi-http-exchange-rate",
         "type": "CAMEL_ROUTE",
         "components": "platform-http, http, jackson, jsonpath",
-        "description": "HTTP GET /api/exchange-rate — returns USD/EUR/GBP rates as JSON from open.er-api.com",
+        "description": "HTTP GET /api/exchange-rate \u2014 returns USD/EUR/GBP rates as JSON from open.er-api.com",
         "pattern": "HTTP Invoke + JSON Response",
         "kaotoDesign": "- route:\n    id: publicapi-http-exchange-rate\n    from:\n      uri: \"platform-http:/api/exchange-rate\"\n      parameters:\n        httpMethodRestrict: GET\n      steps:\n        - to:\n            uri: \"https://open.er-api.com/v6/latest/USD\"\n        - unmarshal:\n            json: {}\n        - marshal:\n            json: {}\n        - setHeader:\n            name: Content-Type\n            constant: \"application/json\""
       },
@@ -1742,7 +1742,7 @@
         "name": "publicapi-http-spacex-latest",
         "type": "CAMEL_ROUTE",
         "components": "platform-http, http, jackson, jsonpath",
-        "description": "HTTP GET /api/spacex/latest — returns latest SpaceX launch as JSON",
+        "description": "HTTP GET /api/spacex/latest \u2014 returns latest SpaceX launch as JSON",
         "pattern": "HTTP Invoke + JSON Response",
         "kaotoDesign": "- route:\n    id: publicapi-http-spacex-latest\n    from:\n      uri: \"platform-http:/api/spacex/latest\"\n      parameters:\n        httpMethodRestrict: GET\n      steps:\n        - to:\n            uri: \"https://api.spacexdata.com/v5/launches/latest\"\n        - unmarshal:\n            json: {}\n        - marshal:\n            json: {}\n        - setHeader:\n            name: Content-Type\n            constant: \"application/json\""
       },
@@ -1751,15 +1751,15 @@
         "owner": "maximilianoPizarro",
         "type": "CAMEL_ROUTE",
         "components": "timer, https, jsonpath, choice, doTry",
-        "description": "Polls Open-Meteo every 2 min for Madrid weather — logs heat alert when temperature exceeds 30°C (no API key)",
+        "description": "Polls Open-Meteo every 2 min for Madrid weather \u2014 logs heat alert when temperature exceeds 30\u00b0C (no API key)",
         "pattern": "Scheduled Public API Poll",
-        "kaotoDesign": "- route:\n    id: open-meteo-weather-poll\n    from:\n      uri: \"timer:meteoPoll\"\n      parameters:\n        period: \"120000\"\n      steps:\n        - doTry:\n            steps:\n              - setHeader:\n                  name: CamelHttpMethod\n                  constant: GET\n              - to:\n                  uri: \"https://api.open-meteo.com/v1/forecast?latitude=40.42&longitude=-3.70&current=temperature_2m,wind_speed_10m\"\n              - unmarshal:\n                  json: {}\n              - setProperty:\n                  name: temperature\n                  jsonpath:\n                    expression: \"$.current.temperature_2m\"\n              - setProperty:\n                  name: windSpeed\n                  jsonpath:\n                    expression: \"$.current.wind_speed_10m\"\n              - choice:\n                  when:\n                    - simple: \"${exchangeProperty.temperature} > 30\"\n                      steps:\n                        - log:\n                            message: \"HEAT ALERT: ${exchangeProperty.temperature}°C, wind ${exchangeProperty.windSpeed} km/h (Madrid)\"\n                  otherwise:\n                    steps:\n                      - log:\n                          message: \"Weather OK: ${exchangeProperty.temperature}°C, wind ${exchangeProperty.windSpeed} km/h (Madrid)\"\n            doCatch:\n              - exception:\n                  - \"java.lang.Exception\"\n                steps:\n                  - log:\n                      message: \"Open-Meteo API error: ${exception.message}\""
+        "kaotoDesign": "- route:\n    id: open-meteo-weather-poll\n    from:\n      uri: \"timer:meteoPoll\"\n      parameters:\n        period: \"120000\"\n      steps:\n        - doTry:\n            steps:\n              - setHeader:\n                  name: CamelHttpMethod\n                  constant: GET\n              - to:\n                  uri: \"https://api.open-meteo.com/v1/forecast?latitude=40.42&longitude=-3.70&current=temperature_2m,wind_speed_10m\"\n              - unmarshal:\n                  json: {}\n              - setProperty:\n                  name: temperature\n                  jsonpath:\n                    expression: \"$.current.temperature_2m\"\n              - setProperty:\n                  name: windSpeed\n                  jsonpath:\n                    expression: \"$.current.wind_speed_10m\"\n              - choice:\n                  when:\n                    - simple: \"${exchangeProperty.temperature} > 30\"\n                      steps:\n                        - log:\n                            message: \"HEAT ALERT: ${exchangeProperty.temperature}\u00b0C, wind ${exchangeProperty.windSpeed} km/h (Madrid)\"\n                  otherwise:\n                    steps:\n                      - log:\n                          message: \"Weather OK: ${exchangeProperty.temperature}\u00b0C, wind ${exchangeProperty.windSpeed} km/h (Madrid)\"\n            doCatch:\n              - exception:\n                  - \"java.lang.Exception\"\n                steps:\n                  - log:\n                      message: \"Open-Meteo API error: ${exception.message}\""
       }
     ]
   },
   {
     "id": "saas-messaging",
-    "icon": "💬",
+    "icon": "\ud83d\udcac",
     "title": "Messaging & Chat",
     "flows": [
       {
@@ -1775,7 +1775,7 @@
         "suggestedProperties": {
           "camel.component.slack.webhook-url": "${SLACK_WEBHOOK_URL}"
         },
-        "credentialHints": "Slack app → Incoming Webhooks → copy webhook URL into Secret",
+        "credentialHints": "Slack app \u2192 Incoming Webhooks \u2192 copy webhook URL into Secret",
         "kaotoDesign": "- route:\n    id: slack-notify-ephemeral\n    from:\n      uri: \"timer:slack-notify-ephemeral\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"slack:#alerts\"\n            parameters:\n              webhookUrl: \"{{slack.webhook.url}}\"\n        - log:\n            message: \"Slack notification sent\""
       },
       {
@@ -1805,7 +1805,7 @@
           "DISCORD_WEBHOOK_URL"
         ],
         "suggestedProperties": {},
-        "credentialHints": "Discord channel → Integrations → Webhooks → copy URL",
+        "credentialHints": "Discord channel \u2192 Integrations \u2192 Webhooks \u2192 copy URL",
         "kaotoDesign": "- route:\n    id: discord-webhook\n    from:\n      uri: \"timer:discord-webhook\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"https:discord-webhook\"\n        - log:\n            message: \"Discord webhook posted\""
       },
       {
@@ -1823,7 +1823,7 @@
           "camel.component.twilio.account-sid": "${TWILIO_ACCOUNT_SID}",
           "camel.component.twilio.auth-token": "${TWILIO_AUTH_TOKEN}"
         },
-        "credentialHints": "Twilio Console → Account SID + Auth Token",
+        "credentialHints": "Twilio Console \u2192 Account SID + Auth Token",
         "kaotoDesign": "- route:\n    id: twilio-sms-alert\n    from:\n      uri: \"timer:twilio-sms-alert\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"twilio:+15551234567\"\n        - log:\n            message: \"Twilio SMS sent\""
       },
       {
@@ -1875,7 +1875,7 @@
           "TEAMS_WEBHOOK_URL"
         ],
         "suggestedProperties": {},
-        "credentialHints": "Teams channel → Connectors → Incoming Webhook URL",
+        "credentialHints": "Teams channel \u2192 Connectors \u2192 Incoming Webhook URL",
         "kaotoDesign": "- route:\n    id: teams-channel-post\n    from:\n      uri: \"timer:teams-channel-post\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"https:teams-webhook\"\n        - log:\n            message: \"Teams channel post sent\""
       },
       {
@@ -1890,7 +1890,7 @@
           "WHATSAPP_PHONE_NUMBER_ID"
         ],
         "suggestedProperties": {},
-        "credentialHints": "Meta Developer → WhatsApp Business → permanent access token + phone number ID",
+        "credentialHints": "Meta Developer \u2192 WhatsApp Business \u2192 permanent access token + phone number ID",
         "kaotoDesign": "- route:\n    id: whatsapp-send-message\n    from:\n      uri: \"timer:whatsapp-send-message\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"https:graph.facebook.com/v18.0/messages\"\n        - log:\n            message: \"WhatsApp message sent\""
       },
       {
@@ -1905,7 +1905,7 @@
           "INSTAGRAM_BUSINESS_ACCOUNT_ID"
         ],
         "suggestedProperties": {},
-        "credentialHints": "Meta Business → Instagram Graph API long-lived token + business account ID",
+        "credentialHints": "Meta Business \u2192 Instagram Graph API long-lived token + business account ID",
         "kaotoDesign": "- route:\n    id: instagram-graph-post\n    from:\n      uri: \"timer:instagram-graph-post\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"https:graph.facebook.com/v18.0/media\"\n        - log:\n            message: \"Instagram post published\""
       },
       {
@@ -1919,14 +1919,14 @@
           "LINKEDIN_ACCESS_TOKEN"
         ],
         "suggestedProperties": {},
-        "credentialHints": "LinkedIn Developer app → OAuth access token with w_member_social scope",
+        "credentialHints": "LinkedIn Developer app \u2192 OAuth access token with w_member_social scope",
         "kaotoDesign": "- route:\n    id: linkedin-share-post\n    from:\n      uri: \"timer:linkedin-share-post\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"https:api.linkedin.com/v2/ugcPosts\"\n        - log:\n            message: \"LinkedIn share posted\""
       }
     ]
   },
   {
     "id": "crm-support",
-    "icon": "🎯",
+    "icon": "\ud83c\udfaf",
     "title": "CRM & Support",
     "flows": [
       {
@@ -1946,7 +1946,7 @@
           "camel.component.salesforce.client-id": "${SALESFORCE_CLIENT_ID}",
           "camel.component.salesforce.client-secret": "${SALESFORCE_CLIENT_SECRET}"
         },
-        "credentialHints": "Salesforce Connected App → OAuth refresh token in Secret",
+        "credentialHints": "Salesforce Connected App \u2192 OAuth refresh token in Secret",
         "kaotoDesign": "- route:\n    id: salesforce-lead-sync\n    from:\n      uri: \"timer:salesforce-lead-sync\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"salesforce:query?sObjectName=Lead\"\n        - log:\n            message: \"Salesforce lead synced\""
       },
       {
@@ -1960,7 +1960,7 @@
           "HUBSPOT_API_KEY"
         ],
         "suggestedProperties": {},
-        "credentialHints": "HubSpot Private App → access token as HUBSPOT_API_KEY",
+        "credentialHints": "HubSpot Private App \u2192 access token as HUBSPOT_API_KEY",
         "kaotoDesign": "- route:\n    id: hubspot-contact-webhook\n    from:\n      uri: \"platform-http:/webhook/hubspot/contact\"\n      parameters:\n        httpMethodRestrict: POST\n      steps:\n        - log:\n            message: \"HubSpot contact event: ${body}\""
       },
       {
@@ -1976,7 +1976,7 @@
           "ZENDESK_API_TOKEN"
         ],
         "suggestedProperties": {},
-        "credentialHints": "Zendesk Admin → API token; use email/token as basic auth",
+        "credentialHints": "Zendesk Admin \u2192 API token; use email/token as basic auth",
         "kaotoDesign": "- route:\n    id: zendesk-ticket-create\n    from:\n      uri: \"timer:zendesk-ticket-create\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"https:zendesk-api/tickets.json\"\n        - log:\n            message: \"Zendesk ticket created\""
       },
       {
@@ -1991,14 +1991,14 @@
           "FRESHDESK_API_KEY"
         ],
         "suggestedProperties": {},
-        "credentialHints": "Freshdesk Profile → API key as basic auth password",
+        "credentialHints": "Freshdesk Profile \u2192 API key as basic auth password",
         "kaotoDesign": "- route:\n    id: freshdesk-ticket-sync\n    from:\n      uri: \"timer:freshdesk-ticket-sync\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"https:freshdesk-api/tickets\"\n        - log:\n            message: \"Freshdesk tickets synced\""
       }
     ]
   },
   {
     "id": "productivity",
-    "icon": "📋",
+    "icon": "\ud83d\udccb",
     "title": "Productivity & Workspace",
     "flows": [
       {
@@ -2067,7 +2067,7 @@
           "NOTION_DATABASE_ID"
         ],
         "suggestedProperties": {},
-        "credentialHints": "Notion Integrations → Internal integration secret token",
+        "credentialHints": "Notion Integrations \u2192 Internal integration secret token",
         "kaotoDesign": "- route:\n    id: notion-page-create\n    from:\n      uri: \"timer:notion-page-create\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"https:api.notion.com/v1/pages\"\n        - log:\n            message: \"Notion page created\""
       },
       {
@@ -2083,7 +2083,7 @@
           "TRELLO_LIST_ID"
         ],
         "suggestedProperties": {},
-        "credentialHints": "Trello Power-Up → API key + user token",
+        "credentialHints": "Trello Power-Up \u2192 API key + user token",
         "kaotoDesign": "- route:\n    id: trello-card-create\n    from:\n      uri: \"timer:trello-card-create\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"https:api.trello.com/1/cards\"\n        - log:\n            message: \"Trello card created\""
       },
       {
@@ -2098,7 +2098,7 @@
           "ASANA_PROJECT_ID"
         ],
         "suggestedProperties": {},
-        "credentialHints": "Asana Developer Console → Personal Access Token",
+        "credentialHints": "Asana Developer Console \u2192 Personal Access Token",
         "kaotoDesign": "- route:\n    id: asana-task-create\n    from:\n      uri: \"timer:asana-task-create\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"https:app.asana.com/api/1.0/tasks\"\n        - log:\n            message: \"Asana task created\""
       },
       {
@@ -2113,14 +2113,14 @@
           "MONDAY_BOARD_ID"
         ],
         "suggestedProperties": {},
-        "credentialHints": "Monday Developer → API token v2",
+        "credentialHints": "Monday Developer \u2192 API token v2",
         "kaotoDesign": "- route:\n    id: monday-item-update\n    from:\n      uri: \"timer:monday-item-update\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"https:api.monday.com/v2\"\n        - log:\n            message: \"Monday item updated\""
       }
     ]
   },
   {
     "id": "devops",
-    "icon": "🔧",
+    "icon": "\ud83d\udd27",
     "title": "DevOps & ITSM",
     "flows": [
       {
@@ -2135,7 +2135,7 @@
           "GITLAB_PROJECT_ID"
         ],
         "suggestedProperties": {},
-        "credentialHints": "GitLab Project → CI/CD → Pipeline triggers token",
+        "credentialHints": "GitLab Project \u2192 CI/CD \u2192 Pipeline triggers token",
         "kaotoDesign": "- route:\n    id: gitlab-pipeline-trigger\n    from:\n      uri: \"timer:gitlab-pipeline-trigger\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"https:gitlab.com/api/v4/projects/trigger/pipeline\"\n        - log:\n            message: \"GitLab pipeline triggered\""
       },
       {
@@ -2165,7 +2165,7 @@
           "PAGERDUTY_ROUTING_KEY"
         ],
         "suggestedProperties": {},
-        "credentialHints": "PagerDuty Service → Integrations → Events API v2 routing key",
+        "credentialHints": "PagerDuty Service \u2192 Integrations \u2192 Events API v2 routing key",
         "kaotoDesign": "- route:\n    id: pagerduty-incident\n    from:\n      uri: \"timer:pagerduty-incident\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"https:events.pagerduty.com/v2/enqueue\"\n        - log:\n            message: \"PagerDuty incident created\""
       },
       {
@@ -2179,14 +2179,14 @@
           "OPSGENIE_API_KEY"
         ],
         "suggestedProperties": {},
-        "credentialHints": "Opsgenie Settings → API key management",
+        "credentialHints": "Opsgenie Settings \u2192 API key management",
         "kaotoDesign": "- route:\n    id: opsgenie-alert\n    from:\n      uri: \"timer:opsgenie-alert\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"https:api.opsgenie.com/v2/alerts\"\n        - log:\n            message: \"Opsgenie alert raised\""
       }
     ]
   },
   {
     "id": "commerce-latam",
-    "icon": "🛒",
+    "icon": "\ud83d\uded2",
     "title": "E-commerce & Payments (LatAm)",
     "flows": [
       {
@@ -2202,7 +2202,7 @@
           "ML_ACCESS_TOKEN"
         ],
         "suggestedProperties": {},
-        "credentialHints": "Mercado Libre Developers → OAuth app + user access token",
+        "credentialHints": "Mercado Libre Developers \u2192 OAuth app + user access token",
         "kaotoDesign": "- route:\n    id: mercadolibre-order-webhook\n    from:\n      uri: \"platform-http:/webhook/mercadolibre/orders\"\n      parameters:\n        httpMethodRestrict: POST\n      steps:\n        - log:\n            message: \"ML order: ${body}\""
       },
       {
@@ -2216,7 +2216,7 @@
           "MERCADOPAGO_ACCESS_TOKEN"
         ],
         "suggestedProperties": {},
-        "credentialHints": "Mercado Pago Developers → production access token",
+        "credentialHints": "Mercado Pago Developers \u2192 production access token",
         "kaotoDesign": "- route:\n    id: mercadopago-payment-notify\n    from:\n      uri: \"platform-http:/webhook/mercadopago/payments\"\n      parameters:\n        httpMethodRestrict: POST\n      steps:\n        - log:\n            message: \"Mercado Pago payment: ${body}\""
       },
       {
@@ -2231,7 +2231,7 @@
           "SHOPIFY_SHOP_DOMAIN"
         ],
         "suggestedProperties": {},
-        "credentialHints": "Shopify Admin → Custom app → Admin API access token",
+        "credentialHints": "Shopify Admin \u2192 Custom app \u2192 Admin API access token",
         "kaotoDesign": "- route:\n    id: shopify-order-sync\n    from:\n      uri: \"timer:shopify-order-sync\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"https:shopify-admin/orders.json\"\n        - log:\n            message: \"Shopify order synced\""
       },
       {
@@ -2246,14 +2246,14 @@
           "WOOCOMMERCE_CONSUMER_SECRET"
         ],
         "suggestedProperties": {},
-        "credentialHints": "WooCommerce → Settings → Advanced → REST API keys",
+        "credentialHints": "WooCommerce \u2192 Settings \u2192 Advanced \u2192 REST API keys",
         "kaotoDesign": "- route:\n    id: woocommerce-order-hook\n    from:\n      uri: \"platform-http:/webhook/woocommerce/order\"\n      parameters:\n        httpMethodRestrict: POST\n      steps:\n        - log:\n            message: \"WooCommerce order: ${body}\""
       }
     ]
   },
   {
     "id": "ai-mcp",
-    "icon": "🧠",
+    "icon": "\ud83e\udde0",
     "title": "AI / LLM & MCP",
     "flows": [
       {
@@ -2270,7 +2270,7 @@
           "quarkus.langchain4j.openai.api-key": "${OPENAI_API_KEY}",
           "quarkus.langchain4j.openai.chat-model.model-name": "${OPENAI_MODEL:gpt-4o-mini}"
         },
-        "credentialHints": "OpenAI platform → API key in Secret",
+        "credentialHints": "OpenAI platform \u2192 API key in Secret",
         "kaotoDesign": "- route:\n    id: openai-chat-ephemeral\n    from:\n      uri: \"timer:openai-chat-ephemeral\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"langchain4j-chat:openai\"\n        - log:\n            message: \"OpenAI response: ${body}\""
       },
       {
@@ -2289,7 +2289,7 @@
           "quarkus.langchain4j.openai.base-url": "${AZURE_OPENAI_ENDPOINT}",
           "quarkus.langchain4j.openai.chat-model.model-name": "${AZURE_OPENAI_DEPLOYMENT:gpt-4o}"
         },
-        "credentialHints": "Azure OpenAI resource → endpoint + deployment + API key",
+        "credentialHints": "Azure OpenAI resource \u2192 endpoint + deployment + API key",
         "kaotoDesign": "- route:\n    id: azure-openai-chat\n    from:\n      uri: \"timer:azure-openai-chat\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"langchain4j-chat:azure\"\n        - log:\n            message: \"Azure OpenAI response: ${body}\""
       },
       {
@@ -2306,14 +2306,14 @@
           "quarkus.langchain4j.anthropic.api-key": "${ANTHROPIC_API_KEY}",
           "quarkus.langchain4j.anthropic.chat-model.model-name": "${ANTHROPIC_MODEL:claude-3-5-sonnet-20241022}"
         },
-        "credentialHints": "Anthropic Console → API key",
+        "credentialHints": "Anthropic Console \u2192 API key",
         "kaotoDesign": "- route:\n    id: anthropic-claude-chat\n    from:\n      uri: \"timer:anthropic-claude-chat\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"langchain4j-chat:claude\"\n        - log:\n            message: \"Claude response: ${body}\""
       },
       {
         "name": "messaging-llm-mcp-auto-reply",
         "type": "CAMEL_ROUTE",
         "components": "platform-http, slack, langchain4j-chat, https, log",
-        "description": "Flagship v0.8.0: inbound message → LLM → MCP tool → auto-reply to channel",
+        "description": "Flagship v0.8.0: inbound message \u2192 LLM \u2192 MCP tool \u2192 auto-reply to channel",
         "pattern": "Messaging + LLM + MCP",
         "authType": "api_key",
         "requiredSecrets": [
@@ -2335,7 +2335,7 @@
   },
   {
     "id": "identity-secrets",
-    "icon": "🔐",
+    "icon": "\ud83d\udd10",
     "title": "Identity & Secrets",
     "flows": [
       {
@@ -2368,7 +2368,7 @@
           "OKTA_API_TOKEN"
         ],
         "suggestedProperties": {},
-        "credentialHints": "Okta Admin → API token or OAuth service app",
+        "credentialHints": "Okta Admin \u2192 API token or OAuth service app",
         "kaotoDesign": "- route:\n    id: okta-user-provision\n    from:\n      uri: \"timer:okta-user-provision\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"https:okta-api/api/v1/users\"\n        - log:\n            message: \"Okta user provisioned\""
       },
       {
@@ -2384,8 +2384,305 @@
           "AZURE_CLIENT_SECRET"
         ],
         "suggestedProperties": {},
-        "credentialHints": "Azure AD app registration → client credentials or delegated token",
+        "credentialHints": "Azure AD app registration \u2192 client credentials or delegated token",
         "kaotoDesign": "- route:\n    id: azure-ad-group-sync\n    from:\n      uri: \"timer:azure-ad-group-sync\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"https:graph.microsoft.com/v1.0/groups\"\n        - log:\n            message: \"Azure AD group synced\""
+      }
+    ]
+  },
+  {
+    "id": "camel422",
+    "icon": "\ud83e\udde9",
+    "title": "Camel 4.22 Component Gaps",
+    "flows": [
+      {
+        "name": "scheduler-heartbeat",
+        "type": "CAMEL_ROUTE",
+        "kaotoDesign": "- route:\n    id: scheduler-heartbeat\n    from:\n      uri: \"scheduler:heartbeat\"\n      parameters:\n        delay: \"5000\"\n      steps:\n        - setBody:\n            constant: \"scheduler tick\"\n        - log:\n            message: \"scheduler-heartbeat: ${body}\"",
+        "components": "scheduler, log",
+        "description": "Emit a message on a fixed delay using the Camel scheduler component (Camel 4.x core).",
+        "pattern": "Scheduled Heartbeat"
+      },
+      {
+        "name": "controlbus-route-stats",
+        "type": "CAMEL_ROUTE",
+        "kaotoDesign": "- route:\n    id: controlbus-route-stats\n    from:\n      uri: \"timer:controlbus-stats\"\n      parameters:\n        period: \"30000\"\n      steps:\n        - to:\n            uri: \"controlbus:route\"\n            parameters:\n              routeId: controlbus-route-stats\n              action: stats\n        - log:\n            message: \"controlbus stats: ${body}\"",
+        "components": "timer, controlbus, log",
+        "description": "Periodically request Camel controlbus route stats for operational visibility.",
+        "pattern": "Control Bus Stats"
+      },
+      {
+        "name": "seda-async-handoff",
+        "type": "CAMEL_ROUTE",
+        "kaotoDesign": "- route:\n    id: seda-async-handoff\n    from:\n      uri: \"timer:seda-producer\"\n      parameters:\n        period: \"15000\"\n      steps:\n        - setBody:\n            constant: \"async-payload\"\n        - to:\n            uri: \"seda:async-queue\"\n        - log:\n            message: \"handed off to seda:async-queue\"\n- route:\n    id: seda-async-consumer\n    from:\n      uri: \"seda:async-queue\"\n      steps:\n        - log:\n            message: \"seda consumer got: ${body}\"",
+        "components": "timer, seda, log",
+        "description": "Timer producer hands work to an in-JVM SEDA queue consumed by a second route.",
+        "pattern": "Async Handoff"
+      },
+      {
+        "name": "rest-dsl-hello",
+        "type": "CAMEL_ROUTE",
+        "kaotoDesign": "- route:\n    id: rest-dsl-hello\n    from:\n      uri: \"platform-http:/api/hello\"\n      parameters:\n        httpMethodRestrict: \"GET\"\n      steps:\n        - setBody:\n            constant: \"{\\\"message\\\":\\\"hello from rest-dsl-hello\\\"}\"\n        - setHeader:\n            name: Content-Type\n            constant: \"application/json\"\n        - log:\n            message: \"rest-dsl-hello served\"",
+        "components": "platform-http, log",
+        "description": "Simple HTTP GET hello endpoint (HTTP worker / rest-capable tiers).",
+        "pattern": "REST Hello"
+      },
+      {
+        "name": "ftp-poll-inbox",
+        "type": "CAMEL_ROUTE",
+        "kaotoDesign": "- route:\n    id: ftp-poll-inbox\n    from:\n      uri: \"ftp://{{ftp.host:localhost}}:{{ftp.port:21}}/inbox\"\n      parameters:\n        passiveMode: \"true\"\n        delay: \"30000\"\n        delete: \"false\"\n      steps:\n        - log:\n            message: \"FTP file ${header.CamelFileName} size=${header.CamelFileLength}\"",
+        "components": "ftp, log",
+        "description": "Poll an FTP inbox and log each file name (configure host via properties/Secret).",
+        "pattern": "FTP Poll",
+        "authType": "basic_auth",
+        "requiredSecrets": [
+          "FTP_HOST",
+          "FTP_USERNAME",
+          "FTP_PASSWORD"
+        ],
+        "suggestedProperties": {
+          "camel.component.ftp.username": "${FTP_USERNAME}",
+          "camel.component.ftp.password": "${FTP_PASSWORD}"
+        },
+        "credentialHints": "FTP server host/user/password in Secret; path /inbox"
+      },
+      {
+        "name": "nats-pub-heartbeat",
+        "type": "CAMEL_ROUTE",
+        "kaotoDesign": "- route:\n    id: nats-pub-heartbeat\n    from:\n      uri: \"timer:nats-pub\"\n      parameters:\n        period: \"20000\"\n      steps:\n        - setBody:\n            constant: \"nats-heartbeat\"\n        - to:\n            uri: \"nats:demo.heartbeat\"\n        - log:\n            message: \"published to nats:demo.heartbeat\"",
+        "components": "timer, nats, log",
+        "description": "Publish a heartbeat message to a NATS subject on a timer.",
+        "pattern": "NATS Publish",
+        "authType": "none",
+        "suggestedProperties": {
+          "camel.component.nats.servers": "${NATS_URL:nats://localhost:4222}"
+        },
+        "credentialHints": "Set NATS_URL if not using localhost broker"
+      },
+      {
+        "name": "pulsar-pub-events",
+        "type": "CAMEL_ROUTE",
+        "kaotoDesign": "- route:\n    id: pulsar-pub-events\n    from:\n      uri: \"timer:pulsar-pub\"\n      parameters:\n        period: \"30000\"\n      steps:\n        - setBody:\n            constant: \"{\\\"event\\\":\\\"tick\\\"}\"\n        - to:\n            uri: \"pulsar:persistent://public/default/demo-events\"\n        - log:\n            message: \"published to Pulsar demo-events\"",
+        "components": "timer, pulsar, log",
+        "description": "Timer publishes JSON events to an Apache Pulsar topic.",
+        "pattern": "Pulsar Publish",
+        "authType": "none",
+        "suggestedProperties": {
+          "camel.component.pulsar.serviceUrl": "${PULSAR_SERVICE_URL:pulsar://localhost:6650}"
+        },
+        "credentialHints": "PULSAR_SERVICE_URL for cluster endpoint"
+      },
+      {
+        "name": "graphql-httpbin-query",
+        "type": "CAMEL_ROUTE",
+        "kaotoDesign": "- route:\n    id: graphql-httpbin-query\n    from:\n      uri: \"timer:graphql-query\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - setBody:\n            constant: \"{\\\"query\\\":\\\"{ __typename }\\\"}\"\n        - setHeader:\n            name: Content-Type\n            constant: \"application/json\"\n        - to:\n            uri: \"graphql://https://countries.trevorblades.com/\"\n        - log:\n            message: \"GraphQL response: ${body}\"",
+        "components": "timer, graphql, log",
+        "description": "Run a minimal GraphQL query against a public Countries API (ephemeral-friendly).",
+        "pattern": "GraphQL Query"
+      },
+      {
+        "name": "jira-issue-poll",
+        "type": "CAMEL_ROUTE",
+        "kaotoDesign": "- route:\n    id: jira-issue-poll\n    from:\n      uri: \"timer:jira-poll\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"jira://issues\"\n            parameters:\n              jiraUrl: \"{{jira.url}}\"\n        - log:\n            message: \"Jira issues poll: ${body}\"",
+        "components": "timer, jira, log",
+        "description": "Poll Jira issues on a schedule (requires Jira URL and credentials).",
+        "pattern": "Jira Poll",
+        "authType": "basic_auth",
+        "requiredSecrets": [
+          "JIRA_URL",
+          "JIRA_USERNAME",
+          "JIRA_PASSWORD"
+        ],
+        "suggestedProperties": {
+          "camel.component.jira.jira-url": "${JIRA_URL}",
+          "camel.component.jira.username": "${JIRA_USERNAME}",
+          "camel.component.jira.password": "${JIRA_PASSWORD}"
+        },
+        "credentialHints": "Jira Cloud/Server URL + API token as password"
+      },
+      {
+        "name": "minio-put-object",
+        "type": "CAMEL_ROUTE",
+        "kaotoDesign": "- route:\n    id: minio-put-object\n    from:\n      uri: \"timer:minio-put\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - setBody:\n            constant: \"hello-minio\"\n        - setHeader:\n            name: CamelAwsS3Key\n            constant: \"demo/hello.txt\"\n        - to:\n            uri: \"minio://demo-bucket\"\n            parameters:\n              operation: putObject\n        - log:\n            message: \"MinIO putObject completed\"",
+        "components": "timer, minio, log",
+        "description": "Put a small object into a MinIO (S3-compatible) bucket.",
+        "pattern": "Object Store Put",
+        "authType": "api_key",
+        "requiredSecrets": [
+          "MINIO_ACCESS_KEY",
+          "MINIO_SECRET_KEY",
+          "MINIO_ENDPOINT"
+        ],
+        "suggestedProperties": {
+          "camel.component.minio.accessKey": "${MINIO_ACCESS_KEY}",
+          "camel.component.minio.secretKey": "${MINIO_SECRET_KEY}",
+          "camel.component.minio.endpoint": "${MINIO_ENDPOINT}"
+        },
+        "credentialHints": "MinIO access/secret key and endpoint URL"
+      },
+      {
+        "name": "aws2-ses-send-mail",
+        "type": "CAMEL_ROUTE",
+        "kaotoDesign": "- route:\n    id: aws2-ses-send-mail\n    from:\n      uri: \"timer:ses-send\"\n      parameters:\n        period: \"120000\"\n      steps:\n        - setBody:\n            constant: \"Hello from aws2-ses-send-mail\"\n        - setHeader:\n            name: CamelAwsSesFrom\n            constant: \"{{ses.from:noreply@example.com}}\"\n        - setHeader:\n            name: CamelAwsSesTo\n            constant: \"{{ses.to:ops@example.com}}\"\n        - setHeader:\n            name: CamelAwsSesSubject\n            constant: \"Integration Operator SES demo\"\n        - to:\n            uri: \"aws2-ses://default\"\n        - log:\n            message: \"SES send invoked\"",
+        "components": "timer, aws2-ses, log",
+        "description": "Send a demo email via AWS SES (requires AWS credentials and verified identities).",
+        "pattern": "Email Send",
+        "authType": "api_key",
+        "requiredSecrets": [
+          "AWS_ACCESS_KEY_ID",
+          "AWS_SECRET_ACCESS_KEY",
+          "AWS_REGION"
+        ],
+        "suggestedProperties": {
+          "camel.component.aws2-ses.accessKey": "${AWS_ACCESS_KEY_ID}",
+          "camel.component.aws2-ses.secretKey": "${AWS_SECRET_ACCESS_KEY}",
+          "camel.component.aws2-ses.region": "${AWS_REGION:us-east-1}"
+        },
+        "credentialHints": "AWS IAM user/role with ses:SendEmail; verify From/To in SES"
+      },
+      {
+        "name": "couchdb-doc-get",
+        "type": "CAMEL_ROUTE",
+        "kaotoDesign": "- route:\n    id: couchdb-doc-get\n    from:\n      uri: \"timer:couchdb-get\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"couchdb:http://{{couchdb.host:localhost}}:5984/demo\"\n            parameters:\n              operation: get\n              id: \"sample-doc\"\n        - log:\n            message: \"CouchDB doc: ${body}\"",
+        "components": "timer, couchdb, log",
+        "description": "Fetch a document from CouchDB by id on a timer.",
+        "pattern": "Document Get",
+        "authType": "basic_auth",
+        "requiredSecrets": [
+          "COUCHDB_USERNAME",
+          "COUCHDB_PASSWORD"
+        ],
+        "suggestedProperties": {
+          "camel.component.couchdb.username": "${COUCHDB_USERNAME}",
+          "camel.component.couchdb.password": "${COUCHDB_PASSWORD}"
+        },
+        "credentialHints": "CouchDB admin or app user credentials"
+      },
+      {
+        "name": "cassandraql-select",
+        "type": "CAMEL_ROUTE",
+        "kaotoDesign": "- route:\n    id: cassandraql-select\n    from:\n      uri: \"timer:cassandra-select\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"cql:{{cassandra.hosts:localhost}}/demo\"\n            parameters:\n              cql: \"SELECT * FROM demo.events LIMIT 5\"\n        - log:\n            message: \"Cassandra rows: ${body}\"",
+        "components": "timer, cql, log",
+        "description": "Run a CQL SELECT against Apache Cassandra (scheme cassandraql / cql).",
+        "pattern": "CQL Select",
+        "authType": "none",
+        "suggestedProperties": {
+          "camel.component.cassandraql.username": "${CASSANDRA_USERNAME:}",
+          "camel.component.cassandraql.password": "${CASSANDRA_PASSWORD:}"
+        },
+        "credentialHints": "Optional Cassandra username/password; keyspace demo"
+      },
+      {
+        "name": "ssh-remote-uptime",
+        "type": "CAMEL_ROUTE",
+        "kaotoDesign": "- route:\n    id: ssh-remote-uptime\n    from:\n      uri: \"timer:ssh-uptime\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"ssh://{{ssh.user:root}}@{{ssh.host:localhost}}:22\"\n            parameters:\n              pollCommand: \"uptime\"\n        - log:\n            message: \"SSH uptime: ${body}\"",
+        "components": "timer, ssh, log",
+        "description": "Run uptime over SSH against a remote host.",
+        "pattern": "Remote Exec",
+        "authType": "basic_auth",
+        "requiredSecrets": [
+          "SSH_HOST",
+          "SSH_USERNAME",
+          "SSH_PASSWORD"
+        ],
+        "suggestedProperties": {
+          "camel.component.ssh.username": "${SSH_USERNAME}",
+          "camel.component.ssh.password": "${SSH_PASSWORD}"
+        },
+        "credentialHints": "SSH host + password or key; restrict to bastion in production"
+      },
+      {
+        "name": "exec-echo-local",
+        "type": "CAMEL_ROUTE",
+        "kaotoDesign": "- route:\n    id: exec-echo-local\n    from:\n      uri: \"timer:exec-echo\"\n      parameters:\n        period: \"30000\"\n      steps:\n        - to:\n            uri: \"exec:echo\"\n            parameters:\n              args: \"hello-from-exec\"\n        - log:\n            message: \"exec stdout: ${body}\"",
+        "components": "timer, exec, log",
+        "description": "Execute a local echo command via Camel exec (useful for smoke tests).",
+        "pattern": "Local Exec"
+      },
+      {
+        "name": "activemq-queue-publish",
+        "type": "CAMEL_ROUTE",
+        "kaotoDesign": "- route:\n    id: activemq-queue-publish\n    from:\n      uri: \"timer:amq-pub\"\n      parameters:\n        period: \"20000\"\n      steps:\n        - setBody:\n            constant: \"amq-demo-message\"\n        - to:\n            uri: \"activemq:queue:demo.events\"\n        - log:\n            message: \"published to activemq:queue:demo.events\"",
+        "components": "timer, activemq, log",
+        "description": "Publish to an ActiveMQ 5.x queue (worker ships camel-quarkus-activemq, not activemq6).",
+        "pattern": "JMS Publish",
+        "authType": "none",
+        "suggestedProperties": {
+          "camel.component.activemq.brokerURL": "${ACTIVEMQ_BROKER_URL:tcp://localhost:61616}"
+        },
+        "credentialHints": "ACTIVEMQ_BROKER_URL for OpenWire endpoint"
+      },
+      {
+        "name": "kubernetes-pods-list",
+        "type": "CAMEL_ROUTE",
+        "kaotoDesign": "- route:\n    id: kubernetes-pods-list\n    from:\n      uri: \"timer:k8s-pods\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"kubernetes-pods://pods\"\n            parameters:\n              operation: listPods\n              namespace: \"{{k8s.namespace:default}}\"\n        - log:\n            message: \"pods list size/body: ${body}\"",
+        "components": "timer, kubernetes-pods, log",
+        "description": "List pods in a namespace via the Camel Kubernetes component (uses in-cluster SA by default).",
+        "pattern": "K8s List",
+        "authType": "none"
+      },
+      {
+        "name": "velocity-template-render",
+        "type": "CAMEL_ROUTE",
+        "kaotoDesign": "- route:\n    id: velocity-template-render\n    from:\n      uri: \"timer:velocity-render\"\n      parameters:\n        period: \"30000\"\n      steps:\n        - setHeader:\n            name: name\n            constant: \"OpenShift\"\n        - setBody:\n            constant: \"Hello $headers.name from Velocity\"\n        - to:\n            uri: \"velocity:dummy\"\n            parameters:\n              allowTemplateFromHeader: \"true\"\n              allowContextMapAll: \"true\"\n        - log:\n            message: \"velocity result: ${body}\"",
+        "components": "timer, velocity, log",
+        "description": "Render a simple Velocity template from the message body/headers.",
+        "pattern": "Template Render"
+      },
+      {
+        "name": "ibm-cos-list-objects",
+        "type": "CAMEL_ROUTE",
+        "kaotoDesign": "- route:\n    id: ibm-cos-list-objects\n    from:\n      uri: \"timer:ibm-cos-list\"\n      parameters:\n        period: \"120000\"\n      steps:\n        - to:\n            uri: \"ibm-cos://{{ibm.cos.bucket:demo-bucket}}\"\n            parameters:\n              operation: listObjects\n        - log:\n            message: \"IBM COS objects: ${body}\"",
+        "components": "timer, ibm-cos, log",
+        "description": "List objects in an IBM Cloud Object Storage bucket.",
+        "pattern": "Object List",
+        "authType": "api_key",
+        "requiredSecrets": [
+          "IBM_COS_API_KEY",
+          "IBM_COS_SERVICE_INSTANCE_ID",
+          "IBM_COS_ENDPOINT"
+        ],
+        "suggestedProperties": {
+          "camel.component.ibm-cos.apiKey": "${IBM_COS_API_KEY}",
+          "camel.component.ibm-cos.serviceInstanceId": "${IBM_COS_SERVICE_INSTANCE_ID}",
+          "camel.component.ibm-cos.endpointUrl": "${IBM_COS_ENDPOINT}"
+        },
+        "credentialHints": "IBM COS HMAC/API key + service instance id + endpoint"
+      },
+      {
+        "name": "mustache-template-render",
+        "type": "CAMEL_ROUTE",
+        "kaotoDesign": "- route:\n    id: mustache-template-render\n    from:\n      uri: \"timer:mustache-render\"\n      parameters:\n        period: \"30000\"\n      steps:\n        - setHeader:\n            name: product\n            constant: \"Integration Operator\"\n        - setBody:\n            constant: \"Hello {{headers.product}}\"\n        - to:\n            uri: \"mustache:dummy\"\n            parameters:\n              allowTemplateFromHeader: \"true\"\n              allowContextMapAll: \"true\"\n        - log:\n            message: \"mustache result: ${body}\"",
+        "components": "timer, mustache, log",
+        "description": "Render a Mustache template for lightweight content generation.",
+        "pattern": "Template Render"
+      },
+      {
+        "name": "jdbc-select-demo",
+        "type": "CAMEL_ROUTE",
+        "kaotoDesign": "- route:\n    id: jdbc-select-demo\n    from:\n      uri: \"timer:jdbc-select\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - setBody:\n            constant: \"SELECT 1 AS ok\"\n        - to:\n            uri: \"jdbc:default\"\n        - log:\n            message: \"JDBC result: ${body}\"",
+        "components": "timer, jdbc, log",
+        "description": "Run a trivial SQL SELECT via Camel JDBC (configure datasource for the worker).",
+        "pattern": "JDBC Select",
+        "authType": "basic_auth",
+        "requiredSecrets": [
+          "JDBC_URL",
+          "JDBC_USER",
+          "JDBC_PASSWORD"
+        ],
+        "suggestedProperties": {
+          "quarkus.datasource.jdbc.url": "${JDBC_URL}",
+          "quarkus.datasource.username": "${JDBC_USER}",
+          "quarkus.datasource.password": "${JDBC_PASSWORD}"
+        },
+        "credentialHints": "JDBC URL/user/password for the target database"
+      },
+      {
+        "name": "coap-get-resource",
+        "type": "CAMEL_ROUTE",
+        "kaotoDesign": "- route:\n    id: coap-get-resource\n    from:\n      uri: \"timer:coap-get\"\n      parameters:\n        period: \"60000\"\n      steps:\n        - to:\n            uri: \"coap://{{coap.host:localhost}}:5683/hello\"\n        - log:\n            message: \"CoAP response: ${body}\"",
+        "components": "timer, coap, log",
+        "description": "GET a CoAP resource (IoT-friendly UDP protocol).",
+        "pattern": "CoAP Get"
       }
     ]
   }

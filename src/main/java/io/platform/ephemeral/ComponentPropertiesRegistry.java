@@ -89,6 +89,8 @@ public class ComponentPropertiesRegistry {
                     "camel.component.aws2-lambda.region", "${AWS_REGION:us-east-1}")),
             entry("aws2-kinesis", Map.of(
                     "camel.component.aws2-kinesis.region", "${AWS_REGION:us-east-1}")),
+            entry("aws2-ses", Map.of(
+                    "camel.component.aws2-ses.region", "${AWS_REGION:us-east-1}")),
 
             // ── Cloud — Azure ──────────────────────────────────────────
             entry("azure-storage-blob", Map.of(

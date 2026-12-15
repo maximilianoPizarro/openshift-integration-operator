@@ -46,7 +46,7 @@
 - **Multi-Provider Git** — Connect to Gitea, GitHub, or GitLab for scaffolded worker source with auto-detection
 - **Visual Designer** — Embedded Kaoto canvas in the OpenShift Console for drag-and-drop flow design
 - **GitOps Native** — Scaffold to Gitea → Tekton builds Quarkus worker images → Argo CD syncs `base/` manifests
-- **Template Catalog** — Browse 200+ ready flows from the console create form (`docs/flow-catalog.json`)
+- **Template Catalog** — Browse 265+ ready flows from the console create form (`docs/flow-catalog.json`)
 - **MCP/AI Ready** — Model Context Protocol bridge for discovering and invoking AI tools in flows
 - **Observable** — OpenTelemetry instrumentation with real-time SSE telemetry for canvas node coloring
 - **Auto-scaling Workers** — One HPA v2 per IntegrationFlow worker Deployment (CPU and memory)

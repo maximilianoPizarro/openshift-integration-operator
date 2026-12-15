@@ -104,8 +104,8 @@ kaoto:
   instanceUrl: ""
   routeHost: ""
   image:
-    repository: quay.io/kaotoio/kaoto-app
-    tag: main
+    repository: quay.io/maximilianopizarro/kaoto-bridge
+    tag: latest
   replicas: 1
   resources:
     requests:

@@ -115,6 +115,9 @@
           <li><span class="tag tag-fix">Fix</span> <strong>OpenShift 5 console plugin:</strong> Migrated the dynamic plugin to Console SDK <code>4.22</code> (React 18, <code>react-router</code> 7, PatternFly ~6.4, <code>@console/pluginAPI &gt;=4.22.0-0</code>) so Integration Platform loads on OpenShift 5.0 / Console 4.22.</li>
           <li><span class="tag tag-fix">Security</span> <strong>Dependencies:</strong> Bumped Quarkus platform to <code>3.40.2</code> (Netty ≥ 4.1.140) and quarkus-operator-sdk to <code>7.8.0</code>; rebuild operator, console plugin, and Camel workers on current UBI9 bases.</li>
           <li><span class="tag tag-fix">Fix</span> <strong>Kaoto URLs:</strong> Resolve CRC / custom domains that use <code>apps-*</code> host segments (not only <code>apps.</code>).</li>
+          <li><span class="tag tag-feature">Feature</span> <strong>Kaoto host bridge:</strong> Auto-load <code>kaotoDesign</code> into the designer via <code>postMessage</code> (no Source paste); Apply/Save syncs YAML back to the CR.</li>
+          <li><span class="tag tag-feature">Feature</span> <strong>GitOps Settings:</strong> Console page + <code>/api/platform/git-settings</code> updates ConfigMap <code>integration-platform-git</code> and Secret <code>integration-git-basic-auth</code> (passwords never returned).</li>
+          <li><span class="tag tag-feature">Feature</span> <strong>Ready Flows:</strong> Added Camel 4.22-aligned catalog templates for schemes already covered by worker tiers (scheduler, controlbus, SES, NATS, MinIO, and more).</li>
         </ul>
       </div>
 

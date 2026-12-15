@@ -21,9 +21,12 @@ release.properties
 .DS_Store
 Thumbs.db
 
-# Node (console-plugin)
+# Node (console-plugin / kaoto-bridge)
 console-plugin/node_modules/
 console-plugin/dist/
+kaoto-bridge/node_modules/
+kaoto-bridge/dist/
+kaoto-bridge/public/camel-catalog/
 
 # Quarkus
 .quarkus/

@@ -72,6 +72,24 @@
   <main class="site-main site-main--compact">
     <div class="container">
       
+      <section class="doc-section" id="kaoto-empty-canvas">
+        <h2>Kaoto tab opens empty / still asks to paste Source</h2>
+        <p><strong>Symptom:</strong> The Kaoto Designer tab does not show the IntegrationFlow route until you paste YAML into Source.</p>
+        <p><strong>Cause:</strong> The stock <code>kaoto-app</code> image has no host bridge. The operator defaults to <code>quay.io/maximilianopizarro/kaoto-bridge</code>, which speaks <code>postMessage</code> (<code>kaoto-load-design</code> / <code>kaoto-design-update</code>).</p>
+        <p><strong>Fix:</strong> Ensure the Kaoto Deployment uses the bridge image and the console plugin is current:</p>
+        <pre><code>oc set image deploy/kaoto kaoto=quay.io/maximilianopizarro/kaoto-bridge:latest -n openshift-integration
+oc rollout status deploy/kaoto -n openshift-integration
+# Console plugin should show "bridge connected" and auto-load the route</code></pre>
+        <p>If the iframe is blank, confirm the bridge allows embedding from the OpenShift Console origin (same-origin / CSP). There is still <strong>no multi-user lock</strong> — concurrent editors of the same flow use last-write-wins on <code>spec.kaotoDesign</code>.</p>
+      </section>
+
+      <section class="doc-section" id="gitops-settings">
+        <h2>GitOps credentials or provider URL wrong</h2>
+        <p><strong>Symptom:</strong> Promote to GitOps or scaffold fails with auth errors, or Gitea/GitHub URL is stale after a Helm install.</p>
+        <p><strong>Cause:</strong> Provider settings used to live only in Helm <code>GIT_*</code> env. They now live in ConfigMap <code>integration-platform-git</code> and Secret <code>integration-git-basic-auth</code>.</p>
+        <p><strong>Fix:</strong> Open <strong>Integration Platform → GitOps Settings</strong> in the console (passwords are write-only). Saving updates the ConfigMap/Secret and annotates the operator Deployment so envFrom reloads. You can also edit those objects directly in <code>openshift-integration</code>.</p>
+      </section>
+
       <section class="doc-section" id="console-proxy-502">
         <h2>Pause / Stop / Save returns HTTP 502 from the console</h2>
         <p><strong>Symptom:</strong> Creating an IntegrationFlow works, but Pause, Stop, Save design, or Extend TTL fails with <code>502</code> in the browser.</p>
