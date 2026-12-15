@@ -99,6 +99,11 @@ export function App() {
       const data = event.data;
       if (!data || typeof data !== 'object') return;
       if (data.type === MSG_LOAD && typeof data.design === 'string') {
+        // Ignore echo / no-op loads — setCode with the same YAML is fine, but a
+        // whitespace-normalized sibling would still remount the canvas form.
+        if (data.design === codeRef.current) {
+          return;
+        }
         setCode(data.design);
         return;
       }

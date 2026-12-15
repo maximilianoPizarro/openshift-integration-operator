@@ -1,0 +1,31 @@
+# OpenShift binary build for the Kaoto host bridge (Vite + nginx).
+# Usage: oc start-build kaoto-bridge --from-dir=kaoto-bridge --follow -n openshift-integration
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  name: kaoto-bridge
+  namespace: openshift-integration
+  labels:
+    app: kaoto
+---
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: kaoto-bridge
+  namespace: openshift-integration
+  labels:
+    app: kaoto
+spec:
+  failedBuildsHistoryLimit: 3
+  successfulBuildsHistoryLimit: 3
+  output:
+    to:
+      kind: ImageStreamTag
+      name: kaoto-bridge:latest
+  source:
+    type: Binary
+  strategy:
+    type: Docker
+    dockerStrategy:
+      dockerfilePath: Dockerfile
+  triggers: []

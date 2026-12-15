@@ -1,4 +1,4 @@
-import { useContext, useEffect, useLayoutEffect, useMemo } from 'react';
+import { useContext, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { VisualizationProvider } from '@patternfly/react-topology';
 import { DesignerVisualization } from '@kaoto/kaoto/lib/components/Visualization';
 import { ControllerService } from '@kaoto/kaoto/lib/components/Visualization/Canvas/controller.service';
@@ -93,14 +93,31 @@ export function InteractiveRouteVisualization({
   className,
 }: InteractiveRouteVisualizationProps) {
   const eventNotifier = EventNotifier.getInstance();
+  // Form edits emit entities:updated → parent setState → same YAML comes back as
+  // `code`. Re-emitting code:updated recreates CamelResource and closes the form.
+  const lastLocalCodeRef = useRef<string | null>(null);
+  const suppressCodeUpdatedRef = useRef(false);
+
   useLayoutEffect(() => {
     return eventNotifier.subscribe('entities:updated', (nextCode) => {
+      suppressCodeUpdatedRef.current = true;
+      lastLocalCodeRef.current = nextCode;
       codeChange(nextCode);
     });
   }, [eventNotifier, codeChange]);
+
   useEffect(() => {
+    const isEcho =
+      suppressCodeUpdatedRef.current ||
+      (lastLocalCodeRef.current !== null && code === lastLocalCodeRef.current);
+    suppressCodeUpdatedRef.current = false;
+    lastLocalCodeRef.current = code;
+    if (isEcho) {
+      return;
+    }
     eventNotifier.next('code:updated', { code });
   }, [code, eventNotifier]);
+
   return (
     <Viz
       catalogUrl={catalogUrl}
