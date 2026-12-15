@@ -230,27 +230,50 @@ const IntegrationFlowPage: React.FC = () => {
   const [page, setPage] = React.useState(1);
   const [refreshing, setRefreshing] = React.useState(false);
   const [lastRefreshed, setLastRefreshed] = React.useState('');
-  /** Opt-in cluster-wide list — default stays in the active project for scale. */
-  const [listAllNamespaces, setListAllNamespaces] = React.useState(false);
+  /** Default: all namespaces when permitted; toggle to the active project. */
+  const [listAllNamespaces, setListAllNamespaces] = React.useState(true);
   const [canListAll, setCanListAll] = React.useState(false);
 
   React.useEffect(() => {
-    canListAllIntegrationFlows().then(setCanListAll).catch(() => setCanListAll(false));
+    canListAllIntegrationFlows()
+      .then((ok) => {
+        setCanListAll(ok);
+        if (!ok) setListAllNamespaces(false);
+      })
+      .catch(() => {
+        setCanListAll(false);
+        setListAllNamespaces(false);
+      });
   }, []);
 
   const fetchFlows = React.useCallback(async (manual = false) => {
-    if (!flowNamespace && !listAllNamespaces) {
+    const wantAll = listAllNamespaces && canListAll;
+    if (!wantAll && !flowNamespace) {
       setFlows([]);
       setClusterWide(false);
-      setError('Select an OpenShift project to view integration flows, or enable All namespaces.');
+      setError('Select an OpenShift project to view integration flows, or switch to All namespaces.');
       setLoading(false);
       return;
     }
     if (manual) setRefreshing(true);
     try {
-      if (listAllNamespaces && (canListAll || await canListAllIntegrationFlows())) {
+      if (wantAll) {
         const clusterResp = await k8sFetch(integrationFlowsUrl());
-        if (!clusterResp.ok) throw new Error(`HTTP ${clusterResp.status}`);
+        if (!clusterResp.ok) {
+          // Fall back to the active project if cluster list is denied.
+          if (flowNamespace && (clusterResp.status === 403 || clusterResp.status === 401)) {
+            setCanListAll(false);
+            setListAllNamespaces(false);
+            const resp = await k8sFetch(integrationFlowsUrl(flowNamespace));
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            const data = await resp.json();
+            setFlows(data.items || []);
+            setClusterWide(false);
+            setError(null);
+            return;
+          }
+          throw new Error(`HTTP ${clusterResp.status}`);
+        }
         const data = await clusterResp.json();
         setFlows(data.items || []);
         setClusterWide(true);
@@ -556,12 +579,30 @@ const IntegrationFlowPage: React.FC = () => {
           </Title>
           {!showCreate && (
             <span style={{ fontSize: '12px', color: 'var(--integration-text-subtle)' }}>
-              {flows.length} flow{flows.length !== 1 ? 's' : ''} {clusterWide ? 'cluster-wide' : `in ${flowNamespace || '—'}`}
+              {flows.length} flow{flows.length !== 1 ? 's' : ''}{' '}
+              {clusterWide
+                ? 'across all namespaces'
+                : `in ${flowNamespace || '—'}`}
               {lastRefreshed ? ` · Updated ${lastRefreshed}` : ''}
             </span>
           )}
         </div>
         <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+          {!showCreate && canListAll && (
+            <FormSelect
+              value={listAllNamespaces ? 'all' : 'project'}
+              onChange={(_event, value) => setListAllNamespaces(value === 'all')}
+              aria-label="Namespace scope"
+              style={{ width: '220px' }}
+            >
+              <FormSelectOption value="all" label="All namespaces" />
+              <FormSelectOption
+                value="project"
+                label={flowNamespace ? `Project: ${flowNamespace}` : 'Current project'}
+                isDisabled={!flowNamespace}
+              />
+            </FormSelect>
+          )}
           {!showCreate && (
             <Button
               variant="secondary"
@@ -623,19 +664,6 @@ const IntegrationFlowPage: React.FC = () => {
             </Label>
           );
         })}
-        {canListAll && (
-          <>
-            <span style={{ width: 1, backgroundColor: 'var(--integration-border)', margin: '0 4px', alignSelf: 'stretch' }} />
-            <Label
-              color={listAllNamespaces ? 'blue' : 'grey'}
-              variant={listAllNamespaces ? 'filled' : 'outline'}
-              onClick={() => setListAllNamespaces(v => !v)}
-              style={{ cursor: 'pointer' }}
-            >
-              All namespaces
-            </Label>
-          </>
-        )}
       </div>
       )}
 

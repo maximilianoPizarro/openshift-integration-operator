@@ -43,6 +43,8 @@ const KaotoCanvasEmbed: React.FC<KaotoCanvasEmbedProps> = ({
   designRef.current = design;
   /** Skip the next external→iframe push: design change came from the bridge (live typing). */
   const skipEchoLoadRef = React.useRef(false);
+  /** Block auto MSG_LOAD while the user is typing in the Kaoto form (ms epoch). */
+  const liveEditUntilRef = React.useRef(0);
   const bridgeOrigin = React.useMemo(() => resolveBridgeOrigin(kaotoUrl), [kaotoUrl]);
 
   const postToBridge = React.useCallback(
@@ -78,8 +80,11 @@ const KaotoCanvasEmbed: React.FC<KaotoCanvasEmbedProps> = ({
       }
       if (data.type === MSG_UPDATE && typeof data.design === 'string') {
         // Live form edits must not bounce back as MSG_LOAD — that remounts the
-        // canvas and closes the property form (e.g. when pressing Backspace).
+        // canvas and closes the property form (e.g. when pressing any key).
         skipEchoLoadRef.current = true;
+        if (data.live) {
+          liveEditUntilRef.current = Date.now() + 2000;
+        }
         onDesignChange(data.design);
         setLastApplied(data.design);
         if (!data.live) {
@@ -99,9 +104,15 @@ const KaotoCanvasEmbed: React.FC<KaotoCanvasEmbedProps> = ({
       skipEchoLoadRef.current = false;
       return;
     }
+    if (Date.now() < liveEditUntilRef.current) {
+      // Still in a live-edit window from Kaoto form keystrokes — keep lastApplied
+      // in sync so we do not queue a MSG_LOAD when the window expires.
+      setLastApplied(design);
+      return;
+    }
     // Debounce: only auto-push if bridge idle and design came from outside live edits
     const t = window.setTimeout(() => {
-      if (design !== lastApplied && !skipEchoLoadRef.current) {
+      if (design !== lastApplied && !skipEchoLoadRef.current && Date.now() >= liveEditUntilRef.current) {
         postToBridge({ type: MSG_LOAD, design: design || '', flowName });
         setLastApplied(design || '');
       }
@@ -115,14 +126,17 @@ const KaotoCanvasEmbed: React.FC<KaotoCanvasEmbedProps> = ({
   };
 
   const iframeSrc = React.useMemo(() => {
+    // bridgeRev busts cached index.html after redeploys (form-close / UX fixes).
+    const bridgeRev = '20261215c';
     try {
       const url = new URL(kaotoUrl, window.location.origin);
       url.searchParams.set('flow', flowName);
       url.searchParams.set('parentOrigin', window.location.origin);
+      url.searchParams.set('bridgeRev', bridgeRev);
       return url.toString();
     } catch {
       const sep = kaotoUrl.includes('?') ? '&' : '?';
-      return `${kaotoUrl}${sep}flow=${encodeURIComponent(flowName)}&parentOrigin=${encodeURIComponent(window.location.origin)}`;
+      return `${kaotoUrl}${sep}flow=${encodeURIComponent(flowName)}&parentOrigin=${encodeURIComponent(window.location.origin)}&bridgeRev=${bridgeRev}`;
     }
   }, [kaotoUrl, flowName]);
 
@@ -191,10 +205,8 @@ const KaotoCanvasEmbed: React.FC<KaotoCanvasEmbedProps> = ({
         }}
         sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals"
         onLoad={() => {
-          // Fallback for non-bridge Kaoto: still try a load after iframe paints
-          window.setTimeout(() => {
-            postToBridge({ type: MSG_LOAD, design: designRef.current || '', flowName });
-          }, 800);
+          // MSG_READY handler already loads the design. Avoid a second MSG_LOAD
+          // here — it races with form edits and remounts the canvas.
         }}
       />
     </div>
