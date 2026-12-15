@@ -72,6 +72,17 @@
   <main class="site-main site-main--compact">
     <div class="container">
       
+      <section class="doc-section" id="console-proxy-502">
+        <h2>Pause / Stop / Save returns HTTP 502 from the console</h2>
+        <p><strong>Symptom:</strong> Creating an IntegrationFlow works, but Pause, Stop, Save design, or Extend TTL fails with <code>502</code> in the browser.</p>
+        <p><strong>Cause:</strong> The OpenShift Console plugin proxy always dials the operator Service with <strong>HTTPS</strong>. If <code>ConsolePlugin.spec.proxy[].endpoint.service.port</code> is <code>8080</code> (plain HTTP), the proxy fails TLS and returns 502.</p>
+        <p><strong>Fix:</strong> Point the proxy at the HTTPS port and reload the console:</p>
+        <pre><code>oc patch consoleplugin integration-console-plugin --type=json \
+  -p='[{"op":"replace","path":"/spec/proxy/0/endpoint/service/port","value":8443}]'
+oc delete pod -n openshift-console -l app=console</code></pre>
+        <p>Confirm console logs show <code>...backend/ -&gt; https://openshift-integration-operator...:8443</code>. Operator <code>v0.9.0+</code> keeps this port on 8443 and re-reconciles if the serving certificate appears after startup.</p>
+      </section>
+
       <section class="doc-section" id="console-plugin-ocp5">
         <h2>Console plugin enabled but Integration Platform UI missing (OpenShift 5)</h2>
         <p><strong>Symptom:</strong> <code>ConsolePlugin</code> exists, the plugin is listed under <code>consoles.operator.openshift.io/cluster</code> <code>spec.plugins</code>, and the plugin pod is Ready — but the Integration Platform nav never appears or the browser console shows Module Federation / React errors.</p>

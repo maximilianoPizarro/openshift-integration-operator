@@ -53,6 +53,63 @@ public class ConsolePluginReconciler {
         }
     }
 
+    /**
+     * Serving-cert can appear shortly after first start. Re-check so the Console
+     * proxy is not left on HTTP 8080 (Console always dials HTTPS → 502).
+     */
+    @io.quarkus.scheduler.Scheduled(every = "60s", concurrentExecution = io.quarkus.scheduler.Scheduled.ConcurrentExecution.SKIP)
+    void reconcileConsolePluginPeriodically() {
+        try {
+            if (operatorServicePort == 8443 && !Files.isRegularFile(TLS_CERT_PATH)) {
+                return;
+            }
+            var existing = kubernetesClient.genericKubernetesResources(API_VERSION, "ConsolePlugin")
+                    .withName(CONSOLE_PLUGIN_NAME)
+                    .get();
+            if (existing == null) {
+                reconcileConsolePlugin();
+                return;
+            }
+            Object spec = existing.getAdditionalProperties().get("spec");
+            if (!(spec instanceof Map<?, ?> specMap)) {
+                reconcileConsolePlugin();
+                return;
+            }
+            Object proxy = specMap.get("proxy");
+            if (!(proxy instanceof List<?> proxyList) || proxyList.isEmpty()) {
+                reconcileConsolePlugin();
+                return;
+            }
+            Object first = proxyList.get(0);
+            if (!(first instanceof Map<?, ?> proxyEntry)) {
+                reconcileConsolePlugin();
+                return;
+            }
+            Object endpoint = proxyEntry.get("endpoint");
+            if (!(endpoint instanceof Map<?, ?> endpointMap)) {
+                reconcileConsolePlugin();
+                return;
+            }
+            Object service = endpointMap.get("service");
+            if (!(service instanceof Map<?, ?> serviceMap)) {
+                reconcileConsolePlugin();
+                return;
+            }
+            Object port = serviceMap.get("port");
+            int desired = effectiveOperatorServicePort();
+            if (port instanceof Number n && n.intValue() == desired) {
+                return;
+            }
+            if (port != null && String.valueOf(port).equals(String.valueOf(desired))) {
+                return;
+            }
+            LOG.infof("ConsolePlugin proxy port is %s; updating to %d", port, desired);
+            reconcileConsolePlugin();
+        } catch (Exception e) {
+            LOG.debugf("Periodic ConsolePlugin reconcile skipped: %s", e.getMessage());
+        }
+    }
+
     void reconcileConsolePlugin() {
         var existing = kubernetesClient.genericKubernetesResources(API_VERSION, "ConsolePlugin")
                 .withName(CONSOLE_PLUGIN_NAME)
@@ -111,11 +168,15 @@ public class ConsolePluginReconciler {
         return resource;
     }
 
+    /**
+     * OpenShift Console plugin proxies always use HTTPS to the backend Service.
+     * Prefer 8443 whenever the serving cert is present. Never fall back to plain
+     * HTTP 8080 while SSL is configured — that produces browser 502s on pause/stop.
+     */
     private int effectiveOperatorServicePort() {
         if (operatorServicePort == 8443 && !Files.isRegularFile(TLS_CERT_PATH)) {
-            LOG.infof("TLS certificate not present at %s; ConsolePlugin proxy will use HTTP port 8080",
-                    TLS_CERT_PATH);
-            return 8080;
+            LOG.warnf("TLS certificate not yet present at %s; keeping ConsolePlugin proxy on %d (Console requires HTTPS)",
+                    TLS_CERT_PATH, operatorServicePort);
         }
         return operatorServicePort;
     }
