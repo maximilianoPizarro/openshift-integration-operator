@@ -38,7 +38,7 @@ type LabelColor = 'blue' | 'teal' | 'green' | 'orange' | 'purple' | 'red' | 'gre
 const TYPES = [
   { value: 'CAMEL_ROUTE', label: 'Camel Route', color: '#f0ab00', labelColor: 'yellow' as LabelColor },
   { value: 'CAMEL_KAMELET', label: 'Kamelet', color: '#8476d1', labelColor: 'purple' as LabelColor },
-  { value: 'CAMEL_PIPE', label: 'Pipe', color: '#2b9af3', labelColor: 'blue' as LabelColor },
+  { value: 'CAMEL_PIPE', label: 'Pipe', color: 'var(--integration-link)', labelColor: 'blue' as LabelColor },
   { value: 'CAMEL_TEST', label: 'Test', color: '#3e8635', labelColor: 'green' as LabelColor },
   { value: 'SONATAFLOW', label: 'SonataFlow', color: '#009596', labelColor: 'teal' as LabelColor },
 ];
@@ -50,7 +50,7 @@ const PHASES = [
   { value: 'Scaffolding', color: '#8476d1', labelColor: 'purple' as LabelColor },
   { value: 'Paused', color: '#f0ab00', labelColor: 'orange' as LabelColor },
   { value: 'Error', color: '#c9190b', labelColor: 'red' as LabelColor },
-  { value: 'Stopped', color: '#6a6e73', labelColor: 'grey' as LabelColor },
+  { value: 'Stopped', color: 'var(--integration-text-subtle)', labelColor: 'grey' as LabelColor },
 ];
 
 const CARD_CLASS = 'integration-card';
@@ -129,9 +129,9 @@ function DocLink({ label, href, description }: { label: string; href: string; de
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 600, fontSize: '13px', color: 'var(--integration-link)' }}>
         {label}
-        <ExternalLinkAltIcon style={{ fontSize: '11px' }} />
+        <ExternalLinkAltIcon style={{ fontSize: 'var(--integration-font-size-xs)' }} />
       </div>
-      <div style={{ fontSize: '11px', color: 'var(--integration-text-subtle)', marginTop: '2px', lineHeight: 1.4 }}>
+      <div style={{ fontSize: 'var(--integration-font-size-xs)', color: 'var(--integration-text-subtle)', marginTop: '2px', lineHeight: 1.4 }}>
         {description}
       </div>
     </a>
@@ -317,7 +317,7 @@ const FlowOverviewPage: React.FC = () => {
                   <span style={{
                     display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                     width: '24px', height: '24px', borderRadius: '50%',
-                    background: 'var(--integration-link)', color: 'var(--pf-t--global--text--color--on-brand--default, #fff)', fontSize: '12px', fontWeight: 700,
+                    background: 'var(--integration-link)', color: 'var(--integration-text-on-accent)', fontSize: '12px', fontWeight: 700,
                   }}>
                     {s.step}
                   </span>
@@ -357,14 +357,14 @@ const FlowOverviewPage: React.FC = () => {
         <a href="/integration-flows" style={{ textDecoration: 'none' }}>
           <Card isCompact isFullHeight className={CARD_CLASS} style={{ borderLeft: '3px solid #2b9af3' }}>
             <CardBody>
-              <div style={{ fontSize: '32px', fontWeight: 700, color: '#2b9af3' }}>{flows.length}</div>
+              <div style={{ fontSize: '32px', fontWeight: 700, color: 'var(--integration-link)' }}>{flows.length}</div>
               <div style={{ fontSize: '12px', color: 'var(--integration-text-subtle)' }}>Total Flows</div>
             </CardBody>
           </Card>
         </a>
         <Card isCompact className={CARD_CLASS} style={{ borderLeft: '3px solid #3e8635' }}>
           <CardBody>
-            <div style={{ fontSize: '32px', fontWeight: 700, color: '#3e8635' }}>{runningFlows.length}</div>
+            <div style={{ fontSize: '32px', fontWeight: 700, color: 'var(--integration-success)' }}>{runningFlows.length}</div>
             <div style={{ fontSize: '12px', color: 'var(--integration-text-subtle)' }}>Running</div>
           </CardBody>
         </Card>
@@ -376,7 +376,7 @@ const FlowOverviewPage: React.FC = () => {
         </Card>
         <Card isCompact className={CARD_CLASS} style={{ borderLeft: '3px solid #f0ab00' }}>
           <CardBody>
-            <div style={{ fontSize: '32px', fontWeight: 700, color: '#f0ab00' }}>{pipelineRuns.length}</div>
+            <div style={{ fontSize: '32px', fontWeight: 700, color: 'var(--integration-warning)' }}>{pipelineRuns.length}</div>
             <div style={{ fontSize: '12px', color: 'var(--integration-text-subtle)' }}>Builds</div>
           </CardBody>
         </Card>
@@ -466,7 +466,7 @@ const FlowOverviewPage: React.FC = () => {
       {/* Error Flows */}
       {errorFlows.length > 0 && (
         <Card isCompact className={CARD_CLASS} style={{ borderLeft: '3px solid #c9190b', marginBottom: '20px' }}>
-          <CardTitle style={{ color: '#c9190b' }}>
+          <CardTitle style={{ color: 'var(--integration-danger)' }}>
             {'\u26A0'} Flows with Errors ({errorFlows.length})
           </CardTitle>
           <CardBody>
@@ -476,7 +476,7 @@ const FlowOverviewPage: React.FC = () => {
                   style={{ color: 'var(--integration-link)', textDecoration: 'none', fontWeight: 500, fontSize: '13px' }}>
                   {f.metadata.name}
                 </a>
-                <span style={{ fontSize: '11px', color: '#c9190b', maxWidth: '400px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                <span style={{ fontSize: 'var(--integration-font-size-xs)', color: 'var(--integration-danger)', maxWidth: '400px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {f.status?.message || 'Error'}
                 </span>
               </div>
@@ -501,7 +501,7 @@ const FlowOverviewPage: React.FC = () => {
                   style={{ color: 'var(--integration-link)', textDecoration: 'none', fontSize: '13px' }}>
                   {f.metadata.name}
                 </a>
-                <span style={{ fontSize: '11px', color: 'var(--integration-text-subtle)' }}>
+                <span style={{ fontSize: 'var(--integration-font-size-xs)', color: 'var(--integration-text-subtle)' }}>
                   {timeAgo(f.metadata.creationTimestamp)}
                 </span>
               </div>
@@ -527,11 +527,11 @@ const FlowOverviewPage: React.FC = () => {
                       style={{ color: 'var(--integration-link)', textDecoration: 'none', fontSize: '12px' }}>
                       {pr.metadata.name.length > 40 ? pr.metadata.name.substring(0, 40) + '...' : pr.metadata.name}
                     </a>
-                    <div style={{ fontSize: '11px', color: 'var(--integration-text-subtle)' }}>Flow: {flowLabel}</div>
+                    <div style={{ fontSize: 'var(--integration-font-size-xs)', color: 'var(--integration-text-subtle)' }}>Flow: {flowLabel}</div>
                   </div>
                   <div style={{ textAlign: 'right' }}>
                     <Label color={prLabelColor} isCompact>{prStatus}</Label>
-                    <div style={{ fontSize: '10px', color: 'var(--integration-text-subtle)' }}>
+                    <div style={{ fontSize: 'var(--integration-font-size-xs)', color: 'var(--integration-text-subtle)' }}>
                       {timeAgo(pr.metadata.creationTimestamp)}
                     </div>
                   </div>

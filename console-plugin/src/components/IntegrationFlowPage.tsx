@@ -118,7 +118,7 @@ function k8sFetch(url: string, opts: RequestInit = {}): Promise<Response> {
 const INTEGRATION_TYPES = [
   { value: 'CAMEL_ROUTE', label: 'Camel Route', color: '#f0ab00', bgColor: 'rgba(232,89,12,0.2)', icon: '\u2699' },
   { value: 'CAMEL_KAMELET', label: 'Kamelet', color: '#8476d1', bgColor: 'rgba(137,87,229,0.15)', icon: '\u2B29' },
-  { value: 'CAMEL_PIPE', label: 'Pipe', color: '#2b9af3', bgColor: 'rgba(56,139,253,0.15)', icon: '\u2192' },
+  { value: 'CAMEL_PIPE', label: 'Pipe', color: 'var(--integration-link)', bgColor: 'rgba(56,139,253,0.15)', icon: '\u2192' },
   { value: 'CAMEL_TEST', label: 'Test', color: '#3e8635', bgColor: 'rgba(47,158,68,0.15)', icon: '\u2713' },
   { value: 'SONATAFLOW', label: 'SonataFlow', color: '#009596', bgColor: 'rgba(0,149,150,0.15)', icon: '\u29BF' },
 ] as const;
@@ -149,7 +149,7 @@ const phaseMeta: Record<string, { color: string; icon: string }> = {
   Deploying: { color: '#0066cc', icon: '\u21BB' },
   PartiallyHealthy: { color: '#f0ab00', icon: '\u26A0' },
   Error: { color: '#c9190b', icon: '\u2716' },
-  Pending: { color: '#6a6e73', icon: '\u25CB' },
+  Pending: { color: 'var(--integration-text-subtle)', icon: '\u25CB' },
 };
 
 type LabelColor = 'blue' | 'teal' | 'green' | 'orange' | 'purple' | 'red' | 'grey' | 'yellow';
@@ -544,7 +544,7 @@ const IntegrationFlowPage: React.FC = () => {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
         <div>
           <Title headingLevel="h1" size="xl">Integration Flows</Title>
-          <span style={{ fontSize: '12px', color: 'var(--pf-global--Color--200, #6a6e73)' }}>
+          <span style={{ fontSize: '12px', color: 'var(--integration-text-subtle)' }}>
             {flows.length} flow{flows.length !== 1 ? 's' : ''} {clusterWide ? 'cluster-wide' : `in ${flowNamespace}`}
             {lastRefreshed ? ` · Updated ${lastRefreshed}` : ''}
           </span>
@@ -593,7 +593,7 @@ const IntegrationFlowPage: React.FC = () => {
             </Label>
           );
         })}
-        <span style={{ width: 1, backgroundColor: 'var(--pf-global--BorderColor--100, #3c3f42)', margin: '0 4px', alignSelf: 'stretch' }} />
+        <span style={{ width: 1, backgroundColor: 'var(--integration-border)', margin: '0 4px', alignSelf: 'stretch' }} />
         {Object.entries(phaseCounts).map(([ph, count]) => {
           const active = filterPhase === ph;
           return (
@@ -795,7 +795,7 @@ const IntegrationFlowPage: React.FC = () => {
             </ToolbarItem>
           )}
           <ToolbarItem style={{ marginLeft: 'auto' }}>
-            <span style={{ fontSize: '12px', color: 'var(--pf-global--Color--200, #6a6e73)' }}>
+            <span style={{ fontSize: '12px', color: 'var(--integration-text-subtle)' }}>
               {filtered.length} result{filtered.length !== 1 ? 's' : ''}
             </span>
           </ToolbarItem>
@@ -849,7 +849,7 @@ const IntegrationFlowPage: React.FC = () => {
                   <Tr key={flow.metadata.uid || `${flowNs}/${flowName}`}>
                     <Td dataLabel="Name">
                       <a href={designerRoute(flowNs, flowName)}
-                        style={{ color: 'var(--pf-global--link--Color, #2b9af3)', textDecoration: 'none', fontWeight: 500 }}>
+                        style={{ color: 'var(--integration-link)', textDecoration: 'none', fontWeight: 500 }}>
                         {flowName}
                       </a>
                     </Td>
@@ -879,7 +879,7 @@ const IntegrationFlowPage: React.FC = () => {
                     </Td>
                     <Td dataLabel="Conditions">
                       {conditions.length === 0 ? (
-                        <span style={{ color: 'var(--pf-global--Color--200, #8a8d90)' }}>{'\u2014'}</span>
+                        <span style={{ color: 'var(--integration-text-subtle)' }}>{'\u2014'}</span>
                       ) : (
                         <div style={{ display: 'flex', gap: '3px', alignItems: 'center' }}>
                           {conditions.map((c) => (
@@ -894,16 +894,16 @@ const IntegrationFlowPage: React.FC = () => {
                       {flow.spec.gitRepository ? (
                         <>
                           <a href={flow.spec.gitRepository} target="_blank" rel="noopener noreferrer"
-                            style={{ color: 'var(--pf-global--link--Color, #2b9af3)', textDecoration: 'none', fontSize: '12px' }}>
+                            style={{ color: 'var(--integration-link)', textDecoration: 'none', fontSize: '12px' }}>
                             {flow.spec.gitRepository.split('/').slice(-2).join('/')} {'\u2197'}
                           </a>
                           {flow.status?.gitCommitHash && (
-                            <span style={{ marginLeft: '6px', fontSize: '11px', color: 'var(--pf-global--Color--200, #6a6e73)', fontFamily: 'monospace' }}>
+                            <span style={{ marginLeft: '6px', fontSize: 'var(--integration-font-size-xs)', color: 'var(--integration-text-subtle)', fontFamily: 'monospace' }}>
                               @{flow.status.gitCommitHash.substring(0, 7)}
                             </span>
                           )}
                         </>
-                      ) : <span style={{ color: 'var(--pf-global--Color--200, #8a8d90)' }}>{'\u2014'}</span>}
+                      ) : <span style={{ color: 'var(--integration-text-subtle)' }}>{'\u2014'}</span>}
                     </Td>
                     <Td dataLabel="Resources">
                       {(() => {
@@ -939,7 +939,7 @@ const IntegrationFlowPage: React.FC = () => {
                       })()}
                     </Td>
                     <Td dataLabel="Age">
-                      <span style={{ fontSize: '12px', color: 'var(--pf-global--Color--200, #8a8d90)' }}>{timeAgo(flow.metadata.creationTimestamp)}</span>
+                      <span style={{ fontSize: '12px', color: 'var(--integration-text-subtle)' }}>{timeAgo(flow.metadata.creationTimestamp)}</span>
                     </Td>
                     <Td dataLabel="Actions" style={{ textAlign: 'right' }}>
                       <Dropdown
