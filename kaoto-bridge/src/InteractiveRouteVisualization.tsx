@@ -93,22 +93,28 @@ export function InteractiveRouteVisualization({
   className,
 }: InteractiveRouteVisualizationProps) {
   const eventNotifier = EventNotifier.getInstance();
-  // Track YAML we already applied from the canvas so form edits do not echo
-  // back as `code:updated` (that remounts the designer and closes the form).
+  // Form edits emit entities:updated → parent setState → same YAML comes back as
+  // `code`. Re-emitting code:updated recreates CamelResource and closes the form.
   const lastLocalCodeRef = useRef<string | null>(null);
+  const suppressCodeUpdatedRef = useRef(false);
 
   useLayoutEffect(() => {
     return eventNotifier.subscribe('entities:updated', (nextCode) => {
+      suppressCodeUpdatedRef.current = true;
       lastLocalCodeRef.current = nextCode;
       codeChange(nextCode);
     });
   }, [eventNotifier, codeChange]);
 
   useEffect(() => {
-    if (lastLocalCodeRef.current !== null && code === lastLocalCodeRef.current) {
+    const isEcho =
+      suppressCodeUpdatedRef.current ||
+      (lastLocalCodeRef.current !== null && code === lastLocalCodeRef.current);
+    suppressCodeUpdatedRef.current = false;
+    lastLocalCodeRef.current = code;
+    if (isEcho) {
       return;
     }
-    lastLocalCodeRef.current = code;
     eventNotifier.next('code:updated', { code });
   }, [code, eventNotifier]);
 
