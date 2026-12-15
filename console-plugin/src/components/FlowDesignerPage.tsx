@@ -230,6 +230,28 @@ const FlowDesignerPage: React.FC = () => {
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
+  // Prevent Backspace from triggering browser History.back when focus is not in an editable field
+  // (common when Kaoto form controls briefly lose focus while deleting text).
+  React.useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Backspace') return;
+      const t = e.target as HTMLElement | null;
+      if (!t) return;
+      const tag = t.tagName;
+      const editable =
+        tag === 'INPUT' ||
+        tag === 'TEXTAREA' ||
+        tag === 'SELECT' ||
+        t.isContentEditable ||
+        !!t.closest('[contenteditable="true"]');
+      if (!editable) {
+        e.preventDefault();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
   React.useEffect(() => {
     if (activeTab === 'kaoto') {
       setSidebarVisible(false);

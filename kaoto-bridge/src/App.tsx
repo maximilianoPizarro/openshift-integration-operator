@@ -73,6 +73,27 @@ export function App() {
   );
 
   useEffect(() => {
+    // Stop Backspace from navigating the parent console when focus is not in an editable control.
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Backspace') return;
+      const t = e.target as HTMLElement | null;
+      if (!t) return;
+      const tag = t.tagName;
+      const editable =
+        tag === 'INPUT' ||
+        tag === 'TEXTAREA' ||
+        tag === 'SELECT' ||
+        t.isContentEditable ||
+        !!t.closest('[contenteditable="true"]');
+      if (!editable) {
+        e.preventDefault();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  useEffect(() => {
     const onMessage = (event: MessageEvent) => {
       if (!isTrustedParent(event)) return;
       const data = event.data;

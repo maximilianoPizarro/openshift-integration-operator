@@ -41,6 +41,8 @@ const KaotoCanvasEmbed: React.FC<KaotoCanvasEmbedProps> = ({
   const [status, setStatus] = React.useState<string | null>(null);
   const designRef = React.useRef(design);
   designRef.current = design;
+  /** Skip the next external→iframe push: design change came from the bridge (live typing). */
+  const skipEchoLoadRef = React.useRef(false);
   const bridgeOrigin = React.useMemo(() => resolveBridgeOrigin(kaotoUrl), [kaotoUrl]);
 
   const postToBridge = React.useCallback(
@@ -54,6 +56,7 @@ const KaotoCanvasEmbed: React.FC<KaotoCanvasEmbedProps> = ({
 
   const pushDesign = React.useCallback(() => {
     const yaml = designRef.current || '';
+    skipEchoLoadRef.current = false;
     postToBridge({ type: MSG_LOAD, design: yaml, flowName });
     setLastApplied(yaml);
     setStatus(yaml ? 'Route loaded into Kaoto' : 'Sent empty design (Kaoto shows default timer)');
@@ -74,6 +77,9 @@ const KaotoCanvasEmbed: React.FC<KaotoCanvasEmbedProps> = ({
         return;
       }
       if (data.type === MSG_UPDATE && typeof data.design === 'string') {
+        // Live form edits must not bounce back as MSG_LOAD — that remounts the
+        // canvas and closes the property form (e.g. when pressing Backspace).
+        skipEchoLoadRef.current = true;
         onDesignChange(data.design);
         setLastApplied(data.design);
         if (!data.live) {
@@ -89,9 +95,13 @@ const KaotoCanvasEmbed: React.FC<KaotoCanvasEmbedProps> = ({
   React.useEffect(() => {
     if (!bridgeReady) return;
     if (design === lastApplied) return;
+    if (skipEchoLoadRef.current) {
+      skipEchoLoadRef.current = false;
+      return;
+    }
     // Debounce: only auto-push if bridge idle and design came from outside live edits
     const t = window.setTimeout(() => {
-      if (design !== lastApplied) {
+      if (design !== lastApplied && !skipEchoLoadRef.current) {
         postToBridge({ type: MSG_LOAD, design: design || '', flowName });
         setLastApplied(design || '');
       }
