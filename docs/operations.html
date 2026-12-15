@@ -356,6 +356,28 @@ curl -X POST "https://&lt;operator&gt;/api/namespaces/team-a/flows/my-flow/promo
   -H "Content-Type: application/json" \
   -d '{"gitRepository":"https://gitea.example.com/org/repo","branch":"main"}'</code></pre>
 
+        <h3>GitOps configuration (operator namespace)</h3>
+        <p>
+          Helm and OLM install Role <code>openshift-integration-gitops-admin</code> in the operator
+          namespace (default <code>openshift-integration</code>). It allows
+          <code>get</code>/<code>update</code>/<code>patch</code> on
+          <code>integration-platform-git</code> and <code>integration-git-basic-auth</code>, plus
+          <code>create</code> for ConfigMaps and Secrets in that namespace. Grant access by binding
+          the Role to the users or groups who may configure Git (console Git settings, credential
+          rotation). Users with <code>cluster-admin</code> already pass subject access review without
+          this Role.
+        </p>
+        <pre><code><span class="comment"># Example: platform engineers group</span>
+oc create rolebinding integration-gitops-admin \
+  --role=openshift-integration-gitops-admin \
+  --group=platform-engineers \
+  -n openshift-integration
+
+<span class="comment"># Verify (replace user/group as bound)</span>
+oc auth can-i patch configmap/integration-platform-git \
+  --as=user@example.com -n openshift-integration</code></pre>
+        <p>Disable automatic Role creation with Helm <code>rbac.gitopsAdminRole.enabled: false</code>.</p>
+
         <h3>Operator ServiceAccount permissions</h3>
         <p>
           The operator runs as <code>integration-operator-sa</code> in
