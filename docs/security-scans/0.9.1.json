@@ -1,0 +1,6484 @@
+{
+  "version": "0.9.1",
+  "tag": "v0.9.1",
+  "scannedAt": "2026-12-15T18:59:45Z",
+  "images": {
+    "operator": [
+      {
+        "id": "CVE-2005-2541",
+        "severity": "MEDIUM",
+        "pkg": "tar",
+        "installed": "2:1.34-7.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2013-4235",
+        "severity": "LOW",
+        "pkg": "shadow-utils",
+        "installed": "2:4.9-10.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2017-6519",
+        "severity": "LOW",
+        "pkg": "avahi-libs",
+        "installed": "0.8-21.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2020-12413",
+        "severity": "LOW",
+        "pkg": "nspr",
+        "installed": "4.35.0-17.el9_2",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2020-12413",
+        "severity": "LOW",
+        "pkg": "nss",
+        "installed": "3.101.0-10.el9_2",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2020-12413",
+        "severity": "LOW",
+        "pkg": "nss-softokn",
+        "installed": "3.101.0-10.el9_2",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2020-12413",
+        "severity": "LOW",
+        "pkg": "nss-softokn-freebl",
+        "installed": "3.101.0-10.el9_2",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2020-12413",
+        "severity": "LOW",
+        "pkg": "nss-sysinit",
+        "installed": "3.101.0-10.el9_2",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2020-12413",
+        "severity": "LOW",
+        "pkg": "nss-util",
+        "installed": "3.101.0-10.el9_2",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2021-25317",
+        "severity": "LOW",
+        "pkg": "cups-libs",
+        "installed": "1:2.3.3op2-31.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2021-3572",
+        "severity": "LOW",
+        "pkg": "python3-pip-wheel",
+        "installed": "21.3.1-1.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2021-46195",
+        "severity": "LOW",
+        "pkg": "libgcc",
+        "installed": "11.5.0-5.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2021-46195",
+        "severity": "LOW",
+        "pkg": "libstdc++",
+        "installed": "11.5.0-5.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2022-27943",
+        "severity": "LOW",
+        "pkg": "libgcc",
+        "installed": "11.5.0-5.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2022-27943",
+        "severity": "LOW",
+        "pkg": "libstdc++",
+        "installed": "11.5.0-5.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2022-29458",
+        "severity": "LOW",
+        "pkg": "ncurses-base",
+        "installed": "6.2-10.20210508.el9",
+        "fixed": "6.2-10.20210508.el9_6.2"
+      },
+      {
+        "id": "CVE-2022-29458",
+        "severity": "LOW",
+        "pkg": "ncurses-libs",
+        "installed": "6.2-10.20210508.el9",
+        "fixed": "6.2-10.20210508.el9_6.2"
+      },
+      {
+        "id": "CVE-2022-3219",
+        "severity": "LOW",
+        "pkg": "gnupg2",
+        "installed": "2.3.3-4.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2022-41409",
+        "severity": "LOW",
+        "pkg": "pcre2",
+        "installed": "10.40-6.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2022-41409",
+        "severity": "LOW",
+        "pkg": "pcre2-syntax",
+        "installed": "10.40-6.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2023-30571",
+        "severity": "MEDIUM",
+        "pkg": "libarchive",
+        "installed": "3.5.3-4.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2023-32636",
+        "severity": "LOW",
+        "pkg": "glib2",
+        "installed": "2.68.4-14.el9_4.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2023-39804",
+        "severity": "LOW",
+        "pkg": "tar",
+        "installed": "2:1.34-7.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2023-4156",
+        "severity": "LOW",
+        "pkg": "gawk",
+        "installed": "5.1.0-6.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2023-4504",
+        "severity": "MEDIUM",
+        "pkg": "cups-libs",
+        "installed": "1:2.3.3op2-31.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2023-45322",
+        "severity": "LOW",
+        "pkg": "libxml2",
+        "installed": "2.9.13-6.el9_5.2",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2023-45803",
+        "severity": "MEDIUM",
+        "pkg": "python3-pip-wheel",
+        "installed": "21.3.1-1.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2023-50495",
+        "severity": "LOW",
+        "pkg": "ncurses-base",
+        "installed": "6.2-10.20210508.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2023-50495",
+        "severity": "LOW",
+        "pkg": "ncurses-libs",
+        "installed": "6.2-10.20210508.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2024-0232",
+        "severity": "LOW",
+        "pkg": "sqlite-libs",
+        "installed": "3.34.1-7.el9_3",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2024-11053",
+        "severity": "LOW",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2024-11053",
+        "severity": "LOW",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2024-12133",
+        "severity": "MEDIUM",
+        "pkg": "libtasn1",
+        "installed": "4.16.0-8.el9_1",
+        "fixed": "4.16.0-9.el9"
+      },
+      {
+        "id": "CVE-2024-12243",
+        "severity": "MEDIUM",
+        "pkg": "gnutls",
+        "installed": "3.8.3-4.el9_4",
+        "fixed": "3.8.3-6.el9"
+      },
+      {
+        "id": "CVE-2024-12718",
+        "severity": "HIGH",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.21-2.el9_6.1"
+      },
+      {
+        "id": "CVE-2024-12718",
+        "severity": "HIGH",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.21-2.el9_6.1"
+      },
+      {
+        "id": "CVE-2024-13176",
+        "severity": "LOW",
+        "pkg": "openssl-fips-provider",
+        "installed": "3.0.7-6.el9_5",
+        "fixed": "3.0.7-8.el9"
+      },
+      {
+        "id": "CVE-2024-13176",
+        "severity": "LOW",
+        "pkg": "openssl-fips-provider-so",
+        "installed": "3.0.7-6.el9_5",
+        "fixed": "3.0.7-8.el9"
+      },
+      {
+        "id": "CVE-2024-13176",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.1-3.el9"
+      },
+      {
+        "id": "CVE-2024-34459",
+        "severity": "LOW",
+        "pkg": "libxml2",
+        "installed": "2.9.13-6.el9_5.2",
+        "fixed": "2.9.13-14.el9_8.1"
+      },
+      {
+        "id": "CVE-2024-41996",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2024-47081",
+        "severity": "MEDIUM",
+        "pkg": "python3-pip-wheel",
+        "installed": "21.3.1-1.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2024-52533",
+        "severity": "MEDIUM",
+        "pkg": "glib2",
+        "installed": "2.68.4-14.el9_4.1",
+        "fixed": "2.68.4-16.el9_6.2"
+      },
+      {
+        "id": "CVE-2024-52615",
+        "severity": "MEDIUM",
+        "pkg": "avahi-libs",
+        "installed": "0.8-21.el9",
+        "fixed": "0.8-22.el9_6.1"
+      },
+      {
+        "id": "CVE-2024-52616",
+        "severity": "MEDIUM",
+        "pkg": "avahi-libs",
+        "installed": "0.8-21.el9",
+        "fixed": "0.8-22.el9_6"
+      },
+      {
+        "id": "CVE-2024-5642",
+        "severity": "LOW",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-2.el9_7"
+      },
+      {
+        "id": "CVE-2024-5642",
+        "severity": "LOW",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-2.el9_7"
+      },
+      {
+        "id": "CVE-2024-56433",
+        "severity": "LOW",
+        "pkg": "shadow-utils",
+        "installed": "2:4.9-10.el9_5",
+        "fixed": "2:4.9-15.el9"
+      },
+      {
+        "id": "CVE-2024-7531",
+        "severity": "LOW",
+        "pkg": "nspr",
+        "installed": "4.35.0-17.el9_2",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2024-7531",
+        "severity": "LOW",
+        "pkg": "nss",
+        "installed": "3.101.0-10.el9_2",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2024-7531",
+        "severity": "LOW",
+        "pkg": "nss-softokn",
+        "installed": "3.101.0-10.el9_2",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2024-7531",
+        "severity": "LOW",
+        "pkg": "nss-softokn-freebl",
+        "installed": "3.101.0-10.el9_2",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2024-7531",
+        "severity": "LOW",
+        "pkg": "nss-sysinit",
+        "installed": "3.101.0-10.el9_2",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2024-7531",
+        "severity": "LOW",
+        "pkg": "nss-util",
+        "installed": "3.101.0-10.el9_2",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2024-8176",
+        "severity": "MEDIUM",
+        "pkg": "expat",
+        "installed": "2.5.0-3.el9_5.1",
+        "fixed": "2.5.0-5.el9_6"
+      },
+      {
+        "id": "CVE-2024-9681",
+        "severity": "LOW",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2024-9681",
+        "severity": "LOW",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-0395",
+        "severity": "MEDIUM",
+        "pkg": "glibc",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-125.el9_5.8"
+      },
+      {
+        "id": "CVE-2025-0395",
+        "severity": "MEDIUM",
+        "pkg": "glibc-common",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-125.el9_5.8"
+      },
+      {
+        "id": "CVE-2025-0395",
+        "severity": "MEDIUM",
+        "pkg": "glibc-minimal-langpack",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-125.el9_5.8"
+      },
+      {
+        "id": "CVE-2025-0938",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.21-2.el9"
+      },
+      {
+        "id": "CVE-2025-0938",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.21-2.el9"
+      },
+      {
+        "id": "CVE-2025-11187",
+        "severity": "MEDIUM",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.1-7.el9_7"
+      },
+      {
+        "id": "CVE-2025-11468",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-11468",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-12084",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-3.el9_7"
+      },
+      {
+        "id": "CVE-2025-12084",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-3.el9_7"
+      },
+      {
+        "id": "CVE-2025-12781",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-12781",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-13034",
+        "severity": "MEDIUM",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-13034",
+        "severity": "MEDIUM",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-13151",
+        "severity": "LOW",
+        "pkg": "libtasn1",
+        "installed": "4.16.0-8.el9_1",
+        "fixed": "4.16.0-10.el9_8"
+      },
+      {
+        "id": "CVE-2025-13462",
+        "severity": "LOW",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-13462",
+        "severity": "LOW",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-13601",
+        "severity": "MEDIUM",
+        "pkg": "glib2",
+        "installed": "2.68.4-14.el9_4.1",
+        "fixed": "2.68.4-18.el9_7.1"
+      },
+      {
+        "id": "CVE-2025-13837",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-13837",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-14017",
+        "severity": "MEDIUM",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-14017",
+        "severity": "MEDIUM",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-14087",
+        "severity": "MEDIUM",
+        "pkg": "glib2",
+        "installed": "2.68.4-14.el9_4.1",
+        "fixed": "2.68.4-19.el9_8.1"
+      },
+      {
+        "id": "CVE-2025-14104",
+        "severity": "MEDIUM",
+        "pkg": "libblkid",
+        "installed": "2.37.4-20.el9",
+        "fixed": "2.37.4-21.el9_7"
+      },
+      {
+        "id": "CVE-2025-14104",
+        "severity": "MEDIUM",
+        "pkg": "libmount",
+        "installed": "2.37.4-20.el9",
+        "fixed": "2.37.4-21.el9_7"
+      },
+      {
+        "id": "CVE-2025-14104",
+        "severity": "MEDIUM",
+        "pkg": "libsmartcols",
+        "installed": "2.37.4-20.el9",
+        "fixed": "2.37.4-21.el9_7"
+      },
+      {
+        "id": "CVE-2025-14104",
+        "severity": "MEDIUM",
+        "pkg": "libuuid",
+        "installed": "2.37.4-20.el9",
+        "fixed": "2.37.4-21.el9_7"
+      },
+      {
+        "id": "CVE-2025-14512",
+        "severity": "MEDIUM",
+        "pkg": "glib2",
+        "installed": "2.68.4-14.el9_4.1",
+        "fixed": "2.68.4-19.el9_8.1"
+      },
+      {
+        "id": "CVE-2025-14524",
+        "severity": "LOW",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-14524",
+        "severity": "LOW",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-14831",
+        "severity": "MEDIUM",
+        "pkg": "gnutls",
+        "installed": "3.8.3-4.el9_4",
+        "fixed": "3.8.3-10.el9_7"
+      },
+      {
+        "id": "CVE-2025-15079",
+        "severity": "LOW",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-15079",
+        "severity": "LOW",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-15224",
+        "severity": "LOW",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-15224",
+        "severity": "LOW",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-15281",
+        "severity": "LOW",
+        "pkg": "glibc",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-231.el9_7.10"
+      },
+      {
+        "id": "CVE-2025-15282",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-15282",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-15366",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-3.el9_7.1"
+      },
+      {
+        "id": "CVE-2025-15366",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-3.el9_7.1"
+      },
+      {
+        "id": "CVE-2025-15367",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-3.el9_7.1"
+      },
+      {
+        "id": "CVE-2025-15367",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-3.el9_7.1"
+      },
+      {
+        "id": "CVE-2025-15467",
+        "severity": "HIGH",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.1-7.el9_7"
+      },
+      {
+        "id": "CVE-2025-15468",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.1-7.el9_7"
+      },
+      {
+        "id": "CVE-2025-15469",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.1-7.el9_7"
+      },
+      {
+        "id": "CVE-2025-1632",
+        "severity": "LOW",
+        "pkg": "libarchive",
+        "installed": "3.5.3-4.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-1795",
+        "severity": "LOW",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-1795",
+        "severity": "LOW",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-21587",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.7.0.6-1.el9"
+      },
+      {
+        "id": "CVE-2025-24528",
+        "severity": "MEDIUM",
+        "pkg": "krb5-libs",
+        "installed": "1.21.1-4.el9_5",
+        "fixed": "1.21.1-6.el9"
+      },
+      {
+        "id": "CVE-2025-25724",
+        "severity": "MEDIUM",
+        "pkg": "libarchive",
+        "installed": "3.5.3-4.el9",
+        "fixed": "3.5.3-5.el9_6"
+      },
+      {
+        "id": "CVE-2025-27113",
+        "severity": "LOW",
+        "pkg": "libxml2",
+        "installed": "2.9.13-6.el9_5.2",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-28164",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-30258",
+        "severity": "LOW",
+        "pkg": "gnupg2",
+        "installed": "2.3.3-4.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-30691",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.7.0.6-1.el9"
+      },
+      {
+        "id": "CVE-2025-30698",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.7.0.6-1.el9"
+      },
+      {
+        "id": "CVE-2025-30749",
+        "severity": "HIGH",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.8.0.9-1.el9"
+      },
+      {
+        "id": "CVE-2025-30754",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.8.0.9-1.el9"
+      },
+      {
+        "id": "CVE-2025-32414",
+        "severity": "MEDIUM",
+        "pkg": "libxml2",
+        "installed": "2.9.13-6.el9_5.2",
+        "fixed": "2.9.13-12.el9_6"
+      },
+      {
+        "id": "CVE-2025-32415",
+        "severity": "MEDIUM",
+        "pkg": "libxml2",
+        "installed": "2.9.13-6.el9_5.2",
+        "fixed": "2.9.13-12.el9_6"
+      },
+      {
+        "id": "CVE-2025-32988",
+        "severity": "MEDIUM",
+        "pkg": "gnutls",
+        "installed": "3.8.3-4.el9_4",
+        "fixed": "3.8.3-6.el9_6.2"
+      },
+      {
+        "id": "CVE-2025-32989",
+        "severity": "MEDIUM",
+        "pkg": "gnutls",
+        "installed": "3.8.3-4.el9_4",
+        "fixed": "3.8.3-6.el9_6.2"
+      },
+      {
+        "id": "CVE-2025-32990",
+        "severity": "MEDIUM",
+        "pkg": "gnutls",
+        "installed": "3.8.3-4.el9_4",
+        "fixed": "3.8.3-6.el9_6.2"
+      },
+      {
+        "id": "CVE-2025-3360",
+        "severity": "LOW",
+        "pkg": "glib2",
+        "installed": "2.68.4-14.el9_4.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-3576",
+        "severity": "MEDIUM",
+        "pkg": "krb5-libs",
+        "installed": "1.21.1-4.el9_5",
+        "fixed": "1.21.1-8.el9_6"
+      },
+      {
+        "id": "CVE-2025-4138",
+        "severity": "HIGH",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.21-2.el9_6.1"
+      },
+      {
+        "id": "CVE-2025-4138",
+        "severity": "HIGH",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.21-2.el9_6.1"
+      },
+      {
+        "id": "CVE-2025-4330",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.21-2.el9_6.1"
+      },
+      {
+        "id": "CVE-2025-4330",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.21-2.el9_6.1"
+      },
+      {
+        "id": "CVE-2025-4373",
+        "severity": "MEDIUM",
+        "pkg": "glib2",
+        "installed": "2.68.4-14.el9_4.1",
+        "fixed": "2.68.4-16.el9_6.2"
+      },
+      {
+        "id": "CVE-2025-4435",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.21-2.el9_6.1"
+      },
+      {
+        "id": "CVE-2025-4435",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.21-2.el9_6.1"
+      },
+      {
+        "id": "CVE-2025-4516",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-4516",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-4517",
+        "severity": "HIGH",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.21-2.el9_6.1"
+      },
+      {
+        "id": "CVE-2025-4517",
+        "severity": "HIGH",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.21-2.el9_6.1"
+      },
+      {
+        "id": "CVE-2025-45582",
+        "severity": "MEDIUM",
+        "pkg": "tar",
+        "installed": "2:1.34-7.el9",
+        "fixed": "2:1.34-9.el9_7"
+      },
+      {
+        "id": "CVE-2025-4598",
+        "severity": "MEDIUM",
+        "pkg": "systemd-libs",
+        "installed": "252-46.el9_5.2",
+        "fixed": "252-55.el9_7.7"
+      },
+      {
+        "id": "CVE-2025-47273",
+        "severity": "MEDIUM",
+        "pkg": "python3-setuptools-wheel",
+        "installed": "53.0.0-13.el9",
+        "fixed": "53.0.0-13.el9_6.1"
+      },
+      {
+        "id": "CVE-2025-4802",
+        "severity": "MEDIUM",
+        "pkg": "glibc",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-168.el9_6.19"
+      },
+      {
+        "id": "CVE-2025-4802",
+        "severity": "MEDIUM",
+        "pkg": "glibc-common",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-168.el9_6.19"
+      },
+      {
+        "id": "CVE-2025-4802",
+        "severity": "MEDIUM",
+        "pkg": "glibc-minimal-langpack",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-168.el9_6.19"
+      },
+      {
+        "id": "CVE-2025-49794",
+        "severity": "HIGH",
+        "pkg": "libxml2",
+        "installed": "2.9.13-6.el9_5.2",
+        "fixed": "2.9.13-10.el9_6"
+      },
+      {
+        "id": "CVE-2025-49796",
+        "severity": "HIGH",
+        "pkg": "libxml2",
+        "installed": "2.9.13-6.el9_5.2",
+        "fixed": "2.9.13-10.el9_6"
+      },
+      {
+        "id": "CVE-2025-50059",
+        "severity": "HIGH",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.8.0.9-1.el9"
+      },
+      {
+        "id": "CVE-2025-50106",
+        "severity": "LOW",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.8.0.9-1.el9"
+      },
+      {
+        "id": "CVE-2025-50181",
+        "severity": "MEDIUM",
+        "pkg": "python3-pip-wheel",
+        "installed": "21.3.1-1.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-50182",
+        "severity": "MEDIUM",
+        "pkg": "python3-pip-wheel",
+        "installed": "21.3.1-1.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-5278",
+        "severity": "MEDIUM",
+        "pkg": "coreutils-single",
+        "installed": "8.32-36.el9",
+        "fixed": "8.32-41.el9_8"
+      },
+      {
+        "id": "CVE-2025-53057",
+        "severity": "LOW",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.9.0.10-1.el9"
+      },
+      {
+        "id": "CVE-2025-53066",
+        "severity": "LOW",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.9.0.10-1.el9"
+      },
+      {
+        "id": "CVE-2025-5702",
+        "severity": "MEDIUM",
+        "pkg": "glibc",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-168.el9_6.20"
+      },
+      {
+        "id": "CVE-2025-5702",
+        "severity": "MEDIUM",
+        "pkg": "glibc-common",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-168.el9_6.20"
+      },
+      {
+        "id": "CVE-2025-5702",
+        "severity": "MEDIUM",
+        "pkg": "glibc-minimal-langpack",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-168.el9_6.20"
+      },
+      {
+        "id": "CVE-2025-58060",
+        "severity": "HIGH",
+        "pkg": "cups-libs",
+        "installed": "1:2.3.3op2-31.el9_5",
+        "fixed": "1:2.3.3op2-33.el9_6.1"
+      },
+      {
+        "id": "CVE-2025-58183",
+        "severity": "MEDIUM",
+        "pkg": "cups-libs",
+        "installed": "1:2.3.3op2-31.el9_5",
+        "fixed": "1:2.3.3op2-34.el9_7.2"
+      },
+      {
+        "id": "CVE-2025-58364",
+        "severity": "MEDIUM",
+        "pkg": "cups-libs",
+        "installed": "1:2.3.3op2-31.el9_5",
+        "fixed": "1:2.3.3op2-33.el9_6.1"
+      },
+      {
+        "id": "CVE-2025-58436",
+        "severity": "MEDIUM",
+        "pkg": "cups-libs",
+        "installed": "1:2.3.3op2-31.el9_5",
+        "fixed": "1:2.3.3op2-34.el9_7.2"
+      },
+      {
+        "id": "CVE-2025-5914",
+        "severity": "HIGH",
+        "pkg": "libarchive",
+        "installed": "3.5.3-4.el9",
+        "fixed": "3.5.3-6.el9_6"
+      },
+      {
+        "id": "CVE-2025-5915",
+        "severity": "LOW",
+        "pkg": "libarchive",
+        "installed": "3.5.3-4.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-5916",
+        "severity": "LOW",
+        "pkg": "libarchive",
+        "installed": "3.5.3-4.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-5917",
+        "severity": "LOW",
+        "pkg": "libarchive",
+        "installed": "3.5.3-4.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-5918",
+        "severity": "LOW",
+        "pkg": "libarchive",
+        "installed": "3.5.3-4.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-59375",
+        "severity": "HIGH",
+        "pkg": "expat",
+        "installed": "2.5.0-3.el9_5.1",
+        "fixed": "2.5.0-5.el9_7.1"
+      },
+      {
+        "id": "CVE-2025-59529",
+        "severity": "MEDIUM",
+        "pkg": "avahi-libs",
+        "installed": "0.8-21.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-6021",
+        "severity": "MEDIUM",
+        "pkg": "libxml2",
+        "installed": "2.9.13-6.el9_5.2",
+        "fixed": "2.9.13-10.el9_6"
+      },
+      {
+        "id": "CVE-2025-6069",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-2.el9_7"
+      },
+      {
+        "id": "CVE-2025-6069",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-2.el9_7"
+      },
+      {
+        "id": "CVE-2025-60753",
+        "severity": "MEDIUM",
+        "pkg": "libarchive",
+        "installed": "3.5.3-4.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-6075",
+        "severity": "LOW",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-2.el9_7"
+      },
+      {
+        "id": "CVE-2025-6075",
+        "severity": "LOW",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-2.el9_7"
+      },
+      {
+        "id": "CVE-2025-6170",
+        "severity": "LOW",
+        "pkg": "libxml2",
+        "installed": "2.9.13-6.el9_5.2",
+        "fixed": "2.9.13-14.el9_8.2"
+      },
+      {
+        "id": "CVE-2025-61748",
+        "severity": "LOW",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.9.0.10-1.el9"
+      },
+      {
+        "id": "CVE-2025-61915",
+        "severity": "MEDIUM",
+        "pkg": "cups-libs",
+        "installed": "1:2.3.3op2-31.el9_5",
+        "fixed": "1:2.3.3op2-34.el9_7.2"
+      },
+      {
+        "id": "CVE-2025-6395",
+        "severity": "MEDIUM",
+        "pkg": "gnutls",
+        "installed": "3.8.3-4.el9_4",
+        "fixed": "3.8.3-6.el9_6.2"
+      },
+      {
+        "id": "CVE-2025-64118",
+        "severity": "MEDIUM",
+        "pkg": "tar",
+        "installed": "2:1.34-7.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-64505",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-64506",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-64720",
+        "severity": "HIGH",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.10.0.7-1.el9"
+      },
+      {
+        "id": "CVE-2025-65018",
+        "severity": "HIGH",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.10.0.7-1.el9"
+      },
+      {
+        "id": "CVE-2025-66199",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.1-7.el9_7"
+      },
+      {
+        "id": "CVE-2025-66382",
+        "severity": "LOW",
+        "pkg": "expat",
+        "installed": "2.5.0-3.el9_5.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-68160",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.1-7.el9_7"
+      },
+      {
+        "id": "CVE-2025-68276",
+        "severity": "MEDIUM",
+        "pkg": "avahi-libs",
+        "installed": "0.8-21.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-68468",
+        "severity": "MEDIUM",
+        "pkg": "avahi-libs",
+        "installed": "0.8-21.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-68471",
+        "severity": "MEDIUM",
+        "pkg": "avahi-libs",
+        "installed": "0.8-21.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-68972",
+        "severity": "MEDIUM",
+        "pkg": "gnupg2",
+        "installed": "2.3.3-4.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-68973",
+        "severity": "HIGH",
+        "pkg": "gnupg2",
+        "installed": "2.3.3-4.el9",
+        "fixed": "2.3.3-5.el9_7"
+      },
+      {
+        "id": "CVE-2025-69418",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.1-7.el9_7"
+      },
+      {
+        "id": "CVE-2025-69419",
+        "severity": "MEDIUM",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.1-7.el9_7"
+      },
+      {
+        "id": "CVE-2025-69420",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.1-7.el9_7"
+      },
+      {
+        "id": "CVE-2025-69421",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.1-7.el9_7"
+      },
+      {
+        "id": "CVE-2025-6965",
+        "severity": "HIGH",
+        "pkg": "sqlite-libs",
+        "installed": "3.34.1-7.el9_3",
+        "fixed": "3.34.1-9.el9_7"
+      },
+      {
+        "id": "CVE-2025-7039",
+        "severity": "LOW",
+        "pkg": "glib2",
+        "installed": "2.68.4-14.el9_4.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-70873",
+        "severity": "LOW",
+        "pkg": "sqlite-libs",
+        "installed": "3.34.1-7.el9_3",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-7425",
+        "severity": "HIGH",
+        "pkg": "libxml2",
+        "installed": "2.9.13-6.el9_5.2",
+        "fixed": "2.9.13-11.el9_6"
+      },
+      {
+        "id": "CVE-2025-8058",
+        "severity": "MEDIUM",
+        "pkg": "glibc",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-168.el9_6.23"
+      },
+      {
+        "id": "CVE-2025-8058",
+        "severity": "MEDIUM",
+        "pkg": "glibc-common",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-168.el9_6.23"
+      },
+      {
+        "id": "CVE-2025-8058",
+        "severity": "MEDIUM",
+        "pkg": "glibc-minimal-langpack",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-168.el9_6.23"
+      },
+      {
+        "id": "CVE-2025-8194",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.21-2.el9_6.2"
+      },
+      {
+        "id": "CVE-2025-8194",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.21-2.el9_6.2"
+      },
+      {
+        "id": "CVE-2025-8291",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-2.el9_7"
+      },
+      {
+        "id": "CVE-2025-8291",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-2.el9_7"
+      },
+      {
+        "id": "CVE-2025-9086",
+        "severity": "MEDIUM",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": "7.76.1-35.el9_7.3"
+      },
+      {
+        "id": "CVE-2025-9086",
+        "severity": "MEDIUM",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": "7.76.1-35.el9_7.3"
+      },
+      {
+        "id": "CVE-2025-9230",
+        "severity": "MEDIUM",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.1-4.el9_7"
+      },
+      {
+        "id": "CVE-2025-9232",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2025-9714",
+        "severity": "MEDIUM",
+        "pkg": "libxml2",
+        "installed": "2.9.13-6.el9_5.2",
+        "fixed": "2.9.13-14.el9_7"
+      },
+      {
+        "id": "CVE-2025-9820",
+        "severity": "LOW",
+        "pkg": "gnutls",
+        "installed": "3.8.3-4.el9_4",
+        "fixed": "3.8.3-10.el9_7"
+      },
+      {
+        "id": "CVE-2026-0672",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-0672",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-0861",
+        "severity": "LOW",
+        "pkg": "glibc",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-231.el9_7.10"
+      },
+      {
+        "id": "CVE-2026-0864",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-0864",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-0865",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-5.el9_8"
+      },
+      {
+        "id": "CVE-2026-0865",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-5.el9_8"
+      },
+      {
+        "id": "CVE-2026-0915",
+        "severity": "MEDIUM",
+        "pkg": "glibc",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-231.el9_7.10"
+      },
+      {
+        "id": "CVE-2026-0988",
+        "severity": "LOW",
+        "pkg": "glib2",
+        "installed": "2.68.4-14.el9_4.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-0989",
+        "severity": "LOW",
+        "pkg": "libxml2",
+        "installed": "2.9.13-6.el9_5.2",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-0990",
+        "severity": "MEDIUM",
+        "pkg": "libxml2",
+        "installed": "2.9.13-6.el9_5.2",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-0992",
+        "severity": "LOW",
+        "pkg": "libxml2",
+        "installed": "2.9.13-6.el9_5.2",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-100290",
+        "severity": "LOW",
+        "pkg": "glibc",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-100290",
+        "severity": "LOW",
+        "pkg": "glibc-common",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-100290",
+        "severity": "LOW",
+        "pkg": "glibc-minimal-langpack",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-101516",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-102010",
+        "severity": "MEDIUM",
+        "pkg": "libgcc",
+        "installed": "11.5.0-5.el9_5",
+        "fixed": "11.5.0-16.el9_9"
+      },
+      {
+        "id": "CVE-2026-102010",
+        "severity": "MEDIUM",
+        "pkg": "libstdc++",
+        "installed": "11.5.0-5.el9_5",
+        "fixed": "11.5.0-16.el9_9"
+      },
+      {
+        "id": "CVE-2026-102633",
+        "severity": "MEDIUM",
+        "pkg": "expat",
+        "installed": "2.5.0-3.el9_5.1",
+        "fixed": "2.5.0-9.el9_9.4"
+      },
+      {
+        "id": "CVE-2026-103111",
+        "severity": "HIGH",
+        "pkg": "pcre2",
+        "installed": "10.40-6.el9",
+        "fixed": "10.40-7.el9_8"
+      },
+      {
+        "id": "CVE-2026-103111",
+        "severity": "HIGH",
+        "pkg": "pcre2-syntax",
+        "installed": "10.40-6.el9",
+        "fixed": "10.40-7.el9_8"
+      },
+      {
+        "id": "CVE-2026-103242",
+        "severity": "MEDIUM",
+        "pkg": "rpm",
+        "installed": "4.16.1.3-34.el9",
+        "fixed": "4.16.1.3-45.el9_9"
+      },
+      {
+        "id": "CVE-2026-103242",
+        "severity": "MEDIUM",
+        "pkg": "rpm-libs",
+        "installed": "4.16.1.3-34.el9",
+        "fixed": "4.16.1.3-45.el9_9"
+      },
+      {
+        "id": "CVE-2026-103995",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-16.el9_9"
+      },
+      {
+        "id": "CVE-2026-103995",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-16.el9_9"
+      },
+      {
+        "id": "CVE-2026-105326",
+        "severity": "LOW",
+        "pkg": "cups-libs",
+        "installed": "1:2.3.3op2-31.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-105712",
+        "severity": "LOW",
+        "pkg": "gnupg2",
+        "installed": "2.3.3-4.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-107161",
+        "severity": "MEDIUM",
+        "pkg": "cyrus-sasl-lib",
+        "installed": "2.1.27-21.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-107364",
+        "severity": "HIGH",
+        "pkg": "krb5-libs",
+        "installed": "1.21.1-4.el9_5",
+        "fixed": "1.21.1-10.el9_9.2"
+      },
+      {
+        "id": "CVE-2026-107493",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.10-1.el9_9"
+      },
+      {
+        "id": "CVE-2026-107494",
+        "severity": "HIGH",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.10-1.el9_9"
+      },
+      {
+        "id": "CVE-2026-107496",
+        "severity": "MEDIUM",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.10-1.el9_9"
+      },
+      {
+        "id": "CVE-2026-107655",
+        "severity": "MEDIUM",
+        "pkg": "cups-libs",
+        "installed": "1:2.3.3op2-31.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-107708",
+        "severity": "MEDIUM",
+        "pkg": "krb5-libs",
+        "installed": "1.21.1-4.el9_5",
+        "fixed": "1.21.1-10.el9_9.2"
+      },
+      {
+        "id": "CVE-2026-107778",
+        "severity": "MEDIUM",
+        "pkg": "krb5-libs",
+        "installed": "1.21.1-4.el9_5",
+        "fixed": "1.21.1-10.el9_9.2"
+      },
+      {
+        "id": "CVE-2026-107884",
+        "severity": "MEDIUM",
+        "pkg": "krb5-libs",
+        "installed": "1.21.1-4.el9_5",
+        "fixed": "1.21.1-10.el9_9.2"
+      },
+      {
+        "id": "CVE-2026-107885",
+        "severity": "LOW",
+        "pkg": "cups-libs",
+        "installed": "1:2.3.3op2-31.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-107886",
+        "severity": "LOW",
+        "pkg": "cups-libs",
+        "installed": "1:2.3.3op2-31.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-107888",
+        "severity": "MEDIUM",
+        "pkg": "cups-libs",
+        "installed": "1:2.3.3op2-31.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-107890",
+        "severity": "LOW",
+        "pkg": "cups-libs",
+        "installed": "1:2.3.3op2-31.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-111423",
+        "severity": "MEDIUM",
+        "pkg": "krb5-libs",
+        "installed": "1.21.1-4.el9_5",
+        "fixed": "1.21.1-10.el9_9.2"
+      },
+      {
+        "id": "CVE-2026-111480",
+        "severity": "MEDIUM",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-111480",
+        "severity": "MEDIUM",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-111481",
+        "severity": "LOW",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-111481",
+        "severity": "LOW",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-111482",
+        "severity": "LOW",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-111482",
+        "severity": "LOW",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-111483",
+        "severity": "MEDIUM",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-111483",
+        "severity": "MEDIUM",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-111484",
+        "severity": "MEDIUM",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-111484",
+        "severity": "MEDIUM",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-111878",
+        "severity": "MEDIUM",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-111878",
+        "severity": "MEDIUM",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-111950",
+        "severity": "LOW",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-111950",
+        "severity": "LOW",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-111951",
+        "severity": "LOW",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-111951",
+        "severity": "LOW",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-111952",
+        "severity": "MEDIUM",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-111952",
+        "severity": "MEDIUM",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-111953",
+        "severity": "LOW",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-111953",
+        "severity": "LOW",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-111954",
+        "severity": "MEDIUM",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-111954",
+        "severity": "MEDIUM",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-112314",
+        "severity": "MEDIUM",
+        "pkg": "krb5-libs",
+        "installed": "1.21.1-4.el9_5",
+        "fixed": "1.21.1-10.el9_9.2"
+      },
+      {
+        "id": "CVE-2026-112315",
+        "severity": "HIGH",
+        "pkg": "krb5-libs",
+        "installed": "1.21.1-4.el9_5",
+        "fixed": "1.21.1-10.el9_9.2"
+      },
+      {
+        "id": "CVE-2026-112316",
+        "severity": "HIGH",
+        "pkg": "krb5-libs",
+        "installed": "1.21.1-4.el9_5",
+        "fixed": "1.21.1-10.el9_9.2"
+      },
+      {
+        "id": "CVE-2026-112317",
+        "severity": "HIGH",
+        "pkg": "krb5-libs",
+        "installed": "1.21.1-4.el9_5",
+        "fixed": "1.21.1-10.el9_9.2"
+      },
+      {
+        "id": "CVE-2026-112318",
+        "severity": "HIGH",
+        "pkg": "krb5-libs",
+        "installed": "1.21.1-4.el9_5",
+        "fixed": "1.21.1-10.el9_9.2"
+      },
+      {
+        "id": "CVE-2026-112319",
+        "severity": "HIGH",
+        "pkg": "krb5-libs",
+        "installed": "1.21.1-4.el9_5",
+        "fixed": "1.21.1-10.el9_9.2"
+      },
+      {
+        "id": "CVE-2026-112320",
+        "severity": "HIGH",
+        "pkg": "krb5-libs",
+        "installed": "1.21.1-4.el9_5",
+        "fixed": "1.21.1-10.el9_9.2"
+      },
+      {
+        "id": "CVE-2026-112321",
+        "severity": "HIGH",
+        "pkg": "krb5-libs",
+        "installed": "1.21.1-4.el9_5",
+        "fixed": "1.21.1-10.el9_9.2"
+      },
+      {
+        "id": "CVE-2026-112322",
+        "severity": "HIGH",
+        "pkg": "krb5-libs",
+        "installed": "1.21.1-4.el9_5",
+        "fixed": "1.21.1-10.el9_9.2"
+      },
+      {
+        "id": "CVE-2026-112323",
+        "severity": "HIGH",
+        "pkg": "krb5-libs",
+        "installed": "1.21.1-4.el9_5",
+        "fixed": "1.21.1-10.el9_9.2"
+      },
+      {
+        "id": "CVE-2026-113351",
+        "severity": "MEDIUM",
+        "pkg": "expat",
+        "installed": "2.5.0-3.el9_5.1",
+        "fixed": "2.5.0-9.el9_9.8"
+      },
+      {
+        "id": "CVE-2026-114406",
+        "severity": "CRITICAL",
+        "pkg": "ca-certificates",
+        "installed": "2024.2.69_v8.0.303-91.4.el9_4",
+        "fixed": "2026.2.92_v9.0.319-90.3.el9_8"
+      },
+      {
+        "id": "CVE-2026-114583",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-14.el9_9"
+      },
+      {
+        "id": "CVE-2026-114583",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-14.el9_9"
+      },
+      {
+        "id": "CVE-2026-114690",
+        "severity": "MEDIUM",
+        "pkg": "libgcc",
+        "installed": "11.5.0-5.el9_5",
+        "fixed": "11.5.0-17.el9_9"
+      },
+      {
+        "id": "CVE-2026-114690",
+        "severity": "MEDIUM",
+        "pkg": "libstdc++",
+        "installed": "11.5.0-5.el9_5",
+        "fixed": "11.5.0-17.el9_9"
+      },
+      {
+        "id": "CVE-2026-114691",
+        "severity": "MEDIUM",
+        "pkg": "libgcc",
+        "installed": "11.5.0-5.el9_5",
+        "fixed": "11.5.0-17.el9_9"
+      },
+      {
+        "id": "CVE-2026-114691",
+        "severity": "MEDIUM",
+        "pkg": "libstdc++",
+        "installed": "11.5.0-5.el9_5",
+        "fixed": "11.5.0-17.el9_9"
+      },
+      {
+        "id": "CVE-2026-114938",
+        "severity": "CRITICAL",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.1.2-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-114939",
+        "severity": "HIGH",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.1.2-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-114940",
+        "severity": "HIGH",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.1.2-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-114941",
+        "severity": "HIGH",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.1.2-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-114942",
+        "severity": "HIGH",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.1.2-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-114943",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.1.2-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-114944",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.1.2-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-114945",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.1.2-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-114946",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.1.2-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-115456",
+        "severity": "LOW",
+        "pkg": "libgcc",
+        "installed": "11.5.0-5.el9_5",
+        "fixed": "11.5.0-17.el9_9"
+      },
+      {
+        "id": "CVE-2026-115456",
+        "severity": "LOW",
+        "pkg": "libstdc++",
+        "installed": "11.5.0-5.el9_5",
+        "fixed": "11.5.0-17.el9_9"
+      },
+      {
+        "id": "CVE-2026-115506",
+        "severity": "HIGH",
+        "pkg": "expat",
+        "installed": "2.5.0-3.el9_5.1",
+        "fixed": "2.5.0-9.el9_9.8"
+      },
+      {
+        "id": "CVE-2026-115528",
+        "severity": "MEDIUM",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-115528",
+        "severity": "MEDIUM",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-115529",
+        "severity": "LOW",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-115529",
+        "severity": "LOW",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-115557",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-16.el9_9"
+      },
+      {
+        "id": "CVE-2026-115557",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-16.el9_9"
+      },
+      {
+        "id": "CVE-2026-115559",
+        "severity": "LOW",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-115559",
+        "severity": "LOW",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-115819",
+        "severity": "MEDIUM",
+        "pkg": "glibc",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-115819",
+        "severity": "MEDIUM",
+        "pkg": "glibc-common",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-115819",
+        "severity": "MEDIUM",
+        "pkg": "glibc-minimal-langpack",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-116566",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-17.el9_9"
+      },
+      {
+        "id": "CVE-2026-116566",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-17.el9_9"
+      },
+      {
+        "id": "CVE-2026-117610",
+        "severity": "MEDIUM",
+        "pkg": "expat",
+        "installed": "2.5.0-3.el9_5.1",
+        "fixed": "2.5.0-9.el9_9.8"
+      },
+      {
+        "id": "CVE-2026-11822",
+        "severity": "HIGH",
+        "pkg": "sqlite-libs",
+        "installed": "3.34.1-7.el9_3",
+        "fixed": "3.34.1-11.el9_8"
+      },
+      {
+        "id": "CVE-2026-11824",
+        "severity": "HIGH",
+        "pkg": "sqlite-libs",
+        "installed": "3.34.1-7.el9_3",
+        "fixed": "3.34.1-11.el9_8"
+      },
+      {
+        "id": "CVE-2026-118259",
+        "severity": "MEDIUM",
+        "pkg": "io.opentelemetry:opentelemetry-api",
+        "installed": "1.62.0",
+        "fixed": "1.67.0"
+      },
+      {
+        "id": "CVE-2026-118370",
+        "severity": "MEDIUM",
+        "pkg": "expat",
+        "installed": "2.5.0-3.el9_5.1",
+        "fixed": "2.5.0-9.el9_9.8"
+      },
+      {
+        "id": "CVE-2026-118380",
+        "severity": "HIGH",
+        "pkg": "krb5-libs",
+        "installed": "1.21.1-4.el9_5",
+        "fixed": "1.21.1-10.el9_9.2"
+      },
+      {
+        "id": "CVE-2026-11850",
+        "severity": "MEDIUM",
+        "pkg": "krb5-libs",
+        "installed": "1.21.1-4.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-11856",
+        "severity": "MEDIUM",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": "7.76.1-44.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-11856",
+        "severity": "MEDIUM",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": "7.76.1-44.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-119079",
+        "severity": "HIGH",
+        "pkg": "krb5-libs",
+        "installed": "1.21.1-4.el9_5",
+        "fixed": "1.21.1-10.el9_9.2"
+      },
+      {
+        "id": "CVE-2026-119170",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-119170",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-119371",
+        "severity": "MEDIUM",
+        "pkg": "sqlite-libs",
+        "installed": "3.34.1-7.el9_3",
+        "fixed": "3.34.1-12.el9_9"
+      },
+      {
+        "id": "CVE-2026-119372",
+        "severity": "MEDIUM",
+        "pkg": "sqlite-libs",
+        "installed": "3.34.1-7.el9_3",
+        "fixed": "3.34.1-12.el9_9"
+      },
+      {
+        "id": "CVE-2026-119373",
+        "severity": "HIGH",
+        "pkg": "sqlite-libs",
+        "installed": "3.34.1-7.el9_3",
+        "fixed": "3.34.1-12.el9_9"
+      },
+      {
+        "id": "CVE-2026-119375",
+        "severity": "MEDIUM",
+        "pkg": "sqlite-libs",
+        "installed": "3.34.1-7.el9_3",
+        "fixed": "3.34.1-12.el9_9"
+      },
+      {
+        "id": "CVE-2026-119376",
+        "severity": "MEDIUM",
+        "pkg": "sqlite-libs",
+        "installed": "3.34.1-7.el9_3",
+        "fixed": "3.34.1-12.el9_9"
+      },
+      {
+        "id": "CVE-2026-119377",
+        "severity": "LOW",
+        "pkg": "sqlite-libs",
+        "installed": "3.34.1-7.el9_3",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-119378",
+        "severity": "MEDIUM",
+        "pkg": "sqlite-libs",
+        "installed": "3.34.1-7.el9_3",
+        "fixed": "3.34.1-12.el9_9"
+      },
+      {
+        "id": "CVE-2026-119379",
+        "severity": "HIGH",
+        "pkg": "sqlite-libs",
+        "installed": "3.34.1-7.el9_3",
+        "fixed": "3.34.1-12.el9_9"
+      },
+      {
+        "id": "CVE-2026-11940",
+        "severity": "HIGH",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-7.el9_8.3"
+      },
+      {
+        "id": "CVE-2026-11940",
+        "severity": "HIGH",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-7.el9_8.3"
+      },
+      {
+        "id": "CVE-2026-119586",
+        "severity": "HIGH",
+        "pkg": "sqlite-libs",
+        "installed": "3.34.1-7.el9_3",
+        "fixed": "3.34.1-12.el9_9"
+      },
+      {
+        "id": "CVE-2026-119591",
+        "severity": "MEDIUM",
+        "pkg": "sqlite-libs",
+        "installed": "3.34.1-7.el9_3",
+        "fixed": "3.34.1-12.el9_9"
+      },
+      {
+        "id": "CVE-2026-11972",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-11972",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-11979",
+        "severity": "MEDIUM",
+        "pkg": "libxml2",
+        "installed": "2.9.13-6.el9_5.2",
+        "fixed": "2.9.13-18.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-120194",
+        "severity": "HIGH",
+        "pkg": "json-glib",
+        "installed": "1.6.6-1.el9",
+        "fixed": "1.6.6-1.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-120666",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-120749",
+        "severity": "MEDIUM",
+        "pkg": "dbus-libs",
+        "installed": "1:1.12.20-8.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-121482",
+        "severity": "MEDIUM",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.10-1.el9_9"
+      },
+      {
+        "id": "CVE-2026-121757",
+        "severity": "MEDIUM",
+        "pkg": "glibc",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-121757",
+        "severity": "MEDIUM",
+        "pkg": "glibc-common",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-121757",
+        "severity": "MEDIUM",
+        "pkg": "glibc-minimal-langpack",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-121758",
+        "severity": "MEDIUM",
+        "pkg": "glibc",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-121758",
+        "severity": "MEDIUM",
+        "pkg": "glibc-common",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-121758",
+        "severity": "MEDIUM",
+        "pkg": "glibc-minimal-langpack",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-12345",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-14.el9_9"
+      },
+      {
+        "id": "CVE-2026-12345",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-14.el9_9"
+      },
+      {
+        "id": "CVE-2026-124024",
+        "severity": "MEDIUM",
+        "pkg": "glibc",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-124024",
+        "severity": "MEDIUM",
+        "pkg": "glibc-common",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-124024",
+        "severity": "MEDIUM",
+        "pkg": "glibc-minimal-langpack",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-124249",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-124249",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-124333",
+        "severity": "LOW",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-124333",
+        "severity": "LOW",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-124334",
+        "severity": "LOW",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-124334",
+        "severity": "LOW",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-124335",
+        "severity": "LOW",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-124335",
+        "severity": "LOW",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-124709",
+        "severity": "HIGH",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.10-1.el9_9"
+      },
+      {
+        "id": "CVE-2026-124851",
+        "severity": "HIGH",
+        "pkg": "libzstd",
+        "installed": "1.5.1-2.el9",
+        "fixed": "1.5.5-1.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-125700",
+        "severity": "MEDIUM",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-125700",
+        "severity": "MEDIUM",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-125701",
+        "severity": "LOW",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-125701",
+        "severity": "LOW",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-125709",
+        "severity": "MEDIUM",
+        "pkg": "libgcc",
+        "installed": "11.5.0-5.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-125709",
+        "severity": "MEDIUM",
+        "pkg": "libstdc++",
+        "installed": "11.5.0-5.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-126765",
+        "severity": "LOW",
+        "pkg": "glibc",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-126765",
+        "severity": "LOW",
+        "pkg": "glibc-common",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-126765",
+        "severity": "LOW",
+        "pkg": "glibc-minimal-langpack",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-128241",
+        "severity": "MEDIUM",
+        "pkg": "expat",
+        "installed": "2.5.0-3.el9_5.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-128885",
+        "severity": "MEDIUM",
+        "pkg": "dbus-libs",
+        "installed": "1:1.12.20-8.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-128886",
+        "severity": "MEDIUM",
+        "pkg": "dbus-libs",
+        "installed": "1:1.12.20-8.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-128987",
+        "severity": "MEDIUM",
+        "pkg": "dbus-libs",
+        "installed": "1:1.12.20-8.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-1299",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-3.el9_7.1"
+      },
+      {
+        "id": "CVE-2026-1299",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-3.el9_7.1"
+      },
+      {
+        "id": "CVE-2026-132138",
+        "severity": "MEDIUM",
+        "pkg": "cyrus-sasl-lib",
+        "installed": "2.1.27-21.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-13346",
+        "severity": "MEDIUM",
+        "pkg": "python3-pip-wheel",
+        "installed": "21.3.1-1.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-13595",
+        "severity": "MEDIUM",
+        "pkg": "libblkid",
+        "installed": "2.37.4-20.el9",
+        "fixed": "2.37.4-28.el9_9"
+      },
+      {
+        "id": "CVE-2026-13595",
+        "severity": "MEDIUM",
+        "pkg": "libmount",
+        "installed": "2.37.4-20.el9",
+        "fixed": "2.37.4-28.el9_9"
+      },
+      {
+        "id": "CVE-2026-13595",
+        "severity": "MEDIUM",
+        "pkg": "libsmartcols",
+        "installed": "2.37.4-20.el9",
+        "fixed": "2.37.4-28.el9_9"
+      },
+      {
+        "id": "CVE-2026-13595",
+        "severity": "MEDIUM",
+        "pkg": "libuuid",
+        "installed": "2.37.4-20.el9",
+        "fixed": "2.37.4-28.el9_9"
+      },
+      {
+        "id": "CVE-2026-136270",
+        "severity": "HIGH",
+        "pkg": "glibc",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-290.el9_9.2"
+      },
+      {
+        "id": "CVE-2026-136270",
+        "severity": "HIGH",
+        "pkg": "glibc-common",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-290.el9_9.2"
+      },
+      {
+        "id": "CVE-2026-136270",
+        "severity": "HIGH",
+        "pkg": "glibc-minimal-langpack",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-290.el9_9.2"
+      },
+      {
+        "id": "CVE-2026-13757",
+        "severity": "MEDIUM",
+        "pkg": "p11-kit",
+        "installed": "0.25.3-3.el9_5",
+        "fixed": "0.26.4-1.el9_8"
+      },
+      {
+        "id": "CVE-2026-13757",
+        "severity": "MEDIUM",
+        "pkg": "p11-kit-trust",
+        "installed": "0.25.3-3.el9_5",
+        "fixed": "0.26.4-1.el9_8"
+      },
+      {
+        "id": "CVE-2026-137992",
+        "severity": "HIGH",
+        "pkg": "expat",
+        "installed": "2.5.0-3.el9_5.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-139844",
+        "severity": "MEDIUM",
+        "pkg": "glib2",
+        "installed": "2.68.4-14.el9_4.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-140063",
+        "severity": "MEDIUM",
+        "pkg": "glib2",
+        "installed": "2.68.4-14.el9_4.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-140124",
+        "severity": "MEDIUM",
+        "pkg": "glib2",
+        "installed": "2.68.4-14.el9_4.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-141180",
+        "severity": "MEDIUM",
+        "pkg": "libmodulemd",
+        "installed": "2.13.0-2.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-14164",
+        "severity": "MEDIUM",
+        "pkg": "libarchive",
+        "installed": "3.5.3-4.el9",
+        "fixed": "3.5.3-11.el9_8"
+      },
+      {
+        "id": "CVE-2026-143951",
+        "severity": "HIGH",
+        "pkg": "dbus-libs",
+        "installed": "1:1.12.20-8.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-14456",
+        "severity": "HIGH",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.8-1.el9_8"
+      },
+      {
+        "id": "CVE-2026-14457",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.8-1.el9_8"
+      },
+      {
+        "id": "CVE-2026-1484",
+        "severity": "MEDIUM",
+        "pkg": "glib2",
+        "installed": "2.68.4-14.el9_4.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-1485",
+        "severity": "LOW",
+        "pkg": "glib2",
+        "installed": "2.68.4-14.el9_4.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-148716",
+        "severity": "MEDIUM",
+        "pkg": "glibc",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-148716",
+        "severity": "MEDIUM",
+        "pkg": "glibc-common",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-148716",
+        "severity": "MEDIUM",
+        "pkg": "glibc-minimal-langpack",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-1489",
+        "severity": "MEDIUM",
+        "pkg": "glib2",
+        "installed": "2.68.4-14.el9_4.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-149375",
+        "severity": "LOW",
+        "pkg": "librepo",
+        "installed": "1.14.5-2.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-15028",
+        "severity": "MEDIUM",
+        "pkg": "libarchive",
+        "installed": "3.5.3-4.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-1502",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-1502",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-15059",
+        "severity": "MEDIUM",
+        "pkg": "systemd-libs",
+        "installed": "252-46.el9_5.2",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-15308",
+        "severity": "HIGH",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-7.el9_8.2"
+      },
+      {
+        "id": "CVE-2026-15308",
+        "severity": "HIGH",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-7.el9_8.2"
+      },
+      {
+        "id": "CVE-2026-15310",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-15310",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-15588",
+        "severity": "MEDIUM",
+        "pkg": "glib2",
+        "installed": "2.68.4-14.el9_4.1",
+        "fixed": "2.68.4-19.el9_8.9"
+      },
+      {
+        "id": "CVE-2026-15806",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-15806",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-16052",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-16052",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-16118",
+        "severity": "MEDIUM",
+        "pkg": "glib2",
+        "installed": "2.68.4-14.el9_4.1",
+        "fixed": "2.68.4-29.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-17084",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-17084",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-1757",
+        "severity": "MEDIUM",
+        "pkg": "libxml2",
+        "installed": "2.9.13-6.el9_5.2",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-17591",
+        "severity": "LOW",
+        "pkg": "libarchive",
+        "installed": "3.5.3-4.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-18374",
+        "severity": "MEDIUM",
+        "pkg": "glibc",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-283.el9_8"
+      },
+      {
+        "id": "CVE-2026-18374",
+        "severity": "MEDIUM",
+        "pkg": "glibc-common",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-283.el9_8"
+      },
+      {
+        "id": "CVE-2026-18374",
+        "severity": "MEDIUM",
+        "pkg": "glibc-minimal-langpack",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-283.el9_8"
+      },
+      {
+        "id": "CVE-2026-18477",
+        "severity": "MEDIUM",
+        "pkg": "tar",
+        "installed": "2:1.34-7.el9",
+        "fixed": "2:1.34-13.el9_8"
+      },
+      {
+        "id": "CVE-2026-18503",
+        "severity": "LOW",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-18503",
+        "severity": "LOW",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-18508",
+        "severity": "MEDIUM",
+        "pkg": "tar",
+        "installed": "2:1.34-7.el9",
+        "fixed": "2:1.34-13.el9_8"
+      },
+      {
+        "id": "CVE-2026-18739",
+        "severity": "LOW",
+        "pkg": "popt",
+        "installed": "1.18-8.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-18743",
+        "severity": "LOW",
+        "pkg": "popt",
+        "installed": "1.18-8.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-18798",
+        "severity": "MEDIUM",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.8-1.el9_8"
+      },
+      {
+        "id": "CVE-2026-18839",
+        "severity": "LOW",
+        "pkg": "popt",
+        "installed": "1.18-8.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-18924",
+        "severity": "LOW",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-18924",
+        "severity": "LOW",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-19445",
+        "severity": "HIGH",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-14.el9_9"
+      },
+      {
+        "id": "CVE-2026-19445",
+        "severity": "HIGH",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-14.el9_9"
+      },
+      {
+        "id": "CVE-2026-19542",
+        "severity": "MEDIUM",
+        "pkg": "glibc",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-283.el9_8"
+      },
+      {
+        "id": "CVE-2026-19542",
+        "severity": "MEDIUM",
+        "pkg": "glibc-common",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-283.el9_8"
+      },
+      {
+        "id": "CVE-2026-19542",
+        "severity": "MEDIUM",
+        "pkg": "glibc-minimal-langpack",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-283.el9_8"
+      },
+      {
+        "id": "CVE-2026-19553",
+        "severity": "HIGH",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-14.el9_9"
+      },
+      {
+        "id": "CVE-2026-19553",
+        "severity": "HIGH",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-14.el9_9"
+      },
+      {
+        "id": "CVE-2026-1965",
+        "severity": "MEDIUM",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": "7.76.1-44.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-1965",
+        "severity": "MEDIUM",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": "7.76.1-44.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-19672",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-19672",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-19931",
+        "severity": "MEDIUM",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-19931",
+        "severity": "MEDIUM",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-2100",
+        "severity": "MEDIUM",
+        "pkg": "p11-kit",
+        "installed": "0.25.3-3.el9_5",
+        "fixed": "0.26.2-1.el9"
+      },
+      {
+        "id": "CVE-2026-2100",
+        "severity": "MEDIUM",
+        "pkg": "p11-kit-trust",
+        "installed": "0.25.3-3.el9_5",
+        "fixed": "0.26.2-1.el9"
+      },
+      {
+        "id": "CVE-2026-21925",
+        "severity": "LOW",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.10.0.7-1.el9"
+      },
+      {
+        "id": "CVE-2026-21933",
+        "severity": "LOW",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.10.0.7-1.el9"
+      },
+      {
+        "id": "CVE-2026-21945",
+        "severity": "LOW",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.10.0.7-1.el9"
+      },
+      {
+        "id": "CVE-2026-22007",
+        "severity": "LOW",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.11.0.10-2.el9"
+      },
+      {
+        "id": "CVE-2026-22013",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.11.0.10-2.el9"
+      },
+      {
+        "id": "CVE-2026-22016",
+        "severity": "HIGH",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.11.0.10-2.el9"
+      },
+      {
+        "id": "CVE-2026-22018",
+        "severity": "LOW",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.11.0.10-2.el9"
+      },
+      {
+        "id": "CVE-2026-22021",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.11.0.10-2.el9"
+      },
+      {
+        "id": "CVE-2026-22185",
+        "severity": "MEDIUM",
+        "pkg": "openldap",
+        "installed": "2.6.6-3.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-22693",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-22695",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.11.0.10-2.el9"
+      },
+      {
+        "id": "CVE-2026-22795",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.1-7.el9_7"
+      },
+      {
+        "id": "CVE-2026-22796",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.1-7.el9_7"
+      },
+      {
+        "id": "CVE-2026-22801",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.11.0.10-2.el9"
+      },
+      {
+        "id": "CVE-2026-2297",
+        "severity": "LOW",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-2297",
+        "severity": "LOW",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-23865",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.11.0.10-2.el9"
+      },
+      {
+        "id": "CVE-2026-24401",
+        "severity": "MEDIUM",
+        "pkg": "avahi-libs",
+        "installed": "0.8-21.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-24515",
+        "severity": "LOW",
+        "pkg": "expat",
+        "installed": "2.5.0-3.el9_5.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-24883",
+        "severity": "LOW",
+        "pkg": "gnupg2",
+        "installed": "2.3.3-4.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-25068",
+        "severity": "MEDIUM",
+        "pkg": "alsa-lib",
+        "installed": "1.2.12-1.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-25645",
+        "severity": "MEDIUM",
+        "pkg": "python3-pip-wheel",
+        "installed": "21.3.1-1.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-2673",
+        "severity": "MEDIUM",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.5-3.el9_8"
+      },
+      {
+        "id": "CVE-2026-26740",
+        "severity": "HIGH",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.11.0.10-2.el9"
+      },
+      {
+        "id": "CVE-2026-27135",
+        "severity": "HIGH",
+        "pkg": "libnghttp2",
+        "installed": "1.43.0-6.el9",
+        "fixed": "1.43.0-6.el9_7.1"
+      },
+      {
+        "id": "CVE-2026-27171",
+        "severity": "LOW",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-27171",
+        "severity": "LOW",
+        "pkg": "zlib",
+        "installed": "1.2.11-40.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-27447",
+        "severity": "MEDIUM",
+        "pkg": "cups-libs",
+        "installed": "1:2.3.3op2-31.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-27456",
+        "severity": "MEDIUM",
+        "pkg": "libblkid",
+        "installed": "2.37.4-20.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-27456",
+        "severity": "MEDIUM",
+        "pkg": "libmount",
+        "installed": "2.37.4-20.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-27456",
+        "severity": "MEDIUM",
+        "pkg": "libsmartcols",
+        "installed": "2.37.4-20.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-27456",
+        "severity": "MEDIUM",
+        "pkg": "libuuid",
+        "installed": "2.37.4-20.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-28387",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-28388",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-28389",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-28390",
+        "severity": "MEDIUM",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.5-3.el9_8"
+      },
+      {
+        "id": "CVE-2026-29111",
+        "severity": "MEDIUM",
+        "pkg": "systemd-libs",
+        "installed": "252-46.el9_5.2",
+        "fixed": "252-67.el9_8.2"
+      },
+      {
+        "id": "CVE-2026-31789",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-31790",
+        "severity": "MEDIUM",
+        "pkg": "openssl-fips-provider",
+        "installed": "3.0.7-6.el9_5",
+        "fixed": "3.0.7-11.el9_8"
+      },
+      {
+        "id": "CVE-2026-31790",
+        "severity": "MEDIUM",
+        "pkg": "openssl-fips-provider-so",
+        "installed": "3.0.7-6.el9_5",
+        "fixed": "3.0.7-11.el9_8"
+      },
+      {
+        "id": "CVE-2026-31790",
+        "severity": "MEDIUM",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.5-2.el9_8"
+      },
+      {
+        "id": "CVE-2026-32284",
+        "severity": "MEDIUM",
+        "pkg": "python3-pip-wheel",
+        "installed": "21.3.1-1.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-3276",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-3276",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-32776",
+        "severity": "MEDIUM",
+        "pkg": "expat",
+        "installed": "2.5.0-3.el9_5.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-32777",
+        "severity": "MEDIUM",
+        "pkg": "expat",
+        "installed": "2.5.0-3.el9_5.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-32778",
+        "severity": "MEDIUM",
+        "pkg": "expat",
+        "installed": "2.5.0-3.el9_5.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-33056",
+        "severity": "MEDIUM",
+        "pkg": "tar",
+        "installed": "2:1.34-7.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-33416",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.11.0.10-2.el9"
+      },
+      {
+        "id": "CVE-2026-33636",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.11.0.10-2.el9"
+      },
+      {
+        "id": "CVE-2026-33845",
+        "severity": "HIGH",
+        "pkg": "gnutls",
+        "installed": "3.8.3-4.el9_4",
+        "fixed": "3.8.10-4.el9_8"
+      },
+      {
+        "id": "CVE-2026-33846",
+        "severity": "HIGH",
+        "pkg": "gnutls",
+        "installed": "3.8.3-4.el9_4",
+        "fixed": "3.8.10-4.el9_8"
+      },
+      {
+        "id": "CVE-2026-34180",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.5-4.el9_8"
+      },
+      {
+        "id": "CVE-2026-34181",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.5-4.el9_8"
+      },
+      {
+        "id": "CVE-2026-34182",
+        "severity": "MEDIUM",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.5-4.el9_8"
+      },
+      {
+        "id": "CVE-2026-34183",
+        "severity": "MEDIUM",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.5-4.el9_8"
+      },
+      {
+        "id": "CVE-2026-34268",
+        "severity": "LOW",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.11.0.10-2.el9"
+      },
+      {
+        "id": "CVE-2026-34282",
+        "severity": "HIGH",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.11.0.10-2.el9"
+      },
+      {
+        "id": "CVE-2026-34743",
+        "severity": "MEDIUM",
+        "pkg": "xz-libs",
+        "installed": "5.2.5-8.el9_0",
+        "fixed": "5.2.5-8.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-34757",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-3479",
+        "severity": "LOW",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-3479",
+        "severity": "LOW",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-34933",
+        "severity": "MEDIUM",
+        "pkg": "avahi-libs",
+        "installed": "0.8-21.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-34978",
+        "severity": "MEDIUM",
+        "pkg": "cups-libs",
+        "installed": "1:2.3.3op2-31.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-34979",
+        "severity": "MEDIUM",
+        "pkg": "cups-libs",
+        "installed": "1:2.3.3op2-31.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-34990",
+        "severity": "HIGH",
+        "pkg": "cups-libs",
+        "installed": "1:2.3.3op2-31.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-35189",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.9-1.el9_9"
+      },
+      {
+        "id": "CVE-2026-35190",
+        "severity": "MEDIUM",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.10-1.el9_9"
+      },
+      {
+        "id": "CVE-2026-35191",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.9-1.el9_9"
+      },
+      {
+        "id": "CVE-2026-3644",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-3644",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-3783",
+        "severity": "MEDIUM",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": "7.76.1-44.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-3783",
+        "severity": "MEDIUM",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": "7.76.1-44.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-3784",
+        "severity": "MEDIUM",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": "7.76.1-44.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-3784",
+        "severity": "MEDIUM",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": "7.76.1-44.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-3832",
+        "severity": "LOW",
+        "pkg": "gnutls",
+        "installed": "3.8.3-4.el9_4",
+        "fixed": "3.8.10-4.el9_8"
+      },
+      {
+        "id": "CVE-2026-3833",
+        "severity": "MEDIUM",
+        "pkg": "gnutls",
+        "installed": "3.8.3-4.el9_4",
+        "fixed": "3.8.10-4.el9_8"
+      },
+      {
+        "id": "CVE-2026-39314",
+        "severity": "MEDIUM",
+        "pkg": "cups-libs",
+        "installed": "1:2.3.3op2-31.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-39316",
+        "severity": "MEDIUM",
+        "pkg": "cups-libs",
+        "installed": "1:2.3.3op2-31.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-40355",
+        "severity": "MEDIUM",
+        "pkg": "krb5-libs",
+        "installed": "1.21.1-4.el9_5",
+        "fixed": "1.21.1-10.el9_8"
+      },
+      {
+        "id": "CVE-2026-40356",
+        "severity": "MEDIUM",
+        "pkg": "krb5-libs",
+        "installed": "1.21.1-4.el9_5",
+        "fixed": "1.21.1-10.el9_8"
+      },
+      {
+        "id": "CVE-2026-40467",
+        "severity": "MEDIUM",
+        "pkg": "gawk",
+        "installed": "5.1.0-6.el9",
+        "fixed": "5.1.0-6.el9_8.1"
+      },
+      {
+        "id": "CVE-2026-40468",
+        "severity": "MEDIUM",
+        "pkg": "gawk",
+        "installed": "5.1.0-6.el9",
+        "fixed": "5.1.0-6.el9_8.1"
+      },
+      {
+        "id": "CVE-2026-4046",
+        "severity": "MEDIUM",
+        "pkg": "glibc",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-270.el9_8"
+      },
+      {
+        "id": "CVE-2026-4046",
+        "severity": "MEDIUM",
+        "pkg": "glibc-common",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-270.el9_8"
+      },
+      {
+        "id": "CVE-2026-4046",
+        "severity": "MEDIUM",
+        "pkg": "glibc-minimal-langpack",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-270.el9_8"
+      },
+      {
+        "id": "CVE-2026-40553",
+        "severity": "MEDIUM",
+        "pkg": "gawk",
+        "installed": "5.1.0-6.el9",
+        "fixed": "5.1.0-6.el9_8.1"
+      },
+      {
+        "id": "CVE-2026-40930",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-4105",
+        "severity": "MEDIUM",
+        "pkg": "systemd-libs",
+        "installed": "252-46.el9_5.2",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-41079",
+        "severity": "LOW",
+        "pkg": "cups-libs",
+        "installed": "1:2.3.3op2-31.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-41080",
+        "severity": "LOW",
+        "pkg": "expat",
+        "installed": "2.5.0-3.el9_5.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-4111",
+        "severity": "HIGH",
+        "pkg": "libarchive",
+        "installed": "3.5.3-4.el9",
+        "fixed": "3.5.3-7.el9_7"
+      },
+      {
+        "id": "CVE-2026-41254",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.12.0.8-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-41989",
+        "severity": "MEDIUM",
+        "pkg": "libgcrypt",
+        "installed": "1.10.0-11.el9",
+        "fixed": "1.10.0-13.el9_8"
+      },
+      {
+        "id": "CVE-2026-41990",
+        "severity": "LOW",
+        "pkg": "libgcrypt",
+        "installed": "1.10.0-11.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-42009",
+        "severity": "HIGH",
+        "pkg": "gnutls",
+        "installed": "3.8.3-4.el9_4",
+        "fixed": "3.8.10-4.el9_8"
+      },
+      {
+        "id": "CVE-2026-42010",
+        "severity": "HIGH",
+        "pkg": "gnutls",
+        "installed": "3.8.3-4.el9_4",
+        "fixed": "3.8.10-4.el9_8"
+      },
+      {
+        "id": "CVE-2026-42011",
+        "severity": "MEDIUM",
+        "pkg": "gnutls",
+        "installed": "3.8.3-4.el9_4",
+        "fixed": "3.8.10-4.el9_8"
+      },
+      {
+        "id": "CVE-2026-42012",
+        "severity": "MEDIUM",
+        "pkg": "gnutls",
+        "installed": "3.8.3-4.el9_4",
+        "fixed": "3.8.10-4.el9_8"
+      },
+      {
+        "id": "CVE-2026-42013",
+        "severity": "MEDIUM",
+        "pkg": "gnutls",
+        "installed": "3.8.3-4.el9_4",
+        "fixed": "3.8.10-4.el9_8"
+      },
+      {
+        "id": "CVE-2026-42014",
+        "severity": "MEDIUM",
+        "pkg": "gnutls",
+        "installed": "3.8.3-4.el9_4",
+        "fixed": "3.8.10-4.el9_8"
+      },
+      {
+        "id": "CVE-2026-42015",
+        "severity": "MEDIUM",
+        "pkg": "gnutls",
+        "installed": "3.8.3-4.el9_4",
+        "fixed": "3.8.10-4.el9_8"
+      },
+      {
+        "id": "CVE-2026-4224",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-4224",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-42250",
+        "severity": "MEDIUM",
+        "pkg": "bzip2-libs",
+        "installed": "1.0.8-10.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-42308",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-42308",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-42764",
+        "severity": "MEDIUM",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.5-4.el9_8"
+      },
+      {
+        "id": "CVE-2026-42765",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-42766",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.5-4.el9_8"
+      },
+      {
+        "id": "CVE-2026-42767",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.5-4.el9_8"
+      },
+      {
+        "id": "CVE-2026-42768",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.5-4.el9_8"
+      },
+      {
+        "id": "CVE-2026-42769",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.5-4.el9_8"
+      },
+      {
+        "id": "CVE-2026-42770",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.5-4.el9_8"
+      },
+      {
+        "id": "CVE-2026-42772",
+        "severity": "MEDIUM",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.9-1.el9_9"
+      },
+      {
+        "id": "CVE-2026-4360",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-4360",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-4424",
+        "severity": "HIGH",
+        "pkg": "libarchive",
+        "installed": "3.5.3-4.el9",
+        "fixed": "3.5.3-9.el9_7"
+      },
+      {
+        "id": "CVE-2026-4426",
+        "severity": "MEDIUM",
+        "pkg": "libarchive",
+        "installed": "3.5.3-4.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-4437",
+        "severity": "MEDIUM",
+        "pkg": "glibc",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-270.el9_8"
+      },
+      {
+        "id": "CVE-2026-4437",
+        "severity": "MEDIUM",
+        "pkg": "glibc-common",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-270.el9_8"
+      },
+      {
+        "id": "CVE-2026-4437",
+        "severity": "MEDIUM",
+        "pkg": "glibc-minimal-langpack",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-270.el9_8"
+      },
+      {
+        "id": "CVE-2026-4438",
+        "severity": "LOW",
+        "pkg": "glibc",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-270.el9_8"
+      },
+      {
+        "id": "CVE-2026-4438",
+        "severity": "LOW",
+        "pkg": "glibc-common",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-270.el9_8"
+      },
+      {
+        "id": "CVE-2026-4438",
+        "severity": "LOW",
+        "pkg": "glibc-minimal-langpack",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-270.el9_8"
+      },
+      {
+        "id": "CVE-2026-44605",
+        "severity": "LOW",
+        "pkg": "rpm",
+        "installed": "4.16.1.3-34.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-44605",
+        "severity": "LOW",
+        "pkg": "rpm-libs",
+        "installed": "4.16.1.3-34.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-45186",
+        "severity": "HIGH",
+        "pkg": "expat",
+        "installed": "2.5.0-3.el9_5.1",
+        "fixed": "2.5.0-6.el9_8.1"
+      },
+      {
+        "id": "CVE-2026-4519",
+        "severity": "HIGH",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-7.el9_8"
+      },
+      {
+        "id": "CVE-2026-4519",
+        "severity": "HIGH",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-7.el9_8"
+      },
+      {
+        "id": "CVE-2026-45409",
+        "severity": "MEDIUM",
+        "pkg": "python3-pip-wheel",
+        "installed": "21.3.1-1.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-45445",
+        "severity": "MEDIUM",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.5-4.el9_8"
+      },
+      {
+        "id": "CVE-2026-45446",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.5-4.el9_8"
+      },
+      {
+        "id": "CVE-2026-45447",
+        "severity": "HIGH",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.5-4.el9_8"
+      },
+      {
+        "id": "CVE-2026-46675",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-46917",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.12.0.8-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-46968",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.12.0.8-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-47010",
+        "severity": "LOW",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.12.0.8-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-47021",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.12.0.8-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-47027",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.12.0.8-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-47059",
+        "severity": "LOW",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.12.0.8-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-47063",
+        "severity": "HIGH",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.12.0.8-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-4786",
+        "severity": "HIGH",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-7.el9_8"
+      },
+      {
+        "id": "CVE-2026-4786",
+        "severity": "HIGH",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-7.el9_8"
+      },
+      {
+        "id": "CVE-2026-4873",
+        "severity": "MEDIUM",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-4873",
+        "severity": "MEDIUM",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-4878",
+        "severity": "HIGH",
+        "pkg": "libcap",
+        "installed": "2.48-9.el9_2",
+        "fixed": "2.48-10.el9_8.1"
+      },
+      {
+        "id": "CVE-2026-48864",
+        "severity": "MEDIUM",
+        "pkg": "libsolv",
+        "installed": "0.7.24-3.el9",
+        "fixed": "0.7.24-6.el9_8"
+      },
+      {
+        "id": "CVE-2026-49919",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-50219",
+        "severity": "MEDIUM",
+        "pkg": "expat",
+        "installed": "2.5.0-3.el9_5.1",
+        "fixed": "2.5.0-6.el9_8.3"
+      },
+      {
+        "id": "CVE-2026-50812",
+        "severity": "MEDIUM",
+        "pkg": "sqlite-libs",
+        "installed": "3.34.1-7.el9_3",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-5121",
+        "severity": "MEDIUM",
+        "pkg": "libarchive",
+        "installed": "3.5.3-4.el9",
+        "fixed": "3.5.3-9.el9_7"
+      },
+      {
+        "id": "CVE-2026-5260",
+        "severity": "MEDIUM",
+        "pkg": "gnutls",
+        "installed": "3.8.3-4.el9_4",
+        "fixed": "3.8.10-4.el9_8"
+      },
+      {
+        "id": "CVE-2026-53613",
+        "severity": "HIGH",
+        "pkg": "libblkid",
+        "installed": "2.37.4-20.el9",
+        "fixed": "2.37.4-28.el9_9"
+      },
+      {
+        "id": "CVE-2026-53613",
+        "severity": "HIGH",
+        "pkg": "libmount",
+        "installed": "2.37.4-20.el9",
+        "fixed": "2.37.4-28.el9_9"
+      },
+      {
+        "id": "CVE-2026-53613",
+        "severity": "HIGH",
+        "pkg": "libsmartcols",
+        "installed": "2.37.4-20.el9",
+        "fixed": "2.37.4-28.el9_9"
+      },
+      {
+        "id": "CVE-2026-53613",
+        "severity": "HIGH",
+        "pkg": "libuuid",
+        "installed": "2.37.4-20.el9",
+        "fixed": "2.37.4-28.el9_9"
+      },
+      {
+        "id": "CVE-2026-53615",
+        "severity": "LOW",
+        "pkg": "libblkid",
+        "installed": "2.37.4-20.el9",
+        "fixed": "2.37.4-28.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-53615",
+        "severity": "LOW",
+        "pkg": "libmount",
+        "installed": "2.37.4-20.el9",
+        "fixed": "2.37.4-28.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-53615",
+        "severity": "LOW",
+        "pkg": "libsmartcols",
+        "installed": "2.37.4-20.el9",
+        "fixed": "2.37.4-28.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-53615",
+        "severity": "LOW",
+        "pkg": "libuuid",
+        "installed": "2.37.4-20.el9",
+        "fixed": "2.37.4-28.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-53655",
+        "severity": "MEDIUM",
+        "pkg": "tar",
+        "installed": "2:1.34-7.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-5419",
+        "severity": "LOW",
+        "pkg": "gnutls",
+        "installed": "3.8.3-4.el9_4",
+        "fixed": "3.8.10-4.el9_8"
+      },
+      {
+        "id": "CVE-2026-5435",
+        "severity": "MEDIUM",
+        "pkg": "glibc",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-274.el9_8"
+      },
+      {
+        "id": "CVE-2026-5435",
+        "severity": "MEDIUM",
+        "pkg": "glibc-common",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-274.el9_8"
+      },
+      {
+        "id": "CVE-2026-5435",
+        "severity": "MEDIUM",
+        "pkg": "glibc-minimal-langpack",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-274.el9_8"
+      },
+      {
+        "id": "CVE-2026-54369",
+        "severity": "HIGH",
+        "pkg": "libacl",
+        "installed": "2.3.1-4.el9",
+        "fixed": "2.4.0-1.el9_8"
+      },
+      {
+        "id": "CVE-2026-54370",
+        "severity": "MEDIUM",
+        "pkg": "libacl",
+        "installed": "2.3.1-4.el9",
+        "fixed": "2.4.0-1.el9_8"
+      },
+      {
+        "id": "CVE-2026-54371",
+        "severity": "MEDIUM",
+        "pkg": "libattr",
+        "installed": "2.5.1-3.el9",
+        "fixed": "2.6.0-1.el9_8"
+      },
+      {
+        "id": "CVE-2026-5450",
+        "severity": "MEDIUM",
+        "pkg": "glibc",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-272.el9_8"
+      },
+      {
+        "id": "CVE-2026-5450",
+        "severity": "MEDIUM",
+        "pkg": "glibc-common",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-272.el9_8"
+      },
+      {
+        "id": "CVE-2026-5450",
+        "severity": "MEDIUM",
+        "pkg": "glibc-minimal-langpack",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-272.el9_8"
+      },
+      {
+        "id": "CVE-2026-54522",
+        "severity": "MEDIUM",
+        "pkg": "python3-pip-wheel",
+        "installed": "21.3.1-1.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-54872",
+        "severity": "MEDIUM",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.9-1.el9_9"
+      },
+      {
+        "id": "CVE-2026-54873",
+        "severity": "MEDIUM",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.9-1.el9_9"
+      },
+      {
+        "id": "CVE-2026-54874",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.8-1.el9_8"
+      },
+      {
+        "id": "CVE-2026-54875",
+        "severity": "MEDIUM",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.9-1.el9_9"
+      },
+      {
+        "id": "CVE-2026-5545",
+        "severity": "MEDIUM",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": "7.76.1-44.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-5545",
+        "severity": "MEDIUM",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": "7.76.1-44.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-55480",
+        "severity": "MEDIUM",
+        "pkg": "cups-libs",
+        "installed": "1:2.3.3op2-31.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-56109",
+        "severity": "MEDIUM",
+        "pkg": "alsa-lib",
+        "installed": "1.2.12-1.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-56131",
+        "severity": "MEDIUM",
+        "pkg": "expat",
+        "installed": "2.5.0-3.el9_5.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-56132",
+        "severity": "MEDIUM",
+        "pkg": "expat",
+        "installed": "2.5.0-3.el9_5.1",
+        "fixed": "2.5.0-6.el9_8.3"
+      },
+      {
+        "id": "CVE-2026-56391",
+        "severity": "MEDIUM",
+        "pkg": "coreutils-single",
+        "installed": "8.32-36.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-56392",
+        "severity": "MEDIUM",
+        "pkg": "coreutils-single",
+        "installed": "8.32-36.el9",
+        "fixed": "8.32-41.el9_8.1"
+      },
+      {
+        "id": "CVE-2026-56403",
+        "severity": "MEDIUM",
+        "pkg": "expat",
+        "installed": "2.5.0-3.el9_5.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-56404",
+        "severity": "MEDIUM",
+        "pkg": "expat",
+        "installed": "2.5.0-3.el9_5.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-56405",
+        "severity": "MEDIUM",
+        "pkg": "expat",
+        "installed": "2.5.0-3.el9_5.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-56406",
+        "severity": "MEDIUM",
+        "pkg": "expat",
+        "installed": "2.5.0-3.el9_5.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-56407",
+        "severity": "MEDIUM",
+        "pkg": "expat",
+        "installed": "2.5.0-3.el9_5.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-56412",
+        "severity": "MEDIUM",
+        "pkg": "expat",
+        "installed": "2.5.0-3.el9_5.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-5704",
+        "severity": "MEDIUM",
+        "pkg": "tar",
+        "installed": "2:1.34-7.el9",
+        "fixed": "2:1.34-13.el9_8"
+      },
+      {
+        "id": "CVE-2026-57062",
+        "severity": "LOW",
+        "pkg": "gnupg2",
+        "installed": "2.3.3-4.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-5713",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-5713",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-5745",
+        "severity": "MEDIUM",
+        "pkg": "libarchive",
+        "installed": "3.5.3-4.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-5773",
+        "severity": "MEDIUM",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-5773",
+        "severity": "MEDIUM",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-58010",
+        "severity": "MEDIUM",
+        "pkg": "glib2",
+        "installed": "2.68.4-14.el9_4.1",
+        "fixed": "2.68.4-19.el9_8.9"
+      },
+      {
+        "id": "CVE-2026-58011",
+        "severity": "MEDIUM",
+        "pkg": "glib2",
+        "installed": "2.68.4-14.el9_4.1",
+        "fixed": "2.68.4-19.el9_8.9"
+      },
+      {
+        "id": "CVE-2026-58012",
+        "severity": "MEDIUM",
+        "pkg": "glib2",
+        "installed": "2.68.4-14.el9_4.1",
+        "fixed": "2.68.4-19.el9_8.9"
+      },
+      {
+        "id": "CVE-2026-58013",
+        "severity": "MEDIUM",
+        "pkg": "glib2",
+        "installed": "2.68.4-14.el9_4.1",
+        "fixed": "2.68.4-19.el9_8.9"
+      },
+      {
+        "id": "CVE-2026-58014",
+        "severity": "MEDIUM",
+        "pkg": "glib2",
+        "installed": "2.68.4-14.el9_4.1",
+        "fixed": "2.68.4-19.el9_8.9"
+      },
+      {
+        "id": "CVE-2026-58015",
+        "severity": "MEDIUM",
+        "pkg": "glib2",
+        "installed": "2.68.4-14.el9_4.1",
+        "fixed": "2.68.4-19.el9_8.9"
+      },
+      {
+        "id": "CVE-2026-58016",
+        "severity": "HIGH",
+        "pkg": "glib2",
+        "installed": "2.68.4-14.el9_4.1",
+        "fixed": "2.68.4-19.el9_8.2"
+      },
+      {
+        "id": "CVE-2026-58055",
+        "severity": "MEDIUM",
+        "pkg": "libnghttp2",
+        "installed": "1.43.0-6.el9",
+        "fixed": "1.43.0-6.el9_8.2"
+      },
+      {
+        "id": "CVE-2026-5928",
+        "severity": "MEDIUM",
+        "pkg": "glibc",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-274.el9_8"
+      },
+      {
+        "id": "CVE-2026-5928",
+        "severity": "MEDIUM",
+        "pkg": "glibc-common",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-274.el9_8"
+      },
+      {
+        "id": "CVE-2026-5928",
+        "severity": "MEDIUM",
+        "pkg": "glibc-minimal-langpack",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-274.el9_8"
+      },
+      {
+        "id": "CVE-2026-5958",
+        "severity": "MEDIUM",
+        "pkg": "sed",
+        "installed": "4.8-9.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-59871",
+        "severity": "MEDIUM",
+        "pkg": "tar",
+        "installed": "2:1.34-7.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-59875",
+        "severity": "MEDIUM",
+        "pkg": "tar",
+        "installed": "2:1.34-7.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-60147",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.12.0.8-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-6019",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-6019",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-60589",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.12.1.1-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-6100",
+        "severity": "HIGH",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-7.el9_8"
+      },
+      {
+        "id": "CVE-2026-6100",
+        "severity": "HIGH",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-7.el9_8"
+      },
+      {
+        "id": "CVE-2026-61308",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.12.1.1-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-6238",
+        "severity": "MEDIUM",
+        "pkg": "glibc",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-274.el9_8"
+      },
+      {
+        "id": "CVE-2026-6238",
+        "severity": "MEDIUM",
+        "pkg": "glibc-common",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-274.el9_8"
+      },
+      {
+        "id": "CVE-2026-6238",
+        "severity": "MEDIUM",
+        "pkg": "glibc-minimal-langpack",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-274.el9_8"
+      },
+      {
+        "id": "CVE-2026-6253",
+        "severity": "MEDIUM",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": "7.76.1-44.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-6253",
+        "severity": "MEDIUM",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": "7.76.1-44.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-6276",
+        "severity": "LOW",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-6276",
+        "severity": "LOW",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-63072",
+        "severity": "MEDIUM",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.8-1.el9_8"
+      },
+      {
+        "id": "CVE-2026-63073",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.8-1.el9_8"
+      },
+      {
+        "id": "CVE-2026-63074",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.8-1.el9_8"
+      },
+      {
+        "id": "CVE-2026-63075",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.8-1.el9_8"
+      },
+      {
+        "id": "CVE-2026-63076",
+        "severity": "MEDIUM",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.8-1.el9_8"
+      },
+      {
+        "id": "CVE-2026-63379",
+        "severity": "MEDIUM",
+        "pkg": "libevent",
+        "installed": "2.1.12-8.el9_4",
+        "fixed": "2.1.13-1.el9_8"
+      },
+      {
+        "id": "CVE-2026-63381",
+        "severity": "MEDIUM",
+        "pkg": "libevent",
+        "installed": "2.1.12-8.el9_4",
+        "fixed": "2.1.13-1.el9_8"
+      },
+      {
+        "id": "CVE-2026-63382",
+        "severity": "HIGH",
+        "pkg": "libevent",
+        "installed": "2.1.12-8.el9_4",
+        "fixed": "2.1.13-1.el9_8"
+      },
+      {
+        "id": "CVE-2026-63383",
+        "severity": "HIGH",
+        "pkg": "libevent",
+        "installed": "2.1.12-8.el9_4",
+        "fixed": "2.1.13-1.el9_8"
+      },
+      {
+        "id": "CVE-2026-63384",
+        "severity": "HIGH",
+        "pkg": "libevent",
+        "installed": "2.1.12-8.el9_4",
+        "fixed": "2.1.13-1.el9_8"
+      },
+      {
+        "id": "CVE-2026-63385",
+        "severity": "HIGH",
+        "pkg": "libevent",
+        "installed": "2.1.12-8.el9_4",
+        "fixed": "2.1.13-1.el9_8"
+      },
+      {
+        "id": "CVE-2026-63387",
+        "severity": "HIGH",
+        "pkg": "libevent",
+        "installed": "2.1.12-8.el9_4",
+        "fixed": "2.1.13-1.el9_8"
+      },
+      {
+        "id": "CVE-2026-63388",
+        "severity": "HIGH",
+        "pkg": "libevent",
+        "installed": "2.1.12-8.el9_4",
+        "fixed": "2.1.13-1.el9_8"
+      },
+      {
+        "id": "CVE-2026-6368",
+        "severity": "MEDIUM",
+        "pkg": "glibc",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-283.el9_8"
+      },
+      {
+        "id": "CVE-2026-6368",
+        "severity": "MEDIUM",
+        "pkg": "glibc-common",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-283.el9_8"
+      },
+      {
+        "id": "CVE-2026-6368",
+        "severity": "MEDIUM",
+        "pkg": "glibc-minimal-langpack",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-283.el9_8"
+      },
+      {
+        "id": "CVE-2026-6429",
+        "severity": "MEDIUM",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": "7.76.1-44.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-6429",
+        "severity": "MEDIUM",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": "7.76.1-44.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-66046",
+        "severity": "HIGH",
+        "pkg": "expat",
+        "installed": "2.5.0-3.el9_5.1",
+        "fixed": "2.5.0-9.el9_9.4"
+      },
+      {
+        "id": "CVE-2026-6653",
+        "severity": "MEDIUM",
+        "pkg": "libxml2",
+        "installed": "2.9.13-6.el9_5.2",
+        "fixed": "2.9.13-18.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-67693",
+        "severity": "LOW",
+        "pkg": "gnutls",
+        "installed": "3.8.3-4.el9_4",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-6791",
+        "severity": "MEDIUM",
+        "pkg": "glibc",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-283.el9_8"
+      },
+      {
+        "id": "CVE-2026-6791",
+        "severity": "MEDIUM",
+        "pkg": "glibc-common",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-283.el9_8"
+      },
+      {
+        "id": "CVE-2026-6791",
+        "severity": "MEDIUM",
+        "pkg": "glibc-minimal-langpack",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-283.el9_8"
+      },
+      {
+        "id": "CVE-2026-70907",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.12.1.1-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-71199",
+        "severity": "HIGH",
+        "pkg": "krb5-libs",
+        "installed": "1.21.1-4.el9_5",
+        "fixed": "1.21.1-10.el9_9.2"
+      },
+      {
+        "id": "CVE-2026-71200",
+        "severity": "HIGH",
+        "pkg": "krb5-libs",
+        "installed": "1.21.1-4.el9_5",
+        "fixed": "1.21.1-10.el9_9.2"
+      },
+      {
+        "id": "CVE-2026-7168",
+        "severity": "MEDIUM",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": "7.76.1-44.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-7168",
+        "severity": "MEDIUM",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": "7.76.1-44.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-7210",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-7210",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-72897",
+        "severity": "MEDIUM",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.9-1.el9_9"
+      },
+      {
+        "id": "CVE-2026-7383",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.5-4.el9_8"
+      },
+      {
+        "id": "CVE-2026-74860",
+        "severity": "HIGH",
+        "pkg": "libxml2",
+        "installed": "2.9.13-6.el9_5.2",
+        "fixed": "2.9.13-18.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-75803",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.8-1.el9_8"
+      },
+      {
+        "id": "CVE-2026-75804",
+        "severity": "MEDIUM",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.9-1.el9_9"
+      },
+      {
+        "id": "CVE-2026-75805",
+        "severity": "MEDIUM",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.9-1.el9_9"
+      },
+      {
+        "id": "CVE-2026-75806",
+        "severity": "MEDIUM",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.9-1.el9_9"
+      },
+      {
+        "id": "CVE-2026-76641",
+        "severity": "HIGH",
+        "pkg": "expat",
+        "installed": "2.5.0-3.el9_5.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-76957",
+        "severity": "MEDIUM",
+        "pkg": "expat",
+        "installed": "2.5.0-3.el9_5.1",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-77117",
+        "severity": "MEDIUM",
+        "pkg": "glibc",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-283.el9_8"
+      },
+      {
+        "id": "CVE-2026-77117",
+        "severity": "MEDIUM",
+        "pkg": "glibc-common",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-283.el9_8"
+      },
+      {
+        "id": "CVE-2026-77117",
+        "severity": "MEDIUM",
+        "pkg": "glibc-minimal-langpack",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-283.el9_8"
+      },
+      {
+        "id": "CVE-2026-77214",
+        "severity": "HIGH",
+        "pkg": "expat",
+        "installed": "2.5.0-3.el9_5.1",
+        "fixed": "2.5.0-9.el9_9.4"
+      },
+      {
+        "id": "CVE-2026-77696",
+        "severity": "MEDIUM",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.9-1.el9_9"
+      },
+      {
+        "id": "CVE-2026-7774",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-7774",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-78367",
+        "severity": "MEDIUM",
+        "pkg": "rpm",
+        "installed": "4.16.1.3-34.el9",
+        "fixed": "4.16.1.3-43.el9_9"
+      },
+      {
+        "id": "CVE-2026-78367",
+        "severity": "MEDIUM",
+        "pkg": "rpm-libs",
+        "installed": "4.16.1.3-34.el9",
+        "fixed": "4.16.1.3-43.el9_9"
+      },
+      {
+        "id": "CVE-2026-80230",
+        "severity": "LOW",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-80230",
+        "severity": "LOW",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-80489",
+        "severity": "MEDIUM",
+        "pkg": "glibc",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-283.el9_8"
+      },
+      {
+        "id": "CVE-2026-80489",
+        "severity": "MEDIUM",
+        "pkg": "glibc-common",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-283.el9_8"
+      },
+      {
+        "id": "CVE-2026-80489",
+        "severity": "MEDIUM",
+        "pkg": "glibc-minimal-langpack",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-283.el9_8"
+      },
+      {
+        "id": "CVE-2026-82049",
+        "severity": "HIGH",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-17.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-82049",
+        "severity": "HIGH",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": "3.9.25-17.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-82209",
+        "severity": "LOW",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-82209",
+        "severity": "LOW",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-82327",
+        "severity": "MEDIUM",
+        "pkg": "libsolv",
+        "installed": "0.7.24-3.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-8286",
+        "severity": "HIGH",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": "7.76.1-44.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-8286",
+        "severity": "HIGH",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": "7.76.1-44.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-83374",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-83376",
+        "severity": "LOW",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-83378",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-83380",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-83381",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-83387",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-83395",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-83400",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-84243",
+        "severity": "MEDIUM",
+        "pkg": "glibc",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-290.el9_9.2"
+      },
+      {
+        "id": "CVE-2026-84243",
+        "severity": "MEDIUM",
+        "pkg": "glibc-common",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-290.el9_9.2"
+      },
+      {
+        "id": "CVE-2026-84243",
+        "severity": "MEDIUM",
+        "pkg": "glibc-minimal-langpack",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-290.el9_9.2"
+      },
+      {
+        "id": "CVE-2026-8458",
+        "severity": "HIGH",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": "7.76.1-44.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-8458",
+        "severity": "HIGH",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": "7.76.1-44.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-84782",
+        "severity": "HIGH",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.8-2.el9_8"
+      },
+      {
+        "id": "CVE-2026-84784",
+        "severity": "MEDIUM",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.9-1.el9_9"
+      },
+      {
+        "id": "CVE-2026-84785",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.10-1.el9_9"
+      },
+      {
+        "id": "CVE-2026-84786",
+        "severity": "MEDIUM",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.10-1.el9_9"
+      },
+      {
+        "id": "CVE-2026-84837",
+        "severity": "MEDIUM",
+        "pkg": "rpm",
+        "installed": "4.16.1.3-34.el9",
+        "fixed": "4.16.1.3-43.el9_9"
+      },
+      {
+        "id": "CVE-2026-84837",
+        "severity": "MEDIUM",
+        "pkg": "rpm-libs",
+        "installed": "4.16.1.3-34.el9",
+        "fixed": "4.16.1.3-43.el9_9"
+      },
+      {
+        "id": "CVE-2026-86138",
+        "severity": "MEDIUM",
+        "pkg": "libxml2",
+        "installed": "2.9.13-6.el9_5.2",
+        "fixed": "2.9.13-18.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-86140",
+        "severity": "HIGH",
+        "pkg": "libxml2",
+        "installed": "2.9.13-6.el9_5.2",
+        "fixed": "2.9.13-18.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-86142",
+        "severity": "MEDIUM",
+        "pkg": "libxml2",
+        "installed": "2.9.13-6.el9_5.2",
+        "fixed": "2.9.13-18.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-86143",
+        "severity": "MEDIUM",
+        "pkg": "libxml2",
+        "installed": "2.9.13-6.el9_5.2",
+        "fixed": "2.9.13-18.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-86144",
+        "severity": "MEDIUM",
+        "pkg": "libxml2",
+        "installed": "2.9.13-6.el9_5.2",
+        "fixed": "2.9.13-18.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-86145",
+        "severity": "HIGH",
+        "pkg": "pcre2",
+        "installed": "10.40-6.el9",
+        "fixed": "10.40-7.el9_8"
+      },
+      {
+        "id": "CVE-2026-86145",
+        "severity": "HIGH",
+        "pkg": "pcre2-syntax",
+        "installed": "10.40-6.el9",
+        "fixed": "10.40-7.el9_8"
+      },
+      {
+        "id": "CVE-2026-86409",
+        "severity": "LOW",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-86409",
+        "severity": "LOW",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-86414",
+        "severity": "LOW",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-86414",
+        "severity": "LOW",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-86469",
+        "severity": "MEDIUM",
+        "pkg": "glib2",
+        "installed": "2.68.4-14.el9_4.1",
+        "fixed": "2.68.4-29.el9_9.2"
+      },
+      {
+        "id": "CVE-2026-8674",
+        "severity": "MEDIUM",
+        "pkg": "glibc",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-284.el9_8.4"
+      },
+      {
+        "id": "CVE-2026-8674",
+        "severity": "MEDIUM",
+        "pkg": "glibc-common",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-284.el9_8.4"
+      },
+      {
+        "id": "CVE-2026-8674",
+        "severity": "MEDIUM",
+        "pkg": "glibc-minimal-langpack",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-284.el9_8.4"
+      },
+      {
+        "id": "CVE-2026-86805",
+        "severity": "MEDIUM",
+        "pkg": "glibc",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-290.el9_9"
+      },
+      {
+        "id": "CVE-2026-86805",
+        "severity": "MEDIUM",
+        "pkg": "glibc-common",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-290.el9_9"
+      },
+      {
+        "id": "CVE-2026-86805",
+        "severity": "MEDIUM",
+        "pkg": "glibc-minimal-langpack",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-290.el9_9"
+      },
+      {
+        "id": "CVE-2026-87290",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-87291",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-87292",
+        "severity": "LOW",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-87294",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-87367",
+        "severity": "LOW",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-87864",
+        "severity": "LOW",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-87864",
+        "severity": "LOW",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-87875",
+        "severity": "MEDIUM",
+        "pkg": "cups-libs",
+        "installed": "1:2.3.3op2-31.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-87876",
+        "severity": "LOW",
+        "pkg": "cups-libs",
+        "installed": "1:2.3.3op2-31.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-87910",
+        "severity": "MEDIUM",
+        "pkg": "python3",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-87910",
+        "severity": "MEDIUM",
+        "pkg": "python3-libs",
+        "installed": "3.9.21-1.el9_5",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-88647",
+        "severity": "MEDIUM",
+        "pkg": "gnutls",
+        "installed": "3.8.3-4.el9_4",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-88648",
+        "severity": "LOW",
+        "pkg": "gnutls",
+        "installed": "3.8.3-4.el9_4",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-88822",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.10-1.el9_9"
+      },
+      {
+        "id": "CVE-2026-88823",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.10-1.el9_9"
+      },
+      {
+        "id": "CVE-2026-89092",
+        "severity": "MEDIUM",
+        "pkg": "glibc",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-290.el9_9"
+      },
+      {
+        "id": "CVE-2026-89092",
+        "severity": "MEDIUM",
+        "pkg": "glibc-common",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-290.el9_9"
+      },
+      {
+        "id": "CVE-2026-89092",
+        "severity": "MEDIUM",
+        "pkg": "glibc-minimal-langpack",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-290.el9_9"
+      },
+      {
+        "id": "CVE-2026-89156",
+        "severity": "LOW",
+        "pkg": "pcre2",
+        "installed": "10.40-6.el9",
+        "fixed": "10.40-7.el9_8"
+      },
+      {
+        "id": "CVE-2026-89156",
+        "severity": "LOW",
+        "pkg": "pcre2-syntax",
+        "installed": "10.40-6.el9",
+        "fixed": "10.40-7.el9_8"
+      },
+      {
+        "id": "CVE-2026-89157",
+        "severity": "MEDIUM",
+        "pkg": "pcre2",
+        "installed": "10.40-6.el9",
+        "fixed": "10.40-7.el9_8"
+      },
+      {
+        "id": "CVE-2026-89157",
+        "severity": "MEDIUM",
+        "pkg": "pcre2-syntax",
+        "installed": "10.40-6.el9",
+        "fixed": "10.40-7.el9_8"
+      },
+      {
+        "id": "CVE-2026-89158",
+        "severity": "MEDIUM",
+        "pkg": "pcre2",
+        "installed": "10.40-6.el9",
+        "fixed": "10.40-7.el9_8"
+      },
+      {
+        "id": "CVE-2026-89158",
+        "severity": "MEDIUM",
+        "pkg": "pcre2-syntax",
+        "installed": "10.40-6.el9",
+        "fixed": "10.40-7.el9_8"
+      },
+      {
+        "id": "CVE-2026-89160",
+        "severity": "LOW",
+        "pkg": "pcre2",
+        "installed": "10.40-6.el9",
+        "fixed": "10.40-7.el9_8"
+      },
+      {
+        "id": "CVE-2026-89160",
+        "severity": "LOW",
+        "pkg": "pcre2-syntax",
+        "installed": "10.40-6.el9",
+        "fixed": "10.40-7.el9_8"
+      },
+      {
+        "id": "CVE-2026-89161",
+        "severity": "HIGH",
+        "pkg": "pcre2",
+        "installed": "10.40-6.el9",
+        "fixed": "10.40-7.el9_8"
+      },
+      {
+        "id": "CVE-2026-89161",
+        "severity": "HIGH",
+        "pkg": "pcre2-syntax",
+        "installed": "10.40-6.el9",
+        "fixed": "10.40-7.el9_8"
+      },
+      {
+        "id": "CVE-2026-8924",
+        "severity": "MEDIUM",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": "7.76.1-44.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-8924",
+        "severity": "MEDIUM",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": "7.76.1-44.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-8927",
+        "severity": "HIGH",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": "7.76.1-44.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-8927",
+        "severity": "HIGH",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": "7.76.1-44.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-8932",
+        "severity": "MEDIUM",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": "7.76.1-44.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-8932",
+        "severity": "MEDIUM",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": "7.76.1-44.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-9076",
+        "severity": "LOW",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.5-4.el9_8"
+      },
+      {
+        "id": "CVE-2026-90781",
+        "severity": "MEDIUM",
+        "pkg": "alsa-lib",
+        "installed": "1.2.12-1.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-91332",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-91333",
+        "severity": "LOW",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-91334",
+        "severity": "LOW",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-91335",
+        "severity": "LOW",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-91373",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-91374",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-91375",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-91379",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-91380",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-91382",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-91394",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-91397",
+        "severity": "LOW",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-91398",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-91400",
+        "severity": "LOW",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-91403",
+        "severity": "HIGH",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-91410",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-91415",
+        "severity": "HIGH",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-91418",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-91451",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-91452",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-91453",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-91461",
+        "severity": "LOW",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-91462",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-91463",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-91464",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-91487",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": "1:21.0.13.0.9-1.2.el9"
+      },
+      {
+        "id": "CVE-2026-9149",
+        "severity": "MEDIUM",
+        "pkg": "libsolv",
+        "installed": "0.7.24-3.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-9150",
+        "severity": "MEDIUM",
+        "pkg": "libsolv",
+        "installed": "0.7.24-3.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-92388",
+        "severity": "MEDIUM",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-92388",
+        "severity": "MEDIUM",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-92389",
+        "severity": "LOW",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-92389",
+        "severity": "LOW",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-92390",
+        "severity": "LOW",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-92390",
+        "severity": "LOW",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-92391",
+        "severity": "LOW",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-92391",
+        "severity": "LOW",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-92822",
+        "severity": "MEDIUM",
+        "pkg": "libmodulemd",
+        "installed": "2.13.0-2.el9",
+        "fixed": "2.13.0-3.el9_9"
+      },
+      {
+        "id": "CVE-2026-92823",
+        "severity": "MEDIUM",
+        "pkg": "libmodulemd",
+        "installed": "2.13.0-2.el9",
+        "fixed": "2.13.0-3.el9_9"
+      },
+      {
+        "id": "CVE-2026-92824",
+        "severity": "MEDIUM",
+        "pkg": "libmodulemd",
+        "installed": "2.13.0-2.el9",
+        "fixed": "2.13.0-3.el9_9"
+      },
+      {
+        "id": "CVE-2026-93990",
+        "severity": "HIGH",
+        "pkg": "expat",
+        "installed": "2.5.0-3.el9_5.1",
+        "fixed": "2.5.0-9.el9_9.4"
+      },
+      {
+        "id": "CVE-2026-94266",
+        "severity": "LOW",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-94266",
+        "severity": "LOW",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-9547",
+        "severity": "HIGH",
+        "pkg": "curl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": "7.76.1-44.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-9547",
+        "severity": "HIGH",
+        "pkg": "libcurl-minimal",
+        "installed": "7.76.1-31.el9",
+        "fixed": "7.76.1-44.el9_9.1"
+      },
+      {
+        "id": "CVE-2026-95512",
+        "severity": "MEDIUM",
+        "pkg": "java-21-openjdk-headless",
+        "installed": "1:21.0.6.0.7-1.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-95519",
+        "severity": "MEDIUM",
+        "pkg": "rpm",
+        "installed": "4.16.1.3-34.el9",
+        "fixed": "4.16.1.3-45.el9_9"
+      },
+      {
+        "id": "CVE-2026-95519",
+        "severity": "MEDIUM",
+        "pkg": "rpm-libs",
+        "installed": "4.16.1.3-34.el9",
+        "fixed": "4.16.1.3-45.el9_9"
+      },
+      {
+        "id": "CVE-2026-95520",
+        "severity": "MEDIUM",
+        "pkg": "rpm",
+        "installed": "4.16.1.3-34.el9",
+        "fixed": "4.16.1.3-45.el9_9"
+      },
+      {
+        "id": "CVE-2026-95520",
+        "severity": "MEDIUM",
+        "pkg": "rpm-libs",
+        "installed": "4.16.1.3-34.el9",
+        "fixed": "4.16.1.3-45.el9_9"
+      },
+      {
+        "id": "CVE-2026-95521",
+        "severity": "MEDIUM",
+        "pkg": "rpm",
+        "installed": "4.16.1.3-34.el9",
+        "fixed": "4.16.1.3-45.el9_9"
+      },
+      {
+        "id": "CVE-2026-95521",
+        "severity": "MEDIUM",
+        "pkg": "rpm-libs",
+        "installed": "4.16.1.3-34.el9",
+        "fixed": "4.16.1.3-45.el9_9"
+      },
+      {
+        "id": "CVE-2026-95619",
+        "severity": "MEDIUM",
+        "pkg": "libgcc",
+        "installed": "11.5.0-5.el9_5",
+        "fixed": "11.5.0-16.el9_9"
+      },
+      {
+        "id": "CVE-2026-95619",
+        "severity": "MEDIUM",
+        "pkg": "libstdc++",
+        "installed": "11.5.0-5.el9_5",
+        "fixed": "11.5.0-16.el9_9"
+      },
+      {
+        "id": "CVE-2026-95690",
+        "severity": "MEDIUM",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.10-1.el9_9"
+      },
+      {
+        "id": "CVE-2026-95691",
+        "severity": "MEDIUM",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.10-1.el9_9"
+      },
+      {
+        "id": "CVE-2026-95692",
+        "severity": "MEDIUM",
+        "pkg": "openssl-libs",
+        "installed": "1:3.2.2-6.el9_5.1",
+        "fixed": "1:3.5.10-1.el9_9"
+      },
+      {
+        "id": "CVE-2026-95818",
+        "severity": "MEDIUM",
+        "pkg": "glibc",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-290.el9_9"
+      },
+      {
+        "id": "CVE-2026-95818",
+        "severity": "MEDIUM",
+        "pkg": "glibc-common",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-290.el9_9"
+      },
+      {
+        "id": "CVE-2026-95818",
+        "severity": "MEDIUM",
+        "pkg": "glibc-minimal-langpack",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": "2.34-290.el9_9"
+      },
+      {
+        "id": "CVE-2026-96674",
+        "severity": "MEDIUM",
+        "pkg": "alsa-lib",
+        "installed": "1.2.12-1.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-96675",
+        "severity": "MEDIUM",
+        "pkg": "alsa-lib",
+        "installed": "1.2.12-1.el9",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-97399",
+        "severity": "LOW",
+        "pkg": "glibc",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-97399",
+        "severity": "LOW",
+        "pkg": "glibc-common",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": ""
+      },
+      {
+        "id": "CVE-2026-97399",
+        "severity": "LOW",
+        "pkg": "glibc-minimal-langpack",
+        "installed": "2.34-125.el9_5.3",
+        "fixed": ""
+      }
+    ],
+    "console-plugin": [
+      {
+        "id": "CVE-2026-111943",
+        "severity": "HIGH",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.10, 1.27.3"
+      },
+      {
+        "id": "CVE-2026-56857",
+        "severity": "LOW",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.9, 1.27.2"
+      },
+      {
+        "id": "CVE-2026-56866",
+        "severity": "MEDIUM",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.9, 1.27.2"
+      },
+      {
+        "id": "CVE-2026-78659",
+        "severity": "MEDIUM",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.9, 1.27.2"
+      },
+      {
+        "id": "CVE-2026-78660",
+        "severity": "MEDIUM",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.9, 1.27.2"
+      },
+      {
+        "id": "CVE-2026-78663",
+        "severity": "MEDIUM",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.9, 1.27.2"
+      },
+      {
+        "id": "CVE-2026-78667",
+        "severity": "HIGH",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.9, 1.27.2"
+      },
+      {
+        "id": "CVE-2026-78669",
+        "severity": "HIGH",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.9, 1.27.2"
+      },
+      {
+        "id": "CVE-2026-94439",
+        "severity": "MEDIUM",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.9, 1.27.2"
+      },
+      {
+        "id": "CVE-2026-94440",
+        "severity": "MEDIUM",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.9, 1.27.2"
+      },
+      {
+        "id": "CVE-2026-94448",
+        "severity": "MEDIUM",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.9, 1.27.2"
+      },
+      {
+        "id": "CVE-2026-97030",
+        "severity": "MEDIUM",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.9, 1.27.2"
+      },
+      {
+        "id": "CVE-2026-97031",
+        "severity": "HIGH",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.9, 1.27.2"
+      },
+      {
+        "id": "CVE-2026-97032",
+        "severity": "MEDIUM",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.9, 1.27.2"
+      },
+      {
+        "id": "CVE-2026-97044",
+        "severity": "UNKNOWN",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.12, 1.27.5"
+      },
+      {
+        "id": "CVE-2026-97047",
+        "severity": "UNKNOWN",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.12, 1.27.5"
+      },
+      {
+        "id": "CVE-2026-97048",
+        "severity": "UNKNOWN",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.12, 1.27.5"
+      },
+      {
+        "id": "CVE-2026-97049",
+        "severity": "UNKNOWN",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.12, 1.27.5"
+      },
+      {
+        "id": "CVE-2026-97053",
+        "severity": "UNKNOWN",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.12, 1.27.5"
+      },
+      {
+        "id": "CVE-2026-97054",
+        "severity": "MEDIUM",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.11, 1.27.4"
+      }
+    ],
+    "kaoto-bridge": [
+      {
+        "id": "CVE-2026-111943",
+        "severity": "HIGH",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.10, 1.27.3"
+      },
+      {
+        "id": "CVE-2026-56857",
+        "severity": "LOW",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.9, 1.27.2"
+      },
+      {
+        "id": "CVE-2026-56866",
+        "severity": "MEDIUM",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.9, 1.27.2"
+      },
+      {
+        "id": "CVE-2026-78659",
+        "severity": "MEDIUM",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.9, 1.27.2"
+      },
+      {
+        "id": "CVE-2026-78660",
+        "severity": "MEDIUM",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.9, 1.27.2"
+      },
+      {
+        "id": "CVE-2026-78663",
+        "severity": "MEDIUM",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.9, 1.27.2"
+      },
+      {
+        "id": "CVE-2026-78667",
+        "severity": "HIGH",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.9, 1.27.2"
+      },
+      {
+        "id": "CVE-2026-78669",
+        "severity": "HIGH",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.9, 1.27.2"
+      },
+      {
+        "id": "CVE-2026-94439",
+        "severity": "MEDIUM",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.9, 1.27.2"
+      },
+      {
+        "id": "CVE-2026-94440",
+        "severity": "MEDIUM",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.9, 1.27.2"
+      },
+      {
+        "id": "CVE-2026-94448",
+        "severity": "MEDIUM",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.9, 1.27.2"
+      },
+      {
+        "id": "CVE-2026-97030",
+        "severity": "MEDIUM",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.9, 1.27.2"
+      },
+      {
+        "id": "CVE-2026-97031",
+        "severity": "HIGH",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.9, 1.27.2"
+      },
+      {
+        "id": "CVE-2026-97032",
+        "severity": "MEDIUM",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.9, 1.27.2"
+      },
+      {
+        "id": "CVE-2026-97044",
+        "severity": "UNKNOWN",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.12, 1.27.5"
+      },
+      {
+        "id": "CVE-2026-97047",
+        "severity": "UNKNOWN",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.12, 1.27.5"
+      },
+      {
+        "id": "CVE-2026-97048",
+        "severity": "UNKNOWN",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.12, 1.27.5"
+      },
+      {
+        "id": "CVE-2026-97049",
+        "severity": "UNKNOWN",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.12, 1.27.5"
+      },
+      {
+        "id": "CVE-2026-97053",
+        "severity": "UNKNOWN",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.12, 1.27.5"
+      },
+      {
+        "id": "CVE-2026-97054",
+        "severity": "MEDIUM",
+        "pkg": "stdlib",
+        "installed": "v1.25.14",
+        "fixed": "1.26.11, 1.27.4"
+      }
+    ],
+    "camel-worker-core": [],
+    "camel-worker-messaging": [],
+    "camel-worker-http": [],
+    "camel-worker-data": [],
+    "camel-worker-cloud": [],
+    "camel-worker-ai": [],
+    "camel-worker-full": [
+      {
+        "id": "CVE-2022-34169",
+        "severity": "HIGH",
+        "pkg": "xalan:xalan",
+        "installed": "2.7.2",
+        "fixed": "2.7.3"
+      },
+      {
+        "id": "CVE-2026-118259",
+        "severity": "MEDIUM",
+        "pkg": "io.opentelemetry:opentelemetry-api",
+        "installed": "1.62.0",
+        "fixed": "1.67.0"
+      },
+      {
+        "id": "CVE-2026-13506",
+        "severity": "HIGH",
+        "pkg": "org.bouncycastle:bcprov-jdk18on",
+        "installed": "1.84",
+        "fixed": "1.85"
+      },
+      {
+        "id": "CVE-2026-45799",
+        "severity": "HIGH",
+        "pkg": "com.squareup.wire:wire-runtime",
+        "installed": "5.2.0",
+        "fixed": "6.3.0, 7.0.0-alpha03"
+      },
+      {
+        "id": "CVE-2026-45799",
+        "severity": "HIGH",
+        "pkg": "com.squareup.wire:wire-runtime-jvm",
+        "installed": "5.2.0",
+        "fixed": "6.3.0, 7.0.0-alpha03"
+      },
+      {
+        "id": "CVE-2026-63126",
+        "severity": "HIGH",
+        "pkg": "com.squareup.wire:wire-runtime",
+        "installed": "5.2.0",
+        "fixed": "6.4.5, 7.0.0-alpha04"
+      },
+      {
+        "id": "CVE-2026-8763",
+        "severity": "CRITICAL",
+        "pkg": "org.bouncycastle:bcprov-jdk18on",
+        "installed": "1.84",
+        "fixed": "1.85"
+      }
+    ],
+    "camel-yaml-worker": [],
+    "camel-test-runner": []
+  }
+}
