@@ -15,12 +15,12 @@ WORKER_TAG="${WORKER_TAG:-}"
 WORKER_REPO_PREFIX="${WORKER_REPO_PREFIX:-quay.io/maximilianopizarro}"
 
 if [[ -z "$OPERATOR_IMAGE" ]]; then
-  echo "OPERATOR_IMAGE is required (example: quay.io/maximilianopizarro/openshift-integration-operator:v0.9.0)"
+  echo "OPERATOR_IMAGE is required (example: quay.io/maximilianopizarro/openshift-integration-operator:v0.9.1)"
   exit 1
 fi
 
 if [[ -z "$WORKER_TAG" ]]; then
-  echo "WORKER_TAG is required (example: v0.9.0)"
+  echo "WORKER_TAG is required (example: v0.9.1)"
   exit 1
 fi
 

@@ -9,7 +9,7 @@
 # chart at all, so without these files there is nothing to compare.
 #
 # Usage: scripts/generate-security-scan.sh <chart-version> [output-dir]
-#   scripts/generate-security-scan.sh 0.9.0
+#   scripts/generate-security-scan.sh 0.9.1
 #
 # Requires: trivy, jq.
 

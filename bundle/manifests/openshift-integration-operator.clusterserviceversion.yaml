@@ -59,7 +59,7 @@ metadata:
       ]
     capabilities: Full Lifecycle
     categories: Integration & Delivery
-    containerImage: quay.io/maximilianopizarro/openshift-integration-operator:v0.9.0
+    containerImage: quay.io/maximilianopizarro/openshift-integration-operator:v0.9.1
     createdAt: "2026-06-15T18:00:00Z"
     description: The missing lifecycle layer for Apache Camel on OpenShift — design visually with Kaoto, deploy with GitOps (Tekton + ArgoCD), observe in real time with OpenTelemetry. Enterprise-grade, Kubernetes-native integration lifecycle for platform teams.
     operators.operatorframework.io/builder: operator-sdk-v1.40.0
@@ -68,7 +68,7 @@ metadata:
     repository: https://github.com/maximilianoPizarro/openshift-integration-operator
     support: Community
     console.openshift.io/plugins: '["integration-console-plugin"]'
-  name: openshift-integration-operator.v0.9.0
+  name: openshift-integration-operator.v0.9.1
   namespace: placeholder
 spec:
   replaces: openshift-integration-operator.v0.8.2
@@ -515,7 +515,7 @@ spec:
               serviceAccountName: openshift-integration-operator
               containers:
               - name: operator
-                image: quay.io/maximilianopizarro/openshift-integration-operator:v0.9.0
+                image: quay.io/maximilianopizarro/openshift-integration-operator:v0.9.1
                 imagePullPolicy: Always
                 ports:
                 - containerPort: 8080
@@ -548,7 +548,7 @@ spec:
                 - name: KAOTO_ENABLED
                   value: "true"
                 - name: KAOTO_IMAGE
-                  value: quay.io/maximilianopizarro/kaoto-bridge:v0.9.0
+                  value: quay.io/maximilianopizarro/kaoto-bridge:v0.9.1
                 - name: KAOTO_REPLICAS
                   value: "1"
                 - name: OTEL_COLLECTOR_ENABLED
@@ -570,21 +570,21 @@ spec:
                 - name: FLOW_CATALOG_CONFIG_MAP_KEY
                   value: flow-catalog.json
                 - name: EPHEMERAL_CAMEL_WORKER_IMAGE
-                  value: quay.io/maximilianopizarro/camel-worker-core:v0.9.0
+                  value: quay.io/maximilianopizarro/camel-worker-core:v0.9.1
                 - name: EPHEMERAL_CAMEL_WORKER_MESSAGING_IMAGE
-                  value: quay.io/maximilianopizarro/camel-worker-messaging:v0.9.0
+                  value: quay.io/maximilianopizarro/camel-worker-messaging:v0.9.1
                 - name: EPHEMERAL_CAMEL_WORKER_HTTP_IMAGE
-                  value: quay.io/maximilianopizarro/camel-worker-http:v0.9.0
+                  value: quay.io/maximilianopizarro/camel-worker-http:v0.9.1
                 - name: EPHEMERAL_CAMEL_WORKER_DATA_IMAGE
-                  value: quay.io/maximilianopizarro/camel-worker-data:v0.9.0
+                  value: quay.io/maximilianopizarro/camel-worker-data:v0.9.1
                 - name: EPHEMERAL_CAMEL_WORKER_CLOUD_IMAGE
-                  value: quay.io/maximilianopizarro/camel-worker-cloud:v0.9.0
+                  value: quay.io/maximilianopizarro/camel-worker-cloud:v0.9.1
                 - name: EPHEMERAL_CAMEL_WORKER_AI_IMAGE
-                  value: quay.io/maximilianopizarro/camel-worker-ai:v0.9.0
+                  value: quay.io/maximilianopizarro/camel-worker-ai:v0.9.1
                 - name: EPHEMERAL_CAMEL_WORKER_FULL_IMAGE
-                  value: quay.io/maximilianopizarro/camel-worker-full:v0.9.0
+                  value: quay.io/maximilianopizarro/camel-worker-full:v0.9.1
                 - name: EPHEMERAL_CAMEL_WORKER_TEST_IMAGE
-                  value: quay.io/maximilianopizarro/camel-test-runner:v0.9.0
+                  value: quay.io/maximilianopizarro/camel-test-runner:v0.9.1
                 volumeMounts:
                 - name: tls-certs
                   mountPath: /etc/tls
@@ -633,7 +633,7 @@ spec:
             spec:
               containers:
               - name: console-plugin
-                image: quay.io/maximilianopizarro/integration-console-plugin:v0.9.0
+                image: quay.io/maximilianopizarro/integration-console-plugin:v0.9.1
                 imagePullPolicy: Always
                 ports:
                 - containerPort: 9443
@@ -707,29 +707,29 @@ spec:
   provider:
     name: maximilianoPizarro
     url: https://github.com/maximilianoPizarro
-  version: 0.9.0
+  version: 0.9.1
   relatedImages:
   - name: operator
-    image: quay.io/maximilianopizarro/openshift-integration-operator:v0.9.0
+    image: quay.io/maximilianopizarro/openshift-integration-operator:v0.9.1
   - name: console-plugin
-    image: quay.io/maximilianopizarro/integration-console-plugin:v0.9.0
+    image: quay.io/maximilianopizarro/integration-console-plugin:v0.9.1
   - name: kaoto-bridge
-    image: quay.io/maximilianopizarro/kaoto-bridge:v0.9.0
+    image: quay.io/maximilianopizarro/kaoto-bridge:v0.9.1
   - name: camel-worker-core
-    image: quay.io/maximilianopizarro/camel-worker-core:v0.9.0
+    image: quay.io/maximilianopizarro/camel-worker-core:v0.9.1
   - name: camel-worker-messaging
-    image: quay.io/maximilianopizarro/camel-worker-messaging:v0.9.0
+    image: quay.io/maximilianopizarro/camel-worker-messaging:v0.9.1
   - name: camel-worker-http
-    image: quay.io/maximilianopizarro/camel-worker-http:v0.9.0
+    image: quay.io/maximilianopizarro/camel-worker-http:v0.9.1
   - name: camel-worker-data
-    image: quay.io/maximilianopizarro/camel-worker-data:v0.9.0
+    image: quay.io/maximilianopizarro/camel-worker-data:v0.9.1
   - name: camel-worker-cloud
-    image: quay.io/maximilianopizarro/camel-worker-cloud:v0.9.0
+    image: quay.io/maximilianopizarro/camel-worker-cloud:v0.9.1
   - name: camel-worker-ai
-    image: quay.io/maximilianopizarro/camel-worker-ai:v0.9.0
+    image: quay.io/maximilianopizarro/camel-worker-ai:v0.9.1
   - name: camel-worker-full
-    image: quay.io/maximilianopizarro/camel-worker-full:v0.9.0
+    image: quay.io/maximilianopizarro/camel-worker-full:v0.9.1
   - name: camel-yaml-worker
-    image: quay.io/maximilianopizarro/camel-yaml-worker:v0.9.0
+    image: quay.io/maximilianopizarro/camel-yaml-worker:v0.9.1
   - name: camel-test-runner
-    image: quay.io/maximilianopizarro/camel-test-runner:v0.9.0
+    image: quay.io/maximilianopizarro/camel-test-runner:v0.9.1

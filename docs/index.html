@@ -28,7 +28,7 @@
       </p>
       <p class="badge-row">
         <span class="badge">Apache 2.0</span>
-        <a href="https://github.com/maximilianoPizarro/openshift-integration-operator/releases/latest" class="badge badge--version" data-site-version-badge>v0.9.0</a>
+        <a href="https://github.com/maximilianoPizarro/openshift-integration-operator/releases/latest" class="badge badge--version" data-site-version-badge>v0.9.1</a>
         <span class="badge">OpenShift 4.14 – 5.0</span>
         <span class="badge">OperatorHub &amp; Artifact Hub</span>
       </p>
@@ -106,7 +106,7 @@
     <div class="home-content">
     <section id="whats-new">
       <div class="container">
-        <span class="section-eyebrow">Release <span data-site-version-badge>v0.9.0</span> · December 2026</span>
+        <span class="section-eyebrow">Release <span data-site-version-badge>v0.9.1</span> · December 2026</span>
         <h2>Runs on OpenShift 5.0, designs without leaving the console</h2>
         <p class="section-lead">
           The console plugin moves to Console SDK 4.22, the Kaoto canvas loads and saves the custom
@@ -126,8 +126,8 @@
             <p>Provider, URL, organisation, and credentials are managed from the Platform Status page and stored in a ConfigMap and Secret. Passwords are never read back.</p>
           </article>
           <article class="card card--highlight">
-            <h3>Security rebuild</h3>
-            <p>Quarkus <code>3.40.2</code> (Netty ≥ 4.1.140) and Operator SDK <code>7.8.0</code> across the operator and every Camel worker image, on refreshed UBI 9 bases.</p>
+            <h3>Red Hat Hardened Images</h3>
+            <p>Camel workers, Kaoto bridge, and the console plugin run on <a href="https://images.redhat.com" target="_blank" rel="noopener noreferrer">Red Hat Hardened Images</a> (<code>hi/openjdk</code>, <code>hi/nodejs</code>, <code>hi/static</code>) — CIS-hardened, distroless, and smaller than classic UBI runtimes. Quarkus <code>3.40.2</code> / Operator SDK <code>7.8.0</code> throughout.</p>
           </article>
           <article class="card card--highlight">
             <h3>Camel 4.22 catalog</h3>
@@ -397,7 +397,7 @@
         <h2>Quick Start</h2>
         <p class="section-lead">Evaluators: <a href="quickstart.html#track-a">Track A — 10 minutes with ephemeral</a>. Production: <a href="quickstart.html#track-b">Track B — full GitOps stack</a>.</p>
         <pre><code data-version-inject><span class="comment"># Install from Quay (OLM)</span>
-operator-sdk run bundle quay.io/maximilianopizarro/openshift-integration-operator-bundle:v0.9.0 \
+operator-sdk run bundle quay.io/maximilianopizarro/openshift-integration-operator-bundle:v0.9.1 \
   --namespace openshift-integration \
   --install-mode AllNamespaces \
   --timeout 10m
@@ -498,21 +498,21 @@ oc get integrationflow ephemeral-camel-demo -n openshift-integration -w</code></
         </div>
 
         <pre><code data-version-inject><span class="comment"># Default (all domains — 80+ extensions)</span>
-quay.io/maximilianopizarro/camel-worker-full:v0.9.0
+quay.io/maximilianopizarro/camel-worker-full:v0.9.1
 
 <span class="comment"># Domain-specific (smaller, faster startup)</span>
-quay.io/maximilianopizarro/camel-worker-core:v0.9.0        <span class="comment"># timer, log, direct, seda, bean</span>
-quay.io/maximilianopizarro/camel-worker-messaging:v0.9.0   <span class="comment"># kafka, amqp, jms, mqtt, nats</span>
-quay.io/maximilianopizarro/camel-worker-http:v0.9.0        <span class="comment"># platform-http, rest, graphql, grpc</span>
-quay.io/maximilianopizarro/camel-worker-data:v0.9.0        <span class="comment"># sql, jdbc, mongodb, file, ftp</span>
-quay.io/maximilianopizarro/camel-worker-cloud:v0.9.0       <span class="comment"># aws2-s3/sqs/sns, azure, google</span>
-quay.io/maximilianopizarro/camel-worker-ai:v0.9.0          <span class="comment"># langchain4j-chat, djl</span></code></pre>
+quay.io/maximilianopizarro/camel-worker-core:v0.9.1        <span class="comment"># timer, log, direct, seda, bean</span>
+quay.io/maximilianopizarro/camel-worker-messaging:v0.9.1   <span class="comment"># kafka, amqp, jms, mqtt, nats</span>
+quay.io/maximilianopizarro/camel-worker-http:v0.9.1        <span class="comment"># platform-http, rest, graphql, grpc</span>
+quay.io/maximilianopizarro/camel-worker-data:v0.9.1        <span class="comment"># sql, jdbc, mongodb, file, ftp</span>
+quay.io/maximilianopizarro/camel-worker-cloud:v0.9.1       <span class="comment"># aws2-s3/sqs/sns, azure, google</span>
+quay.io/maximilianopizarro/camel-worker-ai:v0.9.1          <span class="comment"># langchain4j-chat, djl</span></code></pre>
         <h4>Override auto-selection</h4>
         <pre><code data-version-inject>spec:
   deploymentMode: EPHEMERAL
   ephemeral:
     ttlSeconds: 3600
-    workerImage: quay.io/maximilianopizarro/camel-worker-messaging:v0.9.0</code></pre>
+    workerImage: quay.io/maximilianopizarro/camel-worker-messaging:v0.9.1</code></pre>
 
         <details style="margin-top: 1rem;">
           <summary><strong>Full Worker — Included Extensions</strong></summary>

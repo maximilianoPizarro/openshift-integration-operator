@@ -1,0 +1,223 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+annotations:
+  artifacthub.io/changes: |
+    - kind: security
+      description: Camel workers, Kaoto bridge, and console plugin run on Red Hat Hardened Images (hi/openjdk, hi/nodejs, hi/static) — CIS-hardened, distroless, smaller attack surface
+    - kind: added
+      description: Helm chart packages are PGP-signed (provenance .prov) for the Artifact Hub Signed badge; public key at helm-sign-key.asc
+    - kind: fixed
+      description: Kaoto property form stays open while typing (code:updated echo skip + embed MSG_LOAD lock)
+    - kind: changed
+      description: Integration Flows list defaults to all namespaces; create flow uses the Namespace field
+    - kind: changed
+      description: Faster Quay CI — worker matrix scheduling, layer cache, shared Dockerfile.jvm
+    - kind: fixed
+      description: Console dynamic plugin migrated to OpenShift Console SDK 4.22 for OpenShift 5.0 compatibility (React 18, react-router 7)
+    - kind: security
+      description: Quarkus 3.40.2 / Netty security rebuild for operator and Camel worker images
+    - kind: changed
+      description: Release v0.9.1 image tags for operator, console plugin, kaoto-bridge, and all ephemeral workers
+    - kind: changed
+      description: Helm chart and Artifact Hub logo updated to match GitHub Pages branding (OpenShift + Helm + Camel)
+    - kind: added
+      description: Full worker image list in artifacthub.io/images for Trivy scans (core, messaging, http, data, cloud, ai, full, yaml, test-runner)
+    - kind: added
+      description: GitHub Pages security dashboard with per-image vulnerability breakdown from Artifact Hub
+    - kind: changed
+      description: Console plugin uses manual Refresh instead of aggressive auto-polling on list and overview pages
+    - kind: added
+      description: OperatorHub and Artifact Hub links with security report on docs and README
+    - kind: added
+      description: Domain-specific ephemeral worker images (core, messaging, http, data, cloud, ai, full) with auto-selection
+    - kind: added
+      description: External Secrets Operator template and secrets provider configuration
+    - kind: added
+      description: Catalog validation CI job and Java 17/21 build matrix
+    - kind: changed
+      description: Console plugin served by Go static server (golang runtime label)
+    - kind: added
+      description: Five integration types — Camel Route, Kamelet, Pipe, Test, SonataFlow
+    - kind: added
+      description: Multi-provider Git support — Gitea, GitHub, GitLab with auto-detection
+    - kind: added
+      description: Visual flow diagram with branching logic (choice, multicast, doTry) and click-to-YAML
+    - kind: added
+      description: Embedded SonataFlow Management Console for workflow monitoring
+    - kind: added
+      description: Console plugin search, filters, pagination, and resource links (Pods, Pipelines, ArgoCD)
+    - kind: added
+      description: Tekton Pipeline template (git-clone, maven, buildah) with workspace bindings
+    - kind: added
+      description: OpenTelemetry Collector deployment and operator integration
+    - kind: added
+      description: Camel BOM dependency management in scaffolded worker pom.xml
+    - kind: added
+      description: 9 production-ready example IntegrationFlows including ephemeral Quick Try
+    - kind: added
+      description: Ephemeral Quick Try mode — deploy without Git, TTL extend, promote to GitOps
+    - kind: added
+      description: Console plugin served from Deployment on port 9443 with backend proxy integration-console-plugin
+    - kind: added
+      description: Flow Logs tab — live worker pod logs via operator REST API
+    - kind: fixed
+      description: Operator HTTPS on port 8443 with serving cert for console plugin backend proxy (fixes 502 on logs/telemetry/lifecycle)
+    - kind: added
+      description: GitUrlResolver rewrites placeholder git hosts to configured provider URLs
+    - kind: added
+      description: MCP Bridge for AI tool discovery and invocation
+    - kind: added
+      description: HPA v2 worker autoscaling with configurable thresholds
+    - kind: added
+      description: SonataFlow CR auto-deployment to OpenShift Serverless Logic operator (kogito-bpm)
+    - kind: added
+      description: Git sync on flow modification — Save pushes design changes to Git immediately
+    - kind: added
+      description: Platform Status dashboard — real-time health checks for Operator, Kaoto, Gitea, ArgoCD, Tekton, OTel
+    - kind: added
+      description: Flow Overview dashboard — KPI cards, flow distribution by type/phase, recent builds
+    - kind: added
+      description: Pause/Resume/Stop lifecycle controls, circuit breaker toggle, scheduled execution
+    - kind: added
+      description: Declarative retry policy and circuit breaker configuration in IntegrationFlow spec
+    - kind: added
+      description: PrometheusRule auto-generation for per-flow alerting
+    - kind: added
+      description: RBAC for SonataFlow CRs, PrometheusRules, CronJobs, and ApplicationSets
+    - kind: added
+      description: values.schema.json for Helm chart validation and IDE autocompletion
+  artifacthub.io/containsSecurityUpdates: "true"
+  artifacthub.io/crds: |
+    - kind: IntegrationFlow
+      version: v1alpha1
+      name: integrationflows.platform.io
+      displayName: Integration Flow
+      description: Defines an integration workflow using Apache Camel or SonataFlow engine with Kaoto visual design
+  artifacthub.io/crdsExamples: |
+    - apiVersion: platform.io/v1alpha1
+      kind: IntegrationFlow
+      metadata:
+        name: sample-camel-flow
+      spec:
+        engine: CAMEL
+        gitRepository: https://gitea.example.com/demo/sample-camel-worker.git
+        branch: main
+        targeting:
+          strategy: explicit
+          clusters:
+            - local
+        kaotoDesign: |
+          - route:
+              from:
+                uri: timer:tick
+                parameters:
+                  period: 5000
+                steps:
+                  - log:
+                      message: "Hello from IntegrationFlow"
+  artifacthub.io/images: |
+    - name: operator
+      image: quay.io/maximilianopizarro/openshift-integration-operator:v0.9.1
+    - name: console-plugin
+      image: quay.io/maximilianopizarro/integration-console-plugin:v0.9.1
+    - name: kaoto-bridge
+      image: quay.io/maximilianopizarro/kaoto-bridge:v0.9.1
+    - name: camel-worker-core
+      image: quay.io/maximilianopizarro/camel-worker-core:v0.9.1
+    - name: camel-worker-messaging
+      image: quay.io/maximilianopizarro/camel-worker-messaging:v0.9.1
+    - name: camel-worker-http
+      image: quay.io/maximilianopizarro/camel-worker-http:v0.9.1
+    - name: camel-worker-data
+      image: quay.io/maximilianopizarro/camel-worker-data:v0.9.1
+    - name: camel-worker-cloud
+      image: quay.io/maximilianopizarro/camel-worker-cloud:v0.9.1
+    - name: camel-worker-ai
+      image: quay.io/maximilianopizarro/camel-worker-ai:v0.9.1
+    - name: camel-worker-full
+      image: quay.io/maximilianopizarro/camel-worker-full:v0.9.1
+    - name: camel-yaml-worker
+      image: quay.io/maximilianopizarro/camel-yaml-worker:v0.9.1
+    - name: camel-test-runner
+      image: quay.io/maximilianopizarro/camel-test-runner:v0.9.1
+  artifacthub.io/license: Apache-2.0
+  artifacthub.io/links: |
+    - name: Documentation
+      url: https://maximilianopizarro.github.io/openshift-integration-operator/
+    - name: Architecture
+      url: https://maximilianopizarro.github.io/openshift-integration-operator/architecture.html
+    - name: Quick Start
+      url: https://maximilianopizarro.github.io/openshift-integration-operator/quickstart.html
+    - name: OperatorHub
+      url: https://operatorhub.io/operator/openshift-integration-operator
+    - name: Security report
+      url: https://artifacthub.io/packages/helm/openshift-integration-operator/openshift-integration-operator?tab=security-report
+    - name: Vulnerability dashboard
+      url: https://maximilianopizarro.github.io/openshift-integration-operator/security.html
+    - name: Source Code
+      url: https://github.com/maximilianoPizarro/openshift-integration-operator
+  artifacthub.io/operator: "true"
+  artifacthub.io/operatorCapabilities: Basic Install
+  artifacthub.io/prerelease: "false"
+  artifacthub.io/recommendations: |
+    - url: https://artifacthub.io/packages/helm/openshift-gitops/openshift-gitops
+    - url: https://artifacthub.io/packages/helm/tektoncd/tekton-pipelines
+  artifacthub.io/signKey: |
+    fingerprint: 1B8FB27C2CDC7F3AEC9A4167508438248AB1BAF2
+    url: https://maximilianopizarro.github.io/openshift-integration-operator/helm-sign-key.asc
+apiVersion: v2
+appVersion: 0.9.1
+description: The missing lifecycle layer for Apache Camel on OpenShift — design visually,
+  deploy with GitOps, observe in real time. Apache Camel + SonataFlow with Kaoto designer,
+  GitOps, MCP/AI, and OpenTelemetry.
+home: https://maximilianopizarro.github.io/openshift-integration-operator/
+icon: https://maximilianopizarro.github.io/openshift-integration-operator/images/chart-icon.png
+keywords:
+- - openshift
+- - kubernetes
+- - operator
+- - camel
+- - apache-camel
+- - sonataflow
+- - integration
+- - kaoto
+- - workflow
+- - gitops
+- - tekton
+- - argocd
+- - mcp
+- - ai
+- - opentelemetry
+- - camel-k
+- - integration-platform
+- - gitops
+kubeVersion: '>=1.27.0-0'
+maintainers:
+- - name: maximilianoPizarro
+  url: https://github.com/maximilianoPizarro
+name: openshift-integration-operator
+sources:
+- - https://github.com/maximilianoPizarro/openshift-integration-operator
+type: application
+version: 0.9.1
+
+...
+files:
+  openshift-integration-operator-0.9.1.tgz: sha256:489d764924fb84060a22d0a066e2acaa5a79d97a98d3d8881f99054e8d0ed98c
+-----BEGIN PGP SIGNATURE-----
+
+wsFcBAEBCgAQBQJrIYwrCRBQhDgkirG68gAAKYgQAEXbtPsuqiPYw5sAtCZ3MEPg
+mlTqSs6zG7Om2bAW/O3860vrF5SV3kVa8y1a0u1fp9dUQy/luCFHLMg2SmK7YdxK
+jxRQxN5qLbVn2Hc/7PCt1e9iel0R/nBWnY2Jwfx63bqqz8DVgm0e7KskSv7+ZORy
+rVJuNShcsFKTmUKCO2AqJ/gq/eRSL600z65/SAy4EpRILGjxc3LWAikBoYruGfjB
+IWscupCkAL6fA+r2j3qcIJCctB3fLVOkPUMqT0r/jFov4869dqUiSpEkYp39uoKK
+6x/zyhaE2TDANFNJQ89ZUMy9pZOer/MTRDUmAtc2nclaES8ZV8wzdWuUw3gXzXzL
+Nv5W4yL7ynp+hrZlGe4hUyYoTZC3qEYJdWj1l7dIwJvVCjB0asF8sxA1GUlaUMph
+r3aoCR+R3Y26BCP+5UyqGnica9/pBQ52F4dPqUQptW4zQp9WjBOxKCfAfJJndQJu
+U2DQ5N4Hek93vHPAP4g57DKKLY+O2yKAxZE1MLOF/ccfkhZGwKgrNA6cDJ8uoGZu
+dIV2O7YLWXjEmmrEe7Mc+zX+GGbY2B8fIRvAO13+RsY0TOLDOKJNMYgmv8ySmKlg
+3vVXoULz6YhPZtj7PAOscDbNuGpmW9oVHAK6daYl5Qi0GuaRdsqcpJ+HIJEkw0l1
+5TkZaJ+8P+4VUulmXSmQ
+=MO6V
+-----END PGP SIGNATURE-----

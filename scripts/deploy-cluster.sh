@@ -4,7 +4,7 @@ set -euo pipefail
 
 NAMESPACE="${NAMESPACE:-openshift-integration}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-VERSION_TAG="${VERSION_TAG:-v0.9.0}"
+VERSION_TAG="${VERSION_TAG:-v0.9.1}"
 
 echo "==> Deploying from Quay (${VERSION_TAG})..."
 helm upgrade --install openshift-integration-operator \

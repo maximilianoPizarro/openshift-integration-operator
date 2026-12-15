@@ -7,13 +7,13 @@ releases" table on [security.html](../security.html).
 Generate one with:
 
 ```bash
-gh workflow run security-scan.yml -f version=0.9.0
+gh workflow run security-scan.yml -f version=0.9.1
 ```
 
 Or locally, with `trivy` and `jq` on PATH:
 
 ```bash
-scripts/generate-security-scan.sh 0.9.0
+scripts/generate-security-scan.sh 0.9.1
 ```
 
 ## Why these files exist
@@ -29,8 +29,8 @@ committed files.
 
 ```json
 {
-  "version": "0.9.0",
-  "tag": "v0.9.0",
+  "version": "0.9.1",
+  "tag": "v0.9.1",
   "scannedAt": "2026-12-15T18:00:00Z",
   "images": {
     "camel-worker-core": [

@@ -533,8 +533,53 @@ jobs:
           sudo mv /tmp/linux-amd64/helm /usr/local/bin/helm
           helm version --short
 
+      # Artifact Hub shows the "Signed" badge when the chart repo publishes a
+      # .tgz.prov provenance file and Chart.yaml has artifacthub.io/signKey.
+      - name: Import Helm chart signing key
+        env:
+          HELM_GPG_PRIVATE_KEY: ${{ secrets.HELM_GPG_PRIVATE_KEY }}
+          HELM_GPG_PASSPHRASE: ${{ secrets.HELM_GPG_PASSPHRASE }}
+        run: |
+          if [ -z "${HELM_GPG_PRIVATE_KEY}" ]; then
+            echo "HELM_GPG_PRIVATE_KEY not set — packaging unsigned"
+            echo "SIGN_CHART=false" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          export GNUPGHOME="${RUNNER_TEMP}/oio-gnupg"
+          mkdir -p "$GNUPGHOME"
+          chmod 700 "$GNUPGHOME"
+          printf '%s\n' "$HELM_GPG_PRIVATE_KEY" | gpg --batch --import
+          # Helm --key matches the OpenPGP UID name, not the key id / fingerprint.
+          KEY_NAME="OpenShift Integration Operator Release"
+          KEY_FPR="$(gpg --list-secret-keys --with-colons | awk -F: '/^fpr:/ {print $10; exit}')"
+          echo "${HELM_GPG_PASSPHRASE}" > "${RUNNER_TEMP}/oio-gpg-pass"
+          chmod 600 "${RUNNER_TEMP}/oio-gpg-pass"
+          gpg --batch --yes --pinentry-mode loopback \
+            --passphrase-file "${RUNNER_TEMP}/oio-gpg-pass" \
+            --export-secret-keys "$KEY_FPR" > "${GNUPGHOME}/secring.gpg"
+          echo "SIGN_CHART=true" >> "$GITHUB_ENV"
+          echo "HELM_KEY_NAME=$KEY_NAME" >> "$GITHUB_ENV"
+          echo "GNUPGHOME=$GNUPGHOME" >> "$GITHUB_ENV"
+          echo "Imported signing key $KEY_FPR ($KEY_NAME)"
+
       - name: Package Helm chart
-        run: helm package helm/openshift-integration-operator --destination docs/
+        env:
+          HELM_GPG_PASSPHRASE: ${{ secrets.HELM_GPG_PASSPHRASE }}
+        run: |
+          if [ "${SIGN_CHART:-false}" = "true" ]; then
+            export GNUPGHOME
+            printf '%s\n' "$HELM_GPG_PASSPHRASE" > "${RUNNER_TEMP}/oio-gpg-pass"
+            chmod 600 "${RUNNER_TEMP}/oio-gpg-pass"
+            helm package helm/openshift-integration-operator \
+              --destination docs/ \
+              --sign \
+              --key "${HELM_KEY_NAME}" \
+              --keyring "${GNUPGHOME}/secring.gpg" \
+              --passphrase-file "${RUNNER_TEMP}/oio-gpg-pass"
+            ls -la docs/openshift-integration-operator-*.tgz*
+          else
+            helm package helm/openshift-integration-operator --destination docs/
+          fi
 
       - name: Update Helm repo index
         run: helm repo index docs/ --url https://maximilianopizarro.github.io/openshift-integration-operator/

@@ -1,7 +1,7 @@
 operator:
   image:
     repository: quay.io/maximilianopizarro/openshift-integration-operator
-    tag: v0.9.0
+    tag: v0.9.1
     pullPolicy: IfNotPresent
   replicas: 1
   resources:
@@ -109,7 +109,7 @@ kaoto:
   routeHost: ""
   image:
     repository: quay.io/maximilianopizarro/kaoto-bridge
-    tag: v0.9.0
+    tag: v0.9.1
   replicas: 1
   resources:
     requests:
@@ -123,7 +123,7 @@ consolePlugin:
   enabled: true
   image:
     repository: quay.io/maximilianopizarro/integration-console-plugin
-    tag: v0.9.0
+    tag: v0.9.1
   replicas: 1
 
 sonataflow:
@@ -142,14 +142,14 @@ ephemeral:
   defaultTtlSeconds: 3600
   maxTtlSeconds: 86400
   preferFullWorker: false
-  camelWorkerImage: quay.io/maximilianopizarro/camel-worker-core:v0.9.0
-  camelWorkerMessagingImage: quay.io/maximilianopizarro/camel-worker-messaging:v0.9.0
-  camelWorkerHttpImage: quay.io/maximilianopizarro/camel-worker-http:v0.9.0
-  camelWorkerDataImage: quay.io/maximilianopizarro/camel-worker-data:v0.9.0
-  camelWorkerCloudImage: quay.io/maximilianopizarro/camel-worker-cloud:v0.9.0
-  camelWorkerAiImage: quay.io/maximilianopizarro/camel-worker-ai:v0.9.0
-  camelWorkerFullImage: quay.io/maximilianopizarro/camel-worker-full:v0.9.0
-  camelTestImage: quay.io/maximilianopizarro/camel-test-runner:v0.9.0
+  camelWorkerImage: quay.io/maximilianopizarro/camel-worker-core:v0.9.1
+  camelWorkerMessagingImage: quay.io/maximilianopizarro/camel-worker-messaging:v0.9.1
+  camelWorkerHttpImage: quay.io/maximilianopizarro/camel-worker-http:v0.9.1
+  camelWorkerDataImage: quay.io/maximilianopizarro/camel-worker-data:v0.9.1
+  camelWorkerCloudImage: quay.io/maximilianopizarro/camel-worker-cloud:v0.9.1
+  camelWorkerAiImage: quay.io/maximilianopizarro/camel-worker-ai:v0.9.1
+  camelWorkerFullImage: quay.io/maximilianopizarro/camel-worker-full:v0.9.1
+  camelTestImage: quay.io/maximilianopizarro/camel-test-runner:v0.9.1
   camelK:
     detect: true
 

@@ -42,7 +42,7 @@ operator-sdk bundle validate ./bundle
 
 operator-sdk cleanup openshift-integration-operator -n openshift-integration
 
-operator-sdk run bundle quay.io/maximilianopizarro/openshift-integration-operator-bundle:v0.9.0 \
+operator-sdk run bundle quay.io/maximilianopizarro/openshift-integration-operator-bundle:v0.9.1 \
   --namespace openshift-integration \
   --install-mode AllNamespaces \
   --timeout 10m
@@ -114,8 +114,8 @@ helm repo update</code></pre>
   helm/openshift-integration-operator \
   --namespace openshift-integration \
   --create-namespace \
-  --set operator.image.tag=v0.9.0 \
-  --set consolePlugin.image.tag=v0.9.0 \
+  --set operator.image.tag=v0.9.1 \
+  --set consolePlugin.image.tag=v0.9.1 \
   --set gitea.password='your-gitea-password' \
   --set tekton.approvalEnabled=false</code></pre>
         <p>Optional worker scaling:</p>
@@ -123,8 +123,8 @@ helm repo update</code></pre>
   helm/openshift-integration-operator \
   --namespace openshift-integration \
   --create-namespace \
-  --set operator.image.tag=v0.9.0 \
-  --set consolePlugin.image.tag=v0.9.0 \
+  --set operator.image.tag=v0.9.1 \
+  --set consolePlugin.image.tag=v0.9.1 \
   --set workers.maxReplicas=20 \
   --set gitea.password='your-gitea-password'</code></pre>
       </section>
@@ -148,8 +148,8 @@ helm repo update</code></pre>
   helm/openshift-integration-operator \
   --namespace openshift-integration \
   --create-namespace \
-  --set operator.image.tag=v0.9.0 \
-  --set consolePlugin.image.tag=v0.9.0 \
+  --set operator.image.tag=v0.9.1 \
+  --set consolePlugin.image.tag=v0.9.1 \
   --set secrets.provider=external-secrets \
   --set secrets.externalSecrets.enabled=true \
   --set secrets.externalSecrets.secretStoreRef=cluster-secret-store \
@@ -166,7 +166,7 @@ helm repo update</code></pre>
         <pre><code>oc get externalsecret integration-git-basic-auth -n openshift-integration
 oc get secret integration-git-basic-auth -n openshift-integration
 
-# Since v0.9.0 the operator consumes credentials through envFrom, not individual env vars
+# Since v0.9.1 the operator consumes credentials through envFrom, not individual env vars
 oc get deploy openshift-integration-operator -n openshift-integration \
   -o jsonpath='{.spec.template.spec.containers[0].envFrom}{"\n"}'</code></pre>
         <div class="note">

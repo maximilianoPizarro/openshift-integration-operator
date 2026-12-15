@@ -75,6 +75,33 @@
           <li><strong>Ephemeral workers</strong> — tiered Camel images selected by route components; only the matching worker runs per flow.</li>
           <li><strong>Testing</strong> — <code>camel-test-runner</code> for <code>CAMEL_TEST</code> IntegrationFlows.</li>
         </ul>
+        <h3>Red Hat Hardened Images (from v0.9.1)</h3>
+        <p class="section-lead">
+          Worker, Kaoto bridge, and console plugin <em>runtime</em> stages use
+          <a href="https://images.redhat.com" target="_blank" rel="noopener noreferrer">Red Hat Hardened Images</a>
+          (<code>registry.access.redhat.com/hi/*</code>) — the same registry as UBI, no subscription.
+          They are CIS-benchmark hardened at build time and distroless (no shell in the final image).
+        </p>
+        <ul>
+          <li><strong>Workers</strong> — <code>hi/openjdk:21-runtime</code> (default user <code>65532</code>). Verify with <code>podman image inspect … --format 'User={{.Config.User}}'</code>.</li>
+          <li><strong>Kaoto bridge / console plugin</strong> — Node build on <code>hi/nodejs</code>, static serve on <code>hi/static</code> (or equivalent Go static binary).</li>
+          <li><strong>Trade-off</strong> — <code>oc rsh</code> into those pods no longer works; use <code>oc logs</code> or the operator logs API.</li>
+          <li><strong>Override</strong> — pin any image with <code>spec.ephemeral.workerImage</code> on an IntegrationFlow (EPHEMERAL mode).</li>
+        </ul>
+        <h3>Signed Helm chart</h3>
+        <p>
+          Chart packages on this site include a Helm provenance file (<code>.tgz.prov</code>).
+          The public signing key is
+          <a href="helm-sign-key.asc"><code>helm-sign-key.asc</code></a>
+          (fingerprint <code>1B8FB27C2CDC7F3AEC9A4167508438248AB1BAF2</code>).
+          Artifact Hub shows the <strong>Signed</strong> badge when the provenance file and
+          <code>artifacthub.io/signKey</code> annotation are present.
+        </p>
+        <pre><code>curl -fsSL https://maximilianopizarro.github.io/openshift-integration-operator/helm-sign-key.asc \
+  | gpg --dearmor > /tmp/oio-pubring.gpg
+helm repo add oio https://maximilianopizarro.github.io/openshift-integration-operator
+helm pull oio/openshift-integration-operator --version 0.9.1 \
+  --verify --keyring /tmp/oio-pubring.gpg</code></pre>
         <p>
           Artifact Hub scans up to <strong>15 images</strong> per chart version. This project lists <strong>11</strong> Quay images under the release tag.
           After a new Helm release, allow up to ~1 hour for Artifact Hub to index and generate the first report.
@@ -108,7 +135,7 @@ spec:
       quarkus.langchain4j.openai.api-key: "${OPENAI_API_KEY}"</code></pre>
         <p>GitOps operator credentials (dev only): <code>--set gitea.password=...</code> creates <code>integration-git-basic-auth</code>.</p>
         <div class="note">
-          <strong>Since v0.9.0:</strong> the operator consumes Git credentials from Secret
+          <strong>Since v0.9.1:</strong> the operator consumes Git credentials from Secret
           <code>integration-git-basic-auth</code> and non-secret settings from ConfigMap
           <code>integration-platform-git</code> via <code>envFrom</code>, instead of inline
           Deployment <code>env:</code> values. The secret is also writable through

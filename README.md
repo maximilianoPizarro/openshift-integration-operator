@@ -42,20 +42,20 @@
 
 | | |
 |---|---|
-| **Current release** | `v0.9.0` — Helm chart `0.9.0` |
+| **Current release** | `v0.9.1` — Helm chart `0.9.1` |
 | **Supported platforms** | OpenShift 4.14 → 5.0 (Console SDK 4.22 plugin), Kubernetes ≥ 1.27 |
 | **Runtime** | Quarkus 3.40.2, Camel Quarkus, Java 17 bytecode on a Java 21 runtime |
 | **Distribution** | [OperatorHub](https://operatorhub.io/operator/openshift-integration-operator) · [Artifact Hub](https://artifacthub.io/packages/helm/openshift-integration-operator/openshift-integration-operator) · `quay.io/maximilianopizarro/*` |
 | **License** | Apache 2.0 |
 
-## What's new in v0.9.0
+## What's new in v0.9.1
 
 | Area | Change |
 |------|--------|
 | **OpenShift 5.0 support** | Console dynamic plugin rebuilt on Console SDK `4.22` (React 18, `react-router` 7, PatternFly ~6.4, `@console/pluginAPI >=4.22.0-0`). |
 | **Kaoto host bridge** | New `kaoto-bridge` image embeds the Kaoto `RouteVisualization` canvas and syncs `kaotoDesign` with the CR over `postMessage` — no more pasting YAML into the Source tab. |
 | **GitOps settings UI** | `GET/PUT /api/platform/git-settings` reads and writes ConfigMap `integration-platform-git` and Secret `integration-git-basic-auth`. Passwords are never returned. |
-| **Security rebuild** | Quarkus `3.40.2` (Netty ≥ 4.1.140) and quarkus-operator-sdk `7.8.0` across the operator and all nine worker images, on refreshed UBI 9 bases. |
+| **Security rebuild** | Quarkus `3.40.2` / Operator SDK `7.8.0` across the operator and workers. Runtimes use [Red Hat Hardened Images](https://images.redhat.com) (`hi/openjdk`, `hi/nodejs`, `hi/static`). Helm chart packages are PGP-signed for Artifact Hub. |
 | **Camel 4.22 catalog** | 22 new ready-flow templates for schemes already covered by the worker tiers (scheduler, controlbus, AWS SES, NATS, MinIO, and more). |
 | **Console proxy stability** | The `ConsolePlugin` proxy is re-reconciled onto HTTPS 8443 every 60s, removing 502s on logs, telemetry, and lifecycle actions. |
 
@@ -414,7 +414,7 @@ spec:
   deploymentMode: EPHEMERAL
   ephemeral:
     ttlSeconds: 3600
-    workerImage: quay.io/maximilianopizarro/camel-worker-messaging:v0.9.0
+    workerImage: quay.io/maximilianopizarro/camel-worker-messaging:v0.9.1
 ```
 
 This is useful when you know the target domain or want to pin a specific image version. Set `ephemeral.preferFullWorker: true` in operator config to always use the full image globally.
@@ -561,11 +561,11 @@ docker build -f src/main/docker/Dockerfile.jvm \
 
 ```bash
 # Publish (CI or local)
-gh workflow run build-push-quay.yml -f image_tag=v0.9.0
-# or: podman login quay.io && VERSION_TAG=v0.9.0 ./scripts/publish-quay.sh
+gh workflow run build-push-quay.yml -f image_tag=v0.9.1
+# or: podman login quay.io && VERSION_TAG=v0.9.1 ./scripts/publish-quay.sh
 
 operator-sdk cleanup openshift-integration-operator -n openshift-integration
-operator-sdk run bundle quay.io/maximilianopizarro/openshift-integration-operator-bundle:v0.9.0 \
+operator-sdk run bundle quay.io/maximilianopizarro/openshift-integration-operator-bundle:v0.9.1 \
   --namespace openshift-integration \
   --install-mode AllNamespaces \
   --timeout 10m
@@ -582,8 +582,8 @@ helm upgrade --install openshift-integration-operator \
   helm/openshift-integration-operator \
   --namespace openshift-integration \
   --create-namespace \
-  --set operator.image.tag=v0.9.0 \
-  --set consolePlugin.image.tag=v0.9.0 \
+  --set operator.image.tag=v0.9.1 \
+  --set consolePlugin.image.tag=v0.9.1 \
   --set gitea.password='your-gitea-password' \
   --set tekton.approvalEnabled=false
 ```
@@ -658,7 +658,7 @@ quay.io/maximilianopizarro/camel-worker-{core,messaging,http,data,cloud,ai,full}
 quay.io/maximilianopizarro/camel-{yaml-worker,test-runner}:latest
 ```
 
-Version tags (`v0.9.0`) are added on git tag push. Validate flow catalog locally before push:
+Version tags (`v0.9.1`) are added on git tag push. Validate flow catalog locally before push:
 
 ```bash
 node scripts/validate-ready-flows.js
@@ -741,7 +741,7 @@ operator-sdk bundle validate target/bundle/openshift-integration-operator \
 
 # Build bundle image
 docker build -f target/bundle/openshift-integration-operator/bundle.Dockerfile \
-  -t quay.io/yourorg/openshift-integration-operator-bundle:v0.9.0 .
+  -t quay.io/yourorg/openshift-integration-operator-bundle:v0.9.1 .
 ```
 
 ### Required CSV Annotations
@@ -755,13 +755,13 @@ The generated CSV must include these annotations for OperatorHub:
 
 ### Publishing Steps
 1. Fork [community-operators](https://github.com/k8s-operatorhub/community-operators)
-2. Copy bundle to `operators/openshift-integration-operator/0.9.0/` (directory name must match the CSV version)
+2. Copy bundle to `operators/openshift-integration-operator/0.9.1/` (directory name must match the CSV version)
 3. Submit PR — CI validates CSV, CRD ownership, RBAC, and metadata
 4. After merge, operator appears on OperatorHub.io within 24h
 
 ## GitOps Settings
 
-As of v0.9.0 the operator reads its Git provider configuration from cluster resources instead of
+As of v0.9.1 the operator reads its Git provider configuration from cluster resources instead of
 baked-in Deployment environment variables:
 
 | Resource | Holds | Keys |

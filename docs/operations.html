@@ -395,7 +395,7 @@ oc get rolebinding -n openshift-integration | grep pipeline</code></pre>
       <section class="doc-section" id="git-settings">
         <h2>GitOps Settings at Runtime</h2>
         <p>
-          From v0.9.0 the operator reads its Git provider configuration from two cluster resources
+          From v0.9.1 the operator reads its Git provider configuration from two cluster resources
           instead of hard-coded Deployment environment variables. Both are mounted with
           <code>envFrom</code> and marked <code>optional: true</code>, so Helm seeds them at install
           time and operators can change them afterwards without a chart upgrade.
@@ -514,8 +514,8 @@ vault kv put secret/integration-platform/gitlab token='glpat_REPLACE_ME'</code><
   --set secrets.provider=external-secrets \
   --set secrets.externalSecrets.enabled=true \
   --set secrets.externalSecrets.secretStoreRef=cluster-secret-store \
-  --set operator.image.tag=v0.9.0 \
-  --set consolePlugin.image.tag=v0.9.0 \
+  --set operator.image.tag=v0.9.1 \
+  --set consolePlugin.image.tag=v0.9.1 \
   --set git.url=https://gitea.example.com</code></pre>
 
         <h3>Step 5 — Verify</h3>
@@ -699,7 +699,7 @@ oc describe pipelinerun &lt;name&gt; -n openshift-integration</code></pre>
           <h4>7. Ephemeral resources not deleted with IntegrationFlow</h4>
           <p><strong>Cause:</strong> Missing <code>ownerReferences</code> on ephemeral resources (built-in cleanup in current releases).</p>
           <p><strong>Fix:</strong> Upgrade to the latest release from Quay via OLM bundle:</p>
-          <pre><code data-version-inject>operator-sdk run bundle quay.io/maximilianopizarro/openshift-integration-operator-bundle:v0.9.0 \
+          <pre><code data-version-inject>operator-sdk run bundle quay.io/maximilianopizarro/openshift-integration-operator-bundle:v0.9.1 \
   --namespace openshift-integration --install-mode AllNamespaces --timeout 10m</code></pre>
           <p><strong>Verify:</strong> After delete, <code>oc get deploy -l platform.io/ephemeral=true</code> returns no resources.</p>
         </div>

@@ -44,7 +44,7 @@
       
       <div class="faq-item">
         <h3>Which OpenShift versions are supported?</h3>
-        <p>OpenShift 4.14 through 5.0. From v0.9.0 the dynamic console plugin is built against Console SDK <code>4.22</code> (React 18, <code>react-router</code> 7, PatternFly ~6.4), which is what OpenShift 5.0 requires. Earlier releases built against SDK 4.21 / React 17 and fail to load on 5.0 — see <a href="troubleshooting.html">Troubleshooting</a>.</p>
+        <p>OpenShift 4.14 through 5.0. From v0.9.1 the dynamic console plugin is built against Console SDK <code>4.22</code> (React 18, <code>react-router</code> 7, PatternFly ~6.4), which is what OpenShift 5.0 requires. Earlier releases built against SDK 4.21 / React 17 and fail to load on 5.0 — see <a href="troubleshooting.html">Troubleshooting</a>.</p>
       </div>
 
       <div class="faq-item">
@@ -54,7 +54,7 @@
 
       <div class="faq-item">
         <h3>Do I need a Helm upgrade to change the Git provider?</h3>
-        <p>No. Since v0.9.0 the provider, URL, organisation, and credentials live in ConfigMap <code>integration-platform-git</code> and Secret <code>integration-git-basic-auth</code>, editable from the Platform Status page or <code>PUT /api/platform/git-settings</code>. Note that a later <code>helm upgrade</code> re-applies chart values over those changes — see <a href="operations.html#git-settings">GitOps Settings at Runtime</a>.</p>
+        <p>No. Since v0.9.1 the provider, URL, organisation, and credentials live in ConfigMap <code>integration-platform-git</code> and Secret <code>integration-git-basic-auth</code>, editable from the Platform Status page or <code>PUT /api/platform/git-settings</code>. Note that a later <code>helm upgrade</code> re-applies chart values over those changes — see <a href="operations.html#git-settings">GitOps Settings at Runtime</a>.</p>
       </div>
 
       <div class="faq-item">
@@ -70,6 +70,16 @@
       <div class="faq-item">
         <h3>What happens when the TTL expires in Ephemeral mode?</h3>
         <p>The operator automatically deletes the <code>IntegrationFlow</code> CR. Thanks to Kubernetes <code>ownerReferences</code>, all child resources (Deployments, Services, ConfigMaps) are garbage-collected immediately by the cluster.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Can I run a custom worker container instead of the Quay tiers?</h3>
+        <p>Yes, in <strong>EPHEMERAL</strong> mode set <code>spec.ephemeral.workerImage</code> to any Camel Quarkus image that serves your route YAML the same way the stock workers do. Without that field the operator auto-selects <code>camel-worker-core</code> / <code>http</code> / <code>messaging</code> / … from the schemes in <code>kaotoDesign</code>. GitOps mode builds a per-flow image with Tekton instead.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How do I know my iflow uses a Red Hat Hardened Image?</h3>
+        <p>From v0.9.1 the default worker tags on Quay are built <code>FROM registry.access.redhat.com/hi/openjdk:21-runtime</code>. Check the Deployment image tag, then <code>podman image inspect &lt;image&gt; --format 'User={{.Config.User}}'</code> — hardened runtimes report <code>User=65532</code>; classic UBI openjdk runtimes report <code>User=185</code>. Details on the <a href="security.html">Security</a> page.</p>
       </div>
 
       <div class="faq-item">

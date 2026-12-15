@@ -10,7 +10,7 @@ This document records what was **measured**, not what was intended. Rows marked
 | OpenShift | Console SDK | PatternFly | Notes |
 |-----------|-------------|------------|-------|
 | 4.19–4.21 | 4.19–4.21 | 6.x (+ 5.x host) | Previous plugin target (v0.8.x) |
-| 4.22 / 5.0 | **4.22** | **6.4.x only** | Current plugin target (v0.9.0) — React 18 + react-router 7 |
+| 4.22 / 5.0 | **4.22** | **6.4.x only** | Current plugin target (v0.9.1) — React 18 + react-router 7 |
 
 ### Token namespaces
 

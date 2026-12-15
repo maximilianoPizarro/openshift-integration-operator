@@ -69,6 +69,20 @@
       
       <div class="changelog-entry">
         <div class="version-header">
+          <h2>v0.9.1</h2>
+          <span class="date-badge">December 2026</span>
+        </div>
+        <ul>
+          <li><span class="tag tag-fix">Security</span> <strong>Red Hat Hardened Images:</strong> Camel workers on <code>hi/openjdk:21-runtime</code>; Kaoto bridge and console plugin on <code>hi/nodejs</code> + <code>hi/static</code> (distroless, CIS-hardened, ~30% smaller workers).</li>
+          <li><span class="tag tag-feature">Feature</span> <strong>Signed Helm chart:</strong> packages publish with <code>.tgz.prov</code> provenance; Artifact Hub Signed badge via <code>artifacthub.io/signKey</code> and <a href="helm-sign-key.asc">helm-sign-key.asc</a>.</li>
+          <li><span class="tag tag-fix">Fix</span> <strong>Kaoto form:</strong> property form stays open while typing (suppress <code>code:updated</code> echo + embed live-edit lock).</li>
+          <li><span class="tag tag-feature">Feature</span> <strong>Flows UX:</strong> list defaults to all namespaces; create uses the Namespace field; PatternFly 6 token aliases.</li>
+          <li><span class="tag tag-chore">CI</span> <strong>Faster Quay pipeline:</strong> worker matrix scheduling, GHA layer cache, shared <code>workers/Dockerfile.jvm</code>.</li>
+        </ul>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="version-header">
           <h2>v0.9.0</h2>
           <span class="date-badge">December 2026</span>
         </div>
