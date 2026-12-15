@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { SuggestionRegistryProvider } from '@kaoto/forms';
+import { readInitialDesign } from './designHandoff';
 import { InteractiveRouteVisualization } from './InteractiveRouteVisualization';
 
 const MSG_LOAD = 'kaoto-load-design';
@@ -22,9 +23,7 @@ function catalogUrl(): string {
 }
 
 export function App() {
-  const params = new URLSearchParams(window.location.search);
-  const initial = params.get('design') ? decodeURIComponent(params.get('design')!) : '';
-  const [code, setCode] = useState(initial);
+  const [code, setCode] = useState(readInitialDesign());
   const codeRef = useRef(code);
   codeRef.current = code;
 

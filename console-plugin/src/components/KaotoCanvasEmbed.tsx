@@ -58,12 +58,11 @@ const KaotoCanvasEmbed: React.FC<KaotoCanvasEmbedProps> = ({
         return;
       }
       if (data.type === MSG_UPDATE && typeof data.design === 'string') {
-        if (data.live) {
-          onDesignChange(data.design);
-          return;
-        }
         onDesignChange(data.design);
-        setStatus('Design applied from Kaoto');
+        setLastApplied(data.design);
+        if (!data.live) {
+          setStatus('Design applied from Kaoto');
+        }
       }
     };
     window.addEventListener('message', handleMessage);
@@ -100,6 +99,15 @@ const KaotoCanvasEmbed: React.FC<KaotoCanvasEmbedProps> = ({
     }
   }, [kaotoUrl, flowName]);
 
+  const openInNewTab = () => {
+    try {
+      sessionStorage.setItem('kaoto-bridge-design', designRef.current || '');
+    } catch {
+      /* ignore */
+    }
+    window.open(iframeSrc || kaotoUrl, '_blank', 'noopener,noreferrer');
+  };
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height, minHeight: 0, flex: 1 }}>
       <div
@@ -125,10 +133,7 @@ const KaotoCanvasEmbed: React.FC<KaotoCanvasEmbedProps> = ({
         </Button>
         <Button
           variant="link"
-          component="a"
-          href={kaotoUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+          onClick={openInNewTab}
           style={{ fontSize: '12px', marginLeft: 'auto' }}
         >
           Open in new tab ↗
