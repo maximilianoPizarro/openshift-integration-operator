@@ -6,12 +6,12 @@
 
     <groupId>io.platform</groupId>
     <artifactId>openshift-integration-operator</artifactId>
-    <version>0.8.2</version>
+    <version>0.9.0</version>
 
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <quarkus.platform.version>3.36.1</quarkus.platform.version>
+        <quarkus.platform.version>3.40.2</quarkus.platform.version>
         <quarkus.platform.group-id>io.quarkus.platform</quarkus.platform.group-id>
         <quarkus.platform.artifact-id>quarkus-bom</quarkus.platform.artifact-id>
     </properties>
@@ -28,7 +28,7 @@
             <dependency>
                 <groupId>io.quarkiverse.operatorsdk</groupId>
                 <artifactId>quarkus-operator-sdk-bom</artifactId>
-                <version>7.7.5</version>
+                <version>7.8.0</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>

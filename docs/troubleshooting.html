@@ -72,6 +72,21 @@
   <main class="site-main site-main--compact">
     <div class="container">
       
+      <section class="doc-section" id="console-plugin-ocp5">
+        <h2>Console plugin enabled but Integration Platform UI missing (OpenShift 5)</h2>
+        <p><strong>Symptom:</strong> <code>ConsolePlugin</code> exists, the plugin is listed under <code>consoles.operator.openshift.io/cluster</code> <code>spec.plugins</code>, and the plugin pod is Ready — but the Integration Platform nav never appears or the browser console shows Module Federation / React errors.</p>
+        <p><strong>Cause:</strong> OpenShift 5.0 ships Console SDK 4.22 (React 18, react-router 7). Operator releases before <code>v0.9.0</code> built the plugin against SDK 4.21 / React 17, which fails to share modules with the host console.</p>
+        <p><strong>Fix:</strong> Upgrade to operator <code>v0.9.0+</code>, or hotfix the plugin Deployment image to a <code>v0.9.0</code> (or newer SHA) build from Quay while waiting for OperatorHub sync:</p>
+        <pre><code>oc set image deploy/integration-console-plugin \
+  integration-console-plugin=quay.io/maximilianopizarro/integration-console-plugin:v0.9.0 \
+  -n openshift-integration</code></pre>
+        <p>Confirm the served manifest reports <code>"@console/pluginAPI": "&gt;=4.22.0-0"</code>:</p>
+        <pre><code>oc exec -n openshift-integration deploy/integration-console-plugin -- \
+  /usr/local/bin/serve 2>/dev/null || true
+# From a curl debug pod:
+# curl -sk https://integration-console-plugin.openshift-integration.svc:9443/plugin-manifest.json</code></pre>
+      </section>
+
       <section class="doc-section">
         <h2>Ephemeral flows stuck in "Pending"</h2>
         <p><strong>Symptom:</strong> The flow never reaches "Running" state.</p>

@@ -702,7 +702,7 @@ The console plugin follows [Red Hat PatternFly](https://www.patternfly.org/) gui
 
 - PatternFly 4.x — OpenShift 4.14–4.18
 - PatternFly 5.x — OpenShift 4.15–4.18
-- PatternFly 6.x — OpenShift 4.19+
+- PatternFly 6.4.x / Console SDK 4.22 — OpenShift 4.19+ and OpenShift 5.0
 
 Use SDK components, prefix CSS with `integration-plugin__`, no Bootstrap/Tailwind.
 

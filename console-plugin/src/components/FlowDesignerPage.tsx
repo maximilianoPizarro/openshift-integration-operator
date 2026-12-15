@@ -1,6 +1,7 @@
 import '../theme/tokens.css';
 import '../theme/flow-designer.css';
 import * as React from 'react';
+import { useParams } from 'react-router';
 import {
   Alert,
   Button,
@@ -92,10 +93,6 @@ function extractRouteParams(): { namespace: string; name: string } {
   return { namespace: PLATFORM_NAMESPACE, name: '' };
 }
 
-interface FlowDesignerPageProps {
-  match?: { params: { name?: string; namespace?: string } };
-}
-
 const phaseDot: Record<string, string> = {
   Running: '#3e8635', Building: '#f0ab00', Scaffolding: '#8476d1',
   Deploying: '#0066cc', PartiallyHealthy: '#f0ab00', Error: '#c9190b',
@@ -119,8 +116,12 @@ const phaseToLabelColor: Record<string, LabelColor> = {
 function getBaseAppsDomain(): string {
   const host = window.location.hostname;
   const parts = host.split('.');
+  // Exact segment "apps" (e.g. apps.example.com)
   const appsIdx = parts.indexOf('apps');
   if (appsIdx > 0) return parts.slice(appsIdx).join('.');
+  // CRC / custom domains use "apps-<cluster>" (e.g. apps-crc.testing)
+  const appsPrefixedIdx = parts.findIndex((p) => p === 'apps' || p.startsWith('apps-'));
+  if (appsPrefixedIdx > 0) return parts.slice(appsPrefixedIdx).join('.');
   return 'apps.cluster.local';
 }
 
@@ -162,10 +163,11 @@ function syncTabToUrl(tab: TabId) {
   window.history.replaceState(null, '', `${url.pathname}${url.search}`);
 }
 
-const FlowDesignerPage: React.FC<FlowDesignerPageProps> = ({ match }) => {
+const FlowDesignerPage: React.FC = () => {
+  const params = useParams<{ name?: string; namespace?: string }>();
   const routeParams = extractRouteParams();
-  const flowNamespace = match?.params?.namespace || routeParams.namespace;
-  const flowName = match?.params?.name || routeParams.name;
+  const flowNamespace = params.namespace || routeParams.namespace;
+  const flowName = params.name || routeParams.name;
   const [flow, setFlow] = React.useState<IntegrationFlow | null>(null);
   const [loading, setLoading] = React.useState(true);
   const [saving, setSaving] = React.useState(false);

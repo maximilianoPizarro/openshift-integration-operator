@@ -108,6 +108,18 @@
       
       <div class="changelog-entry">
         <div class="version-header">
+          <h2>v0.9.0</h2>
+          <span class="date-badge">December 2026</span>
+        </div>
+        <ul>
+          <li><span class="tag tag-fix">Fix</span> <strong>OpenShift 5 console plugin:</strong> Migrated the dynamic plugin to Console SDK <code>4.22</code> (React 18, <code>react-router</code> 7, PatternFly ~6.4, <code>@console/pluginAPI &gt;=4.22.0-0</code>) so Integration Platform loads on OpenShift 5.0 / Console 4.22.</li>
+          <li><span class="tag tag-fix">Security</span> <strong>Dependencies:</strong> Bumped Quarkus platform to <code>3.40.2</code> (Netty ≥ 4.1.140) and quarkus-operator-sdk to <code>7.8.0</code>; rebuild operator, console plugin, and Camel workers on current UBI9 bases.</li>
+          <li><span class="tag tag-fix">Fix</span> <strong>Kaoto URLs:</strong> Resolve CRC / custom domains that use <code>apps-*</code> host segments (not only <code>apps.</code>).</li>
+        </ul>
+      </div>
+
+      <div class="changelog-entry">
+        <div class="version-header">
           <h2>v0.8.2</h2>
           <span class="date-badge">June 2026</span>
         </div>

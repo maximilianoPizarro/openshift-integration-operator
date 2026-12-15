@@ -71,7 +71,7 @@ data:
         }
       ],
       "dependencies": {
-        "@console/pluginAPI": ">=4.15"
+        "@console/pluginAPI": ">=4.22.0-0"
       },
       "customProperties": {
         "console": {
