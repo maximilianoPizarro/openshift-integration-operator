@@ -16,7 +16,7 @@ import { Table, Thead, Tbody, Tr, Th, Td } from '@patternfly/react-table';
 import { API_BASE, PLATFORM_NAMESPACE, PROXY_BASE } from '../constants';
 import { integrationFlowsUrl } from '../utils/k8sUrls';
 import { useFlowNamespace } from '../hooks/useFlowNamespace';
-import { canListAllIntegrationFlows } from '../utils/accessReview';
+import { canListAllIntegrationFlows, canManageGitOpsSettings } from '../utils/accessReview';
 
 const K8S_CORE = '/api/kubernetes/api/v1';
 const K8S_APPS = '/api/kubernetes/apis/apps/v1';
@@ -75,6 +75,17 @@ const PlatformStatusPage: React.FC = () => {
   const [argoApps, setArgoApps] = React.useState(0);
   const [loading, setLoading] = React.useState(true);
   const [lastRefresh, setLastRefresh] = React.useState('');
+  const [canConfigureGitOps, setCanConfigureGitOps] = React.useState(false);
+
+  React.useEffect(() => {
+    let cancelled = false;
+    canManageGitOpsSettings().then((ok) => {
+      if (!cancelled) setCanConfigureGitOps(ok);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const checkServices = React.useCallback(async () => {
     const checks: ServiceCheck[] = [];
@@ -360,9 +371,11 @@ const PlatformStatusPage: React.FC = () => {
       {!loading && gitOpsCount === 0 && (
         <Alert variant="info" isInline title="GitOps services hidden" style={{ marginBottom: '16px' }}
           actionLinks={
-            <Button variant="link" isInline component="a" href="/integration-gitops-settings">
-              Configure GitOps Settings
-            </Button>
+            canConfigureGitOps ? (
+              <Button variant="link" isInline component="a" href="/integration-gitops-settings">
+                Configure GitOps Settings
+              </Button>
+            ) : undefined
           }
         >
           Gitea, ArgoCD and Tekton checks are shown only when at least one Integration Flow uses GitOps mode.

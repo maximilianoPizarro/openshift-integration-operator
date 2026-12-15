@@ -34,13 +34,20 @@
     }
   },
   {
+    "type": "console.flag/hookProvider",
+    "properties": {
+      "handler": { "$codeRef": "flags.useGitOpsAdminFlag" }
+    }
+  },
+  {
     "type": "console.navigation/href",
     "properties": {
       "id": "gitops-settings",
       "name": "GitOps Settings",
       "href": "/integration-gitops-settings",
       "section": "integration-platform"
-    }
+    },
+    "flags": { "required": ["INTEGRATION_GITOPS_ADMIN"] }
   },
   {
     "type": "console.page/route",

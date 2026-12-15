@@ -1,3 +1,4 @@
+import { PLATFORM_NAMESPACE } from '../constants';
 import { getCsrfToken } from './proxyFetch';
 
 const SAR_URL = '/api/kubernetes/apis/authorization.k8s.io/v1/selfsubjectaccessreviews';
@@ -42,5 +43,16 @@ export async function canCreateIntegrationFlow(namespace: string): Promise<boole
     resource: 'integrationflows',
     namespace,
     verb: 'create',
+  });
+}
+
+/** True when the user may update the platform Git ConfigMap (GitOps Settings). */
+export async function canManageGitOpsSettings(): Promise<boolean> {
+  // Core ConfigMap: omit empty apiGroup so SAR matches the core group.
+  return selfSubjectAccessReview({
+    resource: 'configmaps',
+    name: 'integration-platform-git',
+    namespace: PLATFORM_NAMESPACE,
+    verb: 'update',
   });
 }
