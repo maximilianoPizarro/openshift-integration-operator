@@ -226,7 +226,7 @@ const EphemeralPropertiesEditor: React.FC<EphemeralPropertiesEditorProps> = ({
                 />
               )}
             </FormSelect>
-            <p style={{ fontSize: '11px', color: 'var(--integration-text-subtle)', marginTop: '4px' }}>
+            <p style={{ fontSize: 'var(--integration-font-size-xs)', color: 'var(--integration-text-subtle)', marginTop: '4px' }}>
               Maps to <code>spec.secrets[].envFrom: true</code>. Do not paste API keys in property values.
             </p>
           </FormGroup>
@@ -270,7 +270,7 @@ const EphemeralPropertiesEditor: React.FC<EphemeralPropertiesEditorProps> = ({
                 Add secret key
               </Button>
             </div>
-            <p style={{ fontSize: '11px', color: 'var(--integration-text-subtle)', marginTop: '4px' }}>
+            <p style={{ fontSize: 'var(--integration-font-size-xs)', color: 'var(--integration-text-subtle)', marginTop: '4px' }}>
               A Secret named <code>{templateName ? `${templateName}-credentials` : 'flow-credentials'}</code> will be created automatically.
             </p>
           </FormGroup>

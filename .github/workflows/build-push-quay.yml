@@ -160,6 +160,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v5
 
+      - name: Validate PatternFly token usage
+        run: bash scripts/validate-patternfly-tokens.sh
+
       - name: Resolve image tags
         run: |
           SHA="${{ github.sha }}"

@@ -330,7 +330,7 @@ const FlowVisualizer: React.FC<FlowVisualizerProps> = ({ design, engine, onNodeC
 
   if (nodes.length === 0) {
     return (
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', color: 'var(--pf-global--Color--200, #8a8d90)' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', color: 'var(--integration-text-subtle)' }}>
         <p>No flow nodes detected. Edit the YAML design to see the visual flow.</p>
       </div>
     );

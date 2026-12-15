@@ -105,14 +105,14 @@ const TelemetryOverlay: React.FC<Props> = ({ flowId }) => {
             return (
               <div key={node.nodeId} style={{
                 display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                padding: '4px 0', borderBottom: '1px solid var(--pf-global--BorderColor--100, #d2d2d2)',
+                padding: '4px 0', borderBottom: '1px solid var(--integration-border)',
               }}>
-                <span style={{ color: 'var(--pf-global--Color--100, #151515)' }}>{node.nodeId}</span>
+                <span style={{ color: 'var(--integration-text-primary)' }}>{node.nodeId}</span>
                 <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                  <span style={{ color: 'var(--pf-global--Color--200, #6a6e73)' }}>
+                  <span style={{ color: 'var(--integration-text-subtle)' }}>
                     {primary.latencyP99Ms.toFixed(0)}ms
                   </span>
-                  <span style={{ color: 'var(--pf-global--Color--200, #6a6e73)' }}>
+                  <span style={{ color: 'var(--integration-text-subtle)' }}>
                     {primary.throughputRpm.toFixed(0)}rpm
                   </span>
                   <span style={{
@@ -123,7 +123,7 @@ const TelemetryOverlay: React.FC<Props> = ({ flowId }) => {
               </div>
             );
           })}
-          <div className="co-help-text" style={{ marginTop: '4px', fontSize: '11px' }}>
+          <div className="co-help-text" style={{ marginTop: '4px', fontSize: 'var(--integration-font-size-xs)' }}>
             Updated: {new Date(telemetry.timestamp).toLocaleTimeString()}
           </div>
         </div>

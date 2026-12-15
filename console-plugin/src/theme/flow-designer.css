@@ -4,7 +4,7 @@
   flex: none;
   width: 100vw;
   height: 100vh;
-  background: var(--pf-global--BackgroundColor--dark-300, #151515);
+  background: var(--integration-bg-code);
 }
 
 .integration-workspace--fullscreen:fullscreen .integration-workspace__sidebar {
@@ -24,7 +24,8 @@
   min-height: 0;
 }
 
-.integration-workspace--fullscreen:fullscreen .integration-workspace__main > .pf-v5-c-tabs,
+/* Console 4.22 ships PatternFly 6 only, so the PatternFly 5 tabs class that used
+   to be paired with this selector never matched and has been dropped. */
 .integration-workspace--fullscreen:fullscreen .integration-workspace__main > .pf-v6-c-tabs {
   height: 100%;
 }

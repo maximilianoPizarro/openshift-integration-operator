@@ -401,7 +401,7 @@ const FlowDesignerPage: React.FC = () => {
                 variant="plain"
                 onClick={() => setSidebarVisible(v => !v)}
                 title="Toggle details panel"
-                style={{ padding: '4px 8px', fontSize: '11px' }}
+                style={{ padding: '4px 8px', fontSize: 'var(--integration-font-size-xs)' }}
               >
                 {sidebarVisible ? 'Hide details' : 'Details'}
               </Button>
@@ -409,19 +409,19 @@ const FlowDesignerPage: React.FC = () => {
                 variant="plain"
                 onClick={() => setKaotoPreviewVisible(v => !v)}
                 title="Toggle kaotoDesign preview"
-                style={{ padding: '4px 8px', fontSize: '11px' }}
+                style={{ padding: '4px 8px', fontSize: 'var(--integration-font-size-xs)' }}
               >
                 {showKaotoPreview ? 'Hide preview' : 'Preview'}
               </Button>
             </>
           )}
           {fullscreen && (
-            <Button variant="plain" onClick={() => setSidebarInFullscreen(v => !v)} title="Toggle sidebar panel" style={{ padding: '4px 8px', fontSize: '11px' }}>
+            <Button variant="plain" onClick={() => setSidebarInFullscreen(v => !v)} title="Toggle sidebar panel" style={{ padding: '4px 8px', fontSize: 'var(--integration-font-size-xs)' }}>
               {sidebarInFullscreen ? 'Hide panel' : 'Panel'}
             </Button>
           )}
           <Button variant="plain" onClick={() => setZoom(z => Math.max(0.25, z - 0.1))} title="Zoom Out" style={{ padding: '4px 8px' }}>{'\u2212'}</Button>
-          <span style={{ fontSize: '12px', minWidth: '40px', textAlign: 'center', color: 'var(--pf-global--Color--200, #6a6e73)', display: 'inline-block' }}>{Math.round(zoom * 100)}%</span>
+          <span style={{ fontSize: '12px', minWidth: '40px', textAlign: 'center', color: 'var(--integration-text-subtle)', display: 'inline-block' }}>{Math.round(zoom * 100)}%</span>
           <Button variant="plain" onClick={() => setZoom(z => Math.min(3, z + 0.1))} title="Zoom In" style={{ padding: '4px 8px' }}>+</Button>
           <Button variant="plain" onClick={() => setZoom(1)} title="Reset Zoom" style={{ padding: '4px 8px', fontSize: '12px' }}>1:1</Button>
           <Button variant="plain" title={fullscreen ? 'Exit Fullscreen (Esc)' : 'Fullscreen'} onClick={toggleFullscreen} style={{ padding: '4px 8px' }}>
@@ -462,7 +462,7 @@ const FlowDesignerPage: React.FC = () => {
                 ephemeralExpiresAt={flow.status?.ephemeralExpiresAt}
               />
             </Title>
-            <span style={{ fontSize: '12px', color: 'var(--pf-global--Color--200, #6a6e73)' }}>
+            <span style={{ fontSize: '12px', color: 'var(--integration-text-subtle)' }}>
               Engine: <strong>{flow.spec.integrationType || flow.spec.engine}</strong>
               {!isEphemeral && <> &middot; Branch: <strong>{flow.spec.branch}</strong></>}
               {formatTargetClusters(flow.spec) !== 'None' ? <> &middot; Clusters: <strong>{formatTargetClusters(flow.spec)}</strong></> : null}
@@ -473,8 +473,8 @@ const FlowDesignerPage: React.FC = () => {
             <Button variant="secondary" onClick={() => fetchFlow(true)} isDisabled={refreshing || stateChanging}>
               {refreshing ? 'Refreshing…' : '\u21BB Refresh'}
             </Button>
-            {saved && <span style={{ color: '#3e8635', fontSize: '13px' }}>Saved!</span>}
-            {gitSyncStatus && <span style={{ color: '#2b9af3', fontSize: '11px' }}>{gitSyncStatus}</span>}
+            {saved && <span style={{ color: 'var(--integration-success)', fontSize: '13px' }}>Saved!</span>}
+            {gitSyncStatus && <span style={{ color: 'var(--integration-link)', fontSize: 'var(--integration-font-size-xs)' }}>{gitSyncStatus}</span>}
             {phase === 'Running' && (
               <Button variant="warning" onClick={() => setLifecycleModal('pause')} isDisabled={stateChanging}>
                 {'\u23F8'} Pause
@@ -551,16 +551,16 @@ const FlowDesignerPage: React.FC = () => {
       <div
         ref={contentRef}
         className={`${fullscreen ? 'integration-workspace--fullscreen' : ''}${sidebarInFullscreen ? ' integration-workspace--sidebar-visible' : ''}${compactLayout ? ' integration-workspace--compact' : ''}`}
-        style={{ flex: 1, display: 'flex', minHeight: 0, backgroundColor: fullscreen ? 'var(--pf-global--BackgroundColor--dark-300, #151515)' : undefined }}
+        style={{ flex: 1, display: 'flex', minHeight: 0, backgroundColor: fullscreen ? 'var(--integration-bg-code)' : undefined }}
       >
         {/* Main area with Tabs */}
         <div className="integration-workspace__main" style={{ flex: 3, display: 'flex', flexDirection: 'column', border: '1px solid var(--integration-border)', borderRadius: '6px 0 0 6px', overflow: 'hidden' }}>
           {fullscreen && (
             <div style={{ padding: '4px 12px', display: 'flex', justifyContent: 'flex-end', gap: '4px', borderBottom: '1px solid var(--integration-border)', flexShrink: 0 }}>
-              <Button variant="plain" onClick={() => setSidebarInFullscreen(v => !v)} style={{ fontSize: '11px' }}>
+              <Button variant="plain" onClick={() => setSidebarInFullscreen(v => !v)} style={{ fontSize: 'var(--integration-font-size-xs)' }}>
                 {sidebarInFullscreen ? 'Hide panel' : 'Show panel'}
               </Button>
-              <Button variant="plain" onClick={toggleFullscreen} style={{ fontSize: '11px' }}>
+              <Button variant="plain" onClick={toggleFullscreen} style={{ fontSize: 'var(--integration-font-size-xs)' }}>
                 Exit fullscreen (Esc)
               </Button>
             </div>
@@ -587,12 +587,12 @@ const FlowDesignerPage: React.FC = () => {
                 {selectedYamlRange && (
                   <div style={{ width: '340px', borderLeft: '1px solid var(--integration-border)', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--integration-bg-dark)' }}>
                     <div style={{ padding: '6px 10px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--integration-border)' }}>
-                      <span style={{ fontSize: '11px', color: 'var(--pf-global--Color--200, #6a6e73)', fontWeight: 600, textTransform: 'uppercase' }}>
+                      <span style={{ fontSize: 'var(--integration-font-size-xs)', color: 'var(--integration-text-subtle)', fontWeight: 600, textTransform: 'uppercase' }}>
                         YAML &middot; Lines {selectedYamlRange.start + 1}&ndash;{selectedYamlRange.end + 1}
                       </span>
                       <Button variant="plain" onClick={() => setSelectedYamlRange(null)} style={{ padding: '2px 4px', fontSize: '12px' }}>{'\u2716'}</Button>
                     </div>
-                    <pre style={{ flex: 1, margin: 0, padding: '8px', overflow: 'auto', fontSize: '12px', lineHeight: 1.6, fontFamily: 'var(--pf-global--FontFamily--monospace, monospace)', color: 'var(--integration-text-primary)' }}>
+                    <pre style={{ flex: 1, margin: 0, padding: '8px', overflow: 'auto', fontSize: '12px', lineHeight: 1.6, fontFamily: 'var(--integration-font-mono)', color: 'var(--integration-text-primary)' }}>
                       {designLines.map((line, idx) => {
                         const inRange = idx >= selectedYamlRange.start && idx <= selectedYamlRange.end;
                         return (
@@ -601,7 +601,7 @@ const FlowDesignerPage: React.FC = () => {
                             borderLeft: inRange ? '3px solid #0066cc' : '3px solid transparent',
                             paddingLeft: '6px',
                           }}>
-                            <span style={{ display: 'inline-block', width: '28px', textAlign: 'right', marginRight: '8px', color: '#6a6e73', fontSize: '10px', userSelect: 'none' }}>{idx + 1}</span>
+                            <span style={{ display: 'inline-block', width: '28px', textAlign: 'right', marginRight: '8px', color: 'var(--integration-text-subtle)', fontSize: 'var(--integration-font-size-xs)', userSelect: 'none' }}>{idx + 1}</span>
                             {line || ' '}
                           </div>
                         );
@@ -627,11 +627,11 @@ const FlowDesignerPage: React.FC = () => {
                     {showKaotoPreview && (
                     <div className="integration-kaoto-preview" style={{ width: '280px', borderLeft: '1px solid var(--integration-border)', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--integration-bg-dark)' }}>
                       <div style={{ padding: '6px 10px', borderBottom: '1px solid var(--integration-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <span style={{ fontSize: '11px', color: 'var(--pf-global--Color--200, #6a6e73)', fontWeight: 600, textTransform: 'uppercase' }}>
+                        <span style={{ fontSize: 'var(--integration-font-size-xs)', color: 'var(--integration-text-subtle)', fontWeight: 600, textTransform: 'uppercase' }}>
                           Current kaotoDesign
                         </span>
                       </div>
-                      <pre style={{ flex: 1, margin: 0, padding: '8px', overflow: 'auto', fontSize: '11px', lineHeight: 1.5, fontFamily: 'var(--pf-global--FontFamily--monospace, monospace)', color: 'var(--integration-text-primary)' }}>
+                      <pre style={{ flex: 1, margin: 0, padding: '8px', overflow: 'auto', fontSize: 'var(--integration-font-size-xs)', lineHeight: 1.5, fontFamily: 'var(--integration-font-mono)', color: 'var(--integration-text-primary)' }}>
                         {design || '(empty)'}
                       </pre>
                     </div>
@@ -653,24 +653,24 @@ const FlowDesignerPage: React.FC = () => {
                   return (
                     <div style={{ display: 'flex', flexDirection: 'column', height: tabFillHeight }} data-integration-tab-fill>
                       <div style={{ padding: '8px 12px', display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap', borderBottom: '1px solid var(--integration-border)', backgroundColor: 'var(--integration-bg-dark)' }}>
-                        <span style={{ fontSize: '12px', color: 'var(--pf-global--Color--200, #6a6e73)' }}>
+                        <span style={{ fontSize: '12px', color: 'var(--integration-text-subtle)' }}>
                           SonataFlow Management Console
                         </span>
                         {sfName ? (
                           <>
                             <span style={{ fontSize: '12px', fontWeight: 600, color: '#009596' }}>{sfName}</span>
-                            <span style={{ fontSize: '11px', color: '#6a6e73' }}>in {sfNs}</span>
+                            <span style={{ fontSize: 'var(--integration-font-size-xs)', color: 'var(--integration-text-subtle)' }}>in {sfNs}</span>
                             <Label color={sfReady === 'True' ? 'green' : 'yellow'} isCompact>
                               {sfReady === 'True' ? '\u2713 Ready' : '\u29D7 Deploying'}
                             </Label>
                             <Button variant="link" isInline component="a"
                               href={`/k8s/ns/${sfNs}/sonataflow.org~v1alpha08~SonataFlow/${sfName}`}
-                              style={{ fontSize: '11px' }}>
+                              style={{ fontSize: 'var(--integration-font-size-xs)' }}>
                               View CR &#x2197;
                             </Button>
                           </>
                         ) : (
-                          <span style={{ fontSize: '12px', color: '#f0ab00' }}>
+                          <span style={{ fontSize: '12px', color: 'var(--integration-warning)' }}>
                             No SonataFlow CR deployed yet &mdash; save the flow to trigger deployment
                           </span>
                         )}
@@ -690,13 +690,13 @@ const FlowDesignerPage: React.FC = () => {
 
             <Tab eventKey="design" title={<TabTitleText>YAML Editor</TabTitleText>}>
               <div style={{ display: 'flex', gap: '8px', padding: '8px 12px', borderBottom: '1px solid var(--integration-border)', backgroundColor: 'var(--integration-bg-dark)', alignItems: 'center' }}>
-                <Button variant="secondary" onClick={copyDesignToClipboard} style={{ fontSize: '11px' }}>
+                <Button variant="secondary" onClick={copyDesignToClipboard} style={{ fontSize: 'var(--integration-font-size-xs)' }}>
                   {copiedDesign ? '\u2713 Copied!' : '\u2398 Copy kaotoDesign'}
                 </Button>
-                <Button variant="secondary" onClick={copyFullYamlToClipboard} style={{ fontSize: '11px' }}>
+                <Button variant="secondary" onClick={copyFullYamlToClipboard} style={{ fontSize: 'var(--integration-font-size-xs)' }}>
                   {copiedFull ? '\u2713 Copied!' : '\u2398 Copy Full CR YAML'}
                 </Button>
-                <span style={{ fontSize: '11px', color: 'var(--pf-global--Color--200, #6a6e73)', marginLeft: 'auto' }}>
+                <span style={{ fontSize: 'var(--integration-font-size-xs)', color: 'var(--integration-text-subtle)', marginLeft: 'auto' }}>
                   {design.split('\n').length} lines
                 </span>
               </div>
@@ -704,7 +704,7 @@ const FlowDesignerPage: React.FC = () => {
                 data-integration-tab-fill
                 style={{
                   width: '100%', height: tabFillHeight, padding: '16px',
-                  fontFamily: 'var(--pf-global--FontFamily--monospace, "Liberation Mono", consolas, monospace)',
+                  fontFamily: 'var(--integration-font-mono)',
                   fontSize: '13px', lineHeight: 1.6, border: 'none', resize: 'none', outline: 'none',
                   backgroundColor: 'var(--integration-bg-dark)',
                   color: 'var(--integration-text-primary)',
@@ -716,7 +716,7 @@ const FlowDesignerPage: React.FC = () => {
                 <Title headingLevel="h3" size="md" style={{ marginBottom: '12px', color: 'var(--integration-text-primary)' }}>
                   Version History
                 </Title>
-                <div style={{ fontSize: '12px', color: 'var(--pf-global--Color--200, #6a6e73)', marginBottom: '16px' }}>
+                <div style={{ fontSize: '12px', color: 'var(--integration-text-subtle)', marginBottom: '16px' }}>
                   Current commit: <code style={{ color: '#79c0ff' }}>{flow.status?.gitCommitHash?.substring(0, 8) || 'none'}</code>
                   &nbsp;&middot;&nbsp;Branch: <strong>{flow.spec.branch}</strong>
                 </div>
@@ -725,8 +725,8 @@ const FlowDesignerPage: React.FC = () => {
                     <div style={{ padding: '12px', borderRadius: '6px', border: '1px solid var(--integration-border)', backgroundColor: 'rgba(47,158,68,0.1)' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                         <div>
-                          <span style={{ fontSize: '12px', color: '#3e8635', fontWeight: 600 }}>{'\u25CF'} Current Version</span>
-                          <div style={{ fontSize: '11px', color: 'var(--pf-global--Color--200, #6a6e73)', marginTop: '4px' }}>
+                          <span style={{ fontSize: '12px', color: 'var(--integration-success)', fontWeight: 600 }}>{'\u25CF'} Current Version</span>
+                          <div style={{ fontSize: 'var(--integration-font-size-xs)', color: 'var(--integration-text-subtle)', marginTop: '4px' }}>
                             Commit: <code>{flow.status?.gitCommitHash || 'pending'}</code>
                           </div>
                         </div>
@@ -734,7 +734,7 @@ const FlowDesignerPage: React.FC = () => {
                       </div>
                     </div>
                     <div style={{ padding: '10px 12px', borderRadius: '6px', border: '1px dashed var(--integration-border)' }}>
-                      <span style={{ fontSize: '12px', color: 'var(--pf-global--Color--200, #6a6e73)' }}>
+                      <span style={{ fontSize: '12px', color: 'var(--integration-text-subtle)' }}>
                         {'\u2139'} Full commit history is available from the Git repository. To rollback to a previous version, enter a commit hash:
                       </span>
                       <div style={{ display: 'flex', gap: '8px', marginTop: '8px' }}>
@@ -761,7 +761,7 @@ const FlowDesignerPage: React.FC = () => {
                       </div>
                     </div>
                     <a href={flow.spec.gitRepository} target="_blank" rel="noopener noreferrer"
-                      style={{ fontSize: '12px', color: 'var(--pf-global--link--Color, #2b9af3)', marginTop: '8px' }}>
+                      style={{ fontSize: '12px', color: 'var(--integration-link)', marginTop: '8px' }}>
                       {'\u2197'} View full history in Git
                     </a>
                   </div>
@@ -774,11 +774,11 @@ const FlowDesignerPage: React.FC = () => {
                 <Title headingLevel="h3" size="md" style={{ marginBottom: '8px', color: 'var(--integration-text-primary)' }}>
                   Dependency Graph
                 </Title>
-                <div style={{ fontSize: '12px', color: 'var(--pf-global--Color--200, #6a6e73)', marginBottom: '16px' }}>
+                <div style={{ fontSize: '12px', color: 'var(--integration-text-subtle)', marginBottom: '16px' }}>
                   Flows that reference <code style={{ color: '#79c0ff' }}>{flowName}</code> via direct:, kafka:, or seda: endpoints.
                 </div>
                 {dependencies.length === 0 ? (
-                  <div style={{ padding: '20px', textAlign: 'center', color: 'var(--pf-global--Color--200, #6a6e73)' }}>
+                  <div style={{ padding: '20px', textAlign: 'center', color: 'var(--integration-text-subtle)' }}>
                     <span style={{ fontSize: '24px', display: 'block', marginBottom: '8px' }}>{'\u2713'}</span>
                     No flows depend on this one. Safe to modify or delete.
                   </div>
@@ -789,8 +789,8 @@ const FlowDesignerPage: React.FC = () => {
                       <a key={dep.name} href={`/integration-flows/${dep.name}`}
                         style={{ padding: '10px 12px', borderRadius: '6px', border: '1px solid var(--integration-border)', textDecoration: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                         <div>
-                          <span style={{ color: 'var(--pf-global--link--Color, #2b9af3)', fontWeight: 500, fontSize: '13px' }}>{dep.name}</span>
-                          <span style={{ fontSize: '11px', color: 'var(--pf-global--Color--200, #6a6e73)', marginLeft: '8px' }}>{dep.type}</span>
+                          <span style={{ color: 'var(--integration-link)', fontWeight: 500, fontSize: '13px' }}>{dep.name}</span>
+                          <span style={{ fontSize: 'var(--integration-font-size-xs)', color: 'var(--integration-text-subtle)', marginLeft: '8px' }}>{dep.type}</span>
                         </div>
                         <Label color={phaseToLabelColor[dep.phase] || 'grey'} isCompact>{dep.phase}</Label>
                       </a>
@@ -804,7 +804,7 @@ const FlowDesignerPage: React.FC = () => {
               <div style={{ display: 'flex', minHeight: '300px' }}>
                 <pre style={{
                   flex: 1, margin: 0, padding: '16px', overflow: 'auto',
-                  fontFamily: 'var(--pf-global--FontFamily--monospace, "Liberation Mono", consolas, monospace)',
+                  fontFamily: 'var(--integration-font-mono)',
                   fontSize: '13px', lineHeight: 1.6,
                   backgroundColor: 'var(--integration-bg-dark)',
                   color: 'var(--integration-text-primary)',
@@ -816,10 +816,10 @@ const FlowDesignerPage: React.FC = () => {
                     backgroundColor: 'var(--integration-bg-dark)',
                     color: 'var(--integration-text-primary)',
                   }}>
-                    <div style={{ fontSize: '13px', fontWeight: 600, marginBottom: '12px', color: '#2b9af3' }}>
+                    <div style={{ fontSize: '13px', fontWeight: 600, marginBottom: '12px', color: 'var(--integration-link)' }}>
                       {'\u2699'} Ephemeral Properties Guide
                     </div>
-                    <div style={{ fontSize: '11px', lineHeight: 1.6, color: 'var(--pf-global--Color--200, #6a6e73)', marginBottom: '12px' }}>
+                    <div style={{ fontSize: 'var(--integration-font-size-xs)', lineHeight: 1.6, color: 'var(--integration-text-subtle)', marginBottom: '12px' }}>
                       Configure <code>spec.ephemeral.properties</code> in the CR to inject
                       <code> application.properties</code> into the worker. Properties are auto-detected
                       from Camel components (Kafka, SQL, FHIR, etc.) and merged with your overrides.
@@ -827,7 +827,7 @@ const FlowDesignerPage: React.FC = () => {
 
                     <div style={{ fontSize: '12px', fontWeight: 600, marginBottom: '6px' }}>Add properties via CR:</div>
                     <pre style={{
-                      fontSize: '10px', lineHeight: 1.5, padding: '8px', borderRadius: '4px',
+                      fontSize: 'var(--integration-font-size-xs)', lineHeight: 1.5, padding: '8px', borderRadius: '4px',
                       backgroundColor: 'rgba(0,0,0,0.3)', color: '#79c0ff', marginBottom: '12px',
                       fontFamily: 'monospace', overflow: 'auto',
                     }}>{`spec:
@@ -840,7 +840,7 @@ const FlowDesignerPage: React.FC = () => {
 
                     <div style={{ fontSize: '12px', fontWeight: 600, marginBottom: '6px' }}>Mount secrets:</div>
                     <pre style={{
-                      fontSize: '10px', lineHeight: 1.5, padding: '8px', borderRadius: '4px',
+                      fontSize: 'var(--integration-font-size-xs)', lineHeight: 1.5, padding: '8px', borderRadius: '4px',
                       backgroundColor: 'rgba(0,0,0,0.3)', color: '#79c0ff', marginBottom: '12px',
                       fontFamily: 'monospace', overflow: 'auto',
                     }}>{`spec:
@@ -851,7 +851,7 @@ const FlowDesignerPage: React.FC = () => {
       mountPath: /etc/certs`}</pre>
 
                     <div style={{ fontSize: '12px', fontWeight: 600, marginBottom: '6px' }}>Auto-detected components:</div>
-                    <div style={{ fontSize: '11px', color: 'var(--pf-global--Color--200, #6a6e73)', lineHeight: 1.6 }}>
+                    <div style={{ fontSize: 'var(--integration-font-size-xs)', color: 'var(--integration-text-subtle)', lineHeight: 1.6 }}>
                       <div><code>kafka</code> {'\u2192'} broker URL</div>
                       <div><code>sql</code>, <code>jdbc</code> {'\u2192'} datasource config</div>
                       <div><code>mongodb</code> {'\u2192'} host/port</div>
@@ -882,7 +882,7 @@ const FlowDesignerPage: React.FC = () => {
             <Tab eventKey="cr-status" title={<TabTitleText>Status</TabTitleText>}>
               <pre style={{
                 margin: 0, padding: '16px', overflow: 'auto', minHeight: '300px',
-                fontFamily: 'var(--pf-global--FontFamily--monospace, "Liberation Mono", consolas, monospace)',
+                fontFamily: 'var(--integration-font-mono)',
                 fontSize: '13px', lineHeight: 1.6,
                 backgroundColor: 'var(--integration-bg-dark)',
                 color: 'var(--integration-text-primary)',
@@ -908,26 +908,26 @@ const FlowDesignerPage: React.FC = () => {
                       return (
                         <>
                           <Button variant="link" isInline component="a" href={`/integration-flows/${flowName}?tab=logs`}>
-                            <span style={{ color: '#2b9af3' }}>{'\u2630'}</span> Logs
+                            <span style={{ color: 'var(--integration-link)' }}>{'\u2630'}</span> Logs
                           </Button>
                           <Button variant="link" isInline component="a" href={links.runtimePodsUrl}>
-                            <span style={{ color: '#3e8635' }}>{'\u25A3'}</span> Runtime Pods
+                            <span style={{ color: 'var(--integration-success)' }}>{'\u25A3'}</span> Runtime Pods
                           </Button>
                           {!isEphemeral && (
                             <Button variant="link" isInline component="a" href={links.buildPodsUrl}>
-                              <span style={{ color: '#6a6e73' }}>{'\u2699'}</span> Build Pods
+                              <span style={{ color: 'var(--integration-text-subtle)' }}>{'\u2699'}</span> Build Pods
                             </Button>
                           )}
                           {!isEphemeral && (
                             <Button variant="link" isInline component="a"
                               href={`/k8s/ns/${flowNamespace}/tekton.dev~v1~PipelineRun?labelSelector=platform.io%2Fflow-name%3D${flowName}`}>
-                              <span style={{ color: '#f0ab00' }}>{'\u29D7'}</span> PipelineRuns
+                              <span style={{ color: 'var(--integration-warning)' }}>{'\u29D7'}</span> PipelineRuns
                             </Button>
                           )}
                           {!isEphemeral && flow.status?.argoApplicationName && (
                             <Button variant="link" isInline component="a"
                               href={`/k8s/ns/openshift-gitops/argoproj.io~v1alpha1~Application/${flow.status.argoApplicationName}`}>
-                              <span style={{ color: '#2b9af3' }}>{'\u21BB'}</span> ArgoCD App
+                              <span style={{ color: 'var(--integration-link)' }}>{'\u21BB'}</span> ArgoCD App
                             </Button>
                           )}
                         </>
@@ -993,7 +993,7 @@ const FlowDesignerPage: React.FC = () => {
                 <DescriptionListGroup>
                   <DescriptionListTerm>Schedule</DescriptionListTerm>
                   <DescriptionListDescription>
-                    <code style={{ fontSize: '11px' }}>{flow.spec.schedule}</code>
+                    <code style={{ fontSize: 'var(--integration-font-size-xs)' }}>{flow.spec.schedule}</code>
                   </DescriptionListDescription>
                 </DescriptionListGroup>
               )}
@@ -1002,7 +1002,7 @@ const FlowDesignerPage: React.FC = () => {
                 <DescriptionListGroup>
                   <DescriptionListTerm>Retry Policy</DescriptionListTerm>
                   <DescriptionListDescription>
-                    <span style={{ fontSize: '11px', color: 'var(--pf-global--Color--200, #6a6e73)' }}>
+                    <span style={{ fontSize: 'var(--integration-font-size-xs)', color: 'var(--integration-text-subtle)' }}>
                       {flow.spec.resilience.retry.maxAttempts || 3}x {flow.spec.resilience.retry.backoff || 'exponential'}
                     </span>
                   </DescriptionListDescription>
@@ -1024,7 +1024,7 @@ const FlowDesignerPage: React.FC = () => {
                   <DescriptionListDescription>
                     <Button variant="link" isInline component="a"
                       href={consoleFlowUrl(flowNamespace, flowName)}>
-                      <span style={{ color: '#2b9af3' }}>{'\u2699'}</span> View CR YAML
+                      <span style={{ color: 'var(--integration-link)' }}>{'\u2699'}</span> View CR YAML
                     </Button>
                     <Button variant="link" isInline component="a"
                       href={`${consoleFlowUrl(flowNamespace, flowName)}/yaml`}
@@ -1039,7 +1039,7 @@ const FlowDesignerPage: React.FC = () => {
                 <DescriptionListGroup>
                   <DescriptionListTerm>Ephemeral Worker</DescriptionListTerm>
                   <DescriptionListDescription>
-                    <code style={{ fontSize: '11px' }}>{flow.status.ephemeralWorkerRef}</code>
+                    <code style={{ fontSize: 'var(--integration-font-size-xs)' }}>{flow.status.ephemeralWorkerRef}</code>
                   </DescriptionListDescription>
                 </DescriptionListGroup>
               )}
@@ -1058,20 +1058,20 @@ const FlowDesignerPage: React.FC = () => {
                   <DescriptionListTerm>Properties</DescriptionListTerm>
                   <DescriptionListDescription>
                     {flow.spec.ephemeral?.properties && Object.keys(flow.spec.ephemeral.properties).length > 0 ? (
-                      <div style={{ fontSize: '11px' }}>
-                        <span style={{ color: '#3e8635' }}>{'\u2713'}</span> {Object.keys(flow.spec.ephemeral.properties).length} custom properties
+                      <div style={{ fontSize: 'var(--integration-font-size-xs)' }}>
+                        <span style={{ color: 'var(--integration-success)' }}>{'\u2713'}</span> {Object.keys(flow.spec.ephemeral.properties).length} custom properties
                       </div>
                     ) : (
-                      <span style={{ fontSize: '11px', color: 'var(--pf-global--Color--200, #6a6e73)' }}>None configured</span>
+                      <span style={{ fontSize: 'var(--integration-font-size-xs)', color: 'var(--integration-text-subtle)' }}>None configured</span>
                     )}
                     {flow.spec.secrets && flow.spec.secrets.length > 0 && (
-                      <div style={{ fontSize: '11px', marginTop: '2px' }}>
-                        <span style={{ color: '#f0ab00' }}>{'\uD83D\uDD12'}</span> {flow.spec.secrets.length} secret{flow.spec.secrets.length > 1 ? 's' : ''} mounted
+                      <div style={{ fontSize: 'var(--integration-font-size-xs)', marginTop: '2px' }}>
+                        <span style={{ color: 'var(--integration-warning)' }}>{'\uD83D\uDD12'}</span> {flow.spec.secrets.length} secret{flow.spec.secrets.length > 1 ? 's' : ''} mounted
                       </div>
                     )}
                     <Button variant="link" isInline
                       onClick={() => { setActiveTab('spec'); syncTabToUrl('spec'); }}
-                      style={{ fontSize: '11px', marginTop: '4px', display: 'block' }}>
+                      style={{ fontSize: 'var(--integration-font-size-xs)', marginTop: '4px', display: 'block' }}>
                       Configure properties {'\u2192'}
                     </Button>
                   </DescriptionListDescription>
@@ -1082,11 +1082,11 @@ const FlowDesignerPage: React.FC = () => {
                 <DescriptionListGroup>
                   <DescriptionListTerm>Alerting</DescriptionListTerm>
                   <DescriptionListDescription>
-                    <span style={{ fontSize: '11px', color: 'var(--pf-global--Color--200, #6a6e73)' }}>
+                    <span style={{ fontSize: 'var(--integration-font-size-xs)', color: 'var(--integration-text-subtle)' }}>
                       Error rate &gt; {((flow.spec.alerting.errorRateThreshold || 0.05) * 100).toFixed(0)}%
                     </span>
                     {flow.status?.prometheusRuleName && (
-                      <div><code style={{ fontSize: '10px' }}>{flow.status.prometheusRuleName}</code></div>
+                      <div><code style={{ fontSize: 'var(--integration-font-size-xs)' }}>{flow.status.prometheusRuleName}</code></div>
                     )}
                   </DescriptionListDescription>
                 </DescriptionListGroup>
@@ -1097,8 +1097,8 @@ const FlowDesignerPage: React.FC = () => {
                   <DescriptionListTerm>Owner</DescriptionListTerm>
                   <DescriptionListDescription>
                     <div style={{ fontSize: '12px' }}>{flow.spec.owner}</div>
-                    {flow.spec.editors?.length ? <div style={{ fontSize: '11px', color: 'var(--pf-global--Color--200, #6a6e73)' }}>Editors: {flow.spec.editors.join(', ')}</div> : null}
-                    {flow.spec.viewers?.length ? <div style={{ fontSize: '11px', color: 'var(--pf-global--Color--200, #6a6e73)' }}>Viewers: {flow.spec.viewers.join(', ')}</div> : null}
+                    {flow.spec.editors?.length ? <div style={{ fontSize: 'var(--integration-font-size-xs)', color: 'var(--integration-text-subtle)' }}>Editors: {flow.spec.editors.join(', ')}</div> : null}
+                    {flow.spec.viewers?.length ? <div style={{ fontSize: 'var(--integration-font-size-xs)', color: 'var(--integration-text-subtle)' }}>Viewers: {flow.spec.viewers.join(', ')}</div> : null}
                   </DescriptionListDescription>
                 </DescriptionListGroup>
               )}

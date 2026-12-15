@@ -322,13 +322,13 @@ const PlatformStatusPage: React.FC = () => {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '12px', marginBottom: '24px' }}>
         <Card isCompact style={{ borderLeft: '3px solid #2b9af3' }}>
           <CardBody>
-            <div style={{ fontSize: '28px', fontWeight: 700, color: '#2b9af3' }}>{flowCount}</div>
+            <div style={{ fontSize: '28px', fontWeight: 700, color: 'var(--integration-link)' }}>{flowCount}</div>
             <div style={{ fontSize: '12px', color: 'var(--integration-text-subtle)' }}>Integration Flows</div>
           </CardBody>
         </Card>
         <Card isCompact style={{ borderLeft: '3px solid #f0ab00' }}>
           <CardBody>
-            <div style={{ fontSize: '28px', fontWeight: 700, color: '#f0ab00' }}>{pipelineCount}</div>
+            <div style={{ fontSize: '28px', fontWeight: 700, color: 'var(--integration-warning)' }}>{pipelineCount}</div>
             <div style={{ fontSize: '12px', color: 'var(--integration-text-subtle)' }}>PipelineRuns</div>
           </CardBody>
         </Card>
@@ -383,12 +383,12 @@ const PlatformStatusPage: React.FC = () => {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                   <div style={{ flex: 1 }}>
                     <div style={{ fontWeight: 600, fontSize: '13px' }}>{svc.name}</div>
-                    <div style={{ fontSize: '11px', color: 'var(--integration-text-subtle)' }}>{svc.description}</div>
+                    <div style={{ fontSize: 'var(--integration-font-size-xs)', color: 'var(--integration-text-subtle)' }}>{svc.description}</div>
                   </div>
                   <div style={{ textAlign: 'right', display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <div>
                       <Label color={statusLabelColor[svc.status] || 'grey'} isCompact>{svc.status.toUpperCase()}</Label>
-                      <div style={{ fontSize: '11px', color: 'var(--integration-text-subtle)', marginTop: '2px' }}>{svc.detail}</div>
+                      <div style={{ fontSize: 'var(--integration-font-size-xs)', color: 'var(--integration-text-subtle)', marginTop: '2px' }}>{svc.detail}</div>
                     </div>
                     {svc.link && (
                       <Button variant="link" isInline component="a" href={svc.link} style={{ fontSize: '12px' }}>{'\u2197'}</Button>

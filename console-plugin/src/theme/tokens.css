@@ -1,28 +1,54 @@
+/*
+ * Semantic tokens for the Integration Platform console plugin.
+ *
+ * Every value maps onto a PatternFly 6 global token (`--pf-t--global--*`), which
+ * is what OpenShift Console 4.22 ships and re-themes for light and dark mode.
+ * Components must reference the `--integration-*` aliases below rather than
+ * PatternFly tokens directly, so a future PatternFly bump is a single-file change.
+ *
+ * Do NOT introduce `--pf-global--*` (PatternFly 4) or `--pf-v5-global--*`
+ * (PatternFly 5) references: neither namespace exists in Console 4.22, so they
+ * silently resolve to their hardcoded fallback and stop following the theme.
+ */
+
 :root {
+  /* Text */
   --integration-text-primary: var(--pf-t--global--text--color--regular);
   --integration-text-subtle: var(--pf-t--global--text--color--subtle);
-  --integration-text-muted: var(--pf-t--global--text--color--nonstatus--on-default);
+  --integration-text-muted: var(--pf-t--global--text--color--subtle);
+  --integration-text-disabled: var(--pf-t--global--text--color--disabled);
+  --integration-link: var(--pf-t--global--text--color--link--default);
+  /* Text drawn on top of an accent/brand fill, e.g. a count badge. */
+  --integration-text-on-accent: var(--pf-t--global--text--color--on-brand--default);
+
+  /* Surfaces */
   --integration-bg-primary: var(--pf-t--global--background--color--primary--default);
   --integration-bg-secondary: var(--pf-t--global--background--color--secondary--default);
   --integration-bg-surface: var(--pf-t--global--background--color--secondary--default);
   --integration-bg-dark: var(--pf-t--global--background--color--secondary--default);
+  /* Code blocks, log viewers and the fullscreen designer canvas. */
+  --integration-bg-code: var(--pf-t--global--background--color--secondary--default);
+
+  /* Lines */
   --integration-border: var(--pf-t--global--border--color--default);
-  --integration-link: var(--pf-t--global--text--color--link--default);
+
+  /* Status */
   --integration-success: var(--pf-t--global--icon--color--status--success--default);
+  --integration-warning: var(--pf-t--global--icon--color--status--warning--default);
+  --integration-danger: var(--pf-t--global--icon--color--status--danger--default);
+
+  /* Type — use these instead of hardcoded px so the console type scale applies. */
+  --integration-font-mono: var(--pf-t--global--font--family--mono);
+  --integration-font-size-xs: var(--pf-t--global--font--size--xs);
+  --integration-font-size-sm: var(--pf-t--global--font--size--sm);
+  --integration-font-size-md: var(--pf-t--global--font--size--md);
 }
 
-/* OpenShift console applies pf-theme-dark / pf-v6-theme-dark on html */
-.pf-theme-dark,
-.pf-v6-theme-dark {
-  --integration-text-primary: var(--pf-t--global--text--color--regular, #e0e0e0);
-  --integration-text-subtle: var(--pf-t--global--text--color--subtle, #acacac);
-  --integration-bg-primary: var(--pf-t--global--background--color--primary--default, #1b1d21);
-  --integration-bg-secondary: var(--pf-t--global--background--color--secondary--default, #212427);
-  --integration-bg-surface: var(--pf-t--global--background--color--secondary--default, #2d2f31);
-  --integration-border: var(--pf-t--global--border--color--default, #3c3f42);
-  --integration-link: var(--pf-t--global--text--color--link--default, #73bcf7);
-}
-
+/*
+ * The PatternFly 6 tokens above are already re-themed by the console, so the
+ * aliases need no dark-mode overrides. Only component-level PatternFly
+ * variables that the plugin overrides have to be restated per theme.
+ */
 .pf-theme-dark .integration-card,
 .pf-v6-theme-dark .integration-card {
   --pf-v6-c-card--BackgroundColor: var(--integration-bg-primary);

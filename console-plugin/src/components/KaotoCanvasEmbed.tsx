@@ -113,14 +113,14 @@ const KaotoCanvasEmbed: React.FC<KaotoCanvasEmbedProps> = ({
           backgroundColor: 'var(--integration-bg-dark)',
         }}
       >
-        <span style={{ fontSize: '12px', color: 'var(--pf-global--Color--200, #6a6e73)' }}>
+        <span style={{ fontSize: '12px', color: 'var(--integration-text-subtle)' }}>
           Kaoto Designer — <strong>{flowName}</strong>
           {bridgeReady ? ' · bridge connected' : ' · connecting…'}
         </span>
-        <Button variant="secondary" onClick={pushDesign} style={{ fontSize: '11px' }}>
+        <Button variant="secondary" onClick={pushDesign} style={{ fontSize: 'var(--integration-font-size-xs)' }}>
           Reload route into Kaoto
         </Button>
-        <Button variant="primary" onClick={requestSave} style={{ fontSize: '11px' }}>
+        <Button variant="primary" onClick={requestSave} style={{ fontSize: 'var(--integration-font-size-xs)' }}>
           Apply from Kaoto
         </Button>
         <Button
@@ -135,7 +135,7 @@ const KaotoCanvasEmbed: React.FC<KaotoCanvasEmbedProps> = ({
         </Button>
       </div>
       {status && (
-        <div style={{ fontSize: '11px', padding: '4px 10px', color: 'var(--pf-global--Color--200, #6a6e73)' }}>
+        <div style={{ fontSize: 'var(--integration-font-size-xs)', padding: '4px 10px', color: 'var(--integration-text-subtle)' }}>
           {status}
         </div>
       )}
